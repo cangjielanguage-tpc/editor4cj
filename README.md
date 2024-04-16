@@ -1,126 +1,173 @@
-<div align="center">
-<h1>库名</h1>
-</div>
+# 介绍
 
-<p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.30.4-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-50%25-red" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
-</p>
+**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、自动缩进(tabLen)、编辑器文本(text)的设置，进而实现代码高亮、滚动条等功能，当前只支持utf8编码。
 
-## 介绍
+注意：当前代码编辑器仅支持输入语法正确的场景进行关键字的高亮显色，如果输入的语法不正确，代码编辑器中的代码可能高亮显色异常。
 
-介绍库或者框架符合的标准，应用领域，解决什么问题。有哪些主要的特点，与同类库相比有哪些优点。
+## 特性
 
-### 特性
+* 支持代码编辑功能
+* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin语言
+* 支持代码滚动功能
+* 支持自动缩进功能
+* 支持语言切换、模板代码显示功能
+* 支持字体大小设置
+* 支持高亮主题切换
+* 支持代码编辑器高度、代码编辑器宽度、编辑器文本的设置
 
-- 🚀 特性1
+# 软件架构
 
-- 🚀 特性2
+## 架构
 
-- 💪 特性3
+![test](./doc/images/software_structure.png)
 
-- 🛠️ 特性4
+## 源码目录
 
-- 🌍 特性5
-
-- 💡  特性6
-
-### 路线
-
-<p align="center">
-<img src="./doc/assets/milestone.png" width="100%" >
-</p>
-路线图roadmap在 doc/framework-roadmap-logo.pptx 中有源文件。
-
-
-## 软件架构
-
-### 架构图
-
-<p align="center">
-<img src="./doc/assets/framework.png" width="60%" >
-</p>
-
-架构图文字说明，包括模块说明、架构层次等详细说明。
-
-### 源码目录
-
-```shell
-├── README.md              #整体介绍
-├── doc                    #文档目录，包括设计文档，API接口文档等
-│   ├── cjcov              #覆盖率信息
-│   ├── design.md          #整体设计文档
-│   └── feature_api.md     #API接口文档
-├── src                    #源码目录
-│   └── Template.cj        #描述关键代码文件的功能
-└── test                   #测试代码目录
-    ├── HLT
-    └── LLT
+```
+├── README.md                        # 整体介绍
+├── build.py                         # editorkit编译产物打包脚本
+├── doc                              # 文档目录，包括设计文档，API接口文档等
+│   └── editkit_api.md               # API接口文档
+│   └─src
+│      └─main
+│          ├─cangjie                 # 源码目录
+│          │  ├─src
+│          │  │  ├─editor_kit        # 支持多语言的代码编辑库，为开发者提供便携代码的界面
+│          │  │  ├─language_base     # 语言词法高亮基类
+│          │  │  ├─language_c        # C语言词法高亮归类
+│          │  │  ├─language_cj       # Cangjie语言词法高亮归类
+│          │  │  ├─language_go       # Go语言词法高亮归类
+│          │  │  ├─language_java     # Java语言词法高亮归类
+│          │  │  ├─language_kotlin   # Kotlin语言词法高亮归类
+│          │  │  └─treesitter        # 语言词法解析库封装
+│          │  │  └─index.cj          # 默认页面
+│          │  │  └─main_ability.cj   # 页面主入口
+│          │  │  └─ability_stage.cj  # ability实体
 ```
 
-### 接口说明
+## 接口说明
 
-主要类和函数接口说明详见 [API](./doc/api.md)
+主要类和函数接口说明详见 [API](https://open.codehub.huawei.com/innersource/CangjieLang/Cangjie-Community/Cangjie-EditorKit/files?ref=editkit&filePath=doc%2Feditorkit_api.md&isFile=true)
 
+# 使用说明
 
-## 使用说明
+## 编译构建
 
-### 编译构建
-
-描述具体的编译过程：
+1. 使用cjpm进行构建
 
 ```shell
-cpm update
-cpm build
+cjpm build --target=aarch64-linux-ohos
 ```
 
-### 功能示例
-#### xxx 功能示例
+2. 使用cangjie studio构建
 
-功能示例描述:
+执行命令 build / Build Hap(s)/APP(s) / Build Hap(s)
 
-示例代码如下：
+## 三方库导入与使用
 
-```cangjie
-import xxx.*
-main() {
- xxxx
+### 导入
+
+1. 请确保当前环境安装了python3，在Cangjie-EditorKit文件文件夹下执行命令，生成Cangjie-EditorKit\editorkit 文件夹
+   ```shell
+   python build.py
+
+   # or
+
+   python3 build.py
+   ```
+2. 将 editorkit 文件夹放在工程目录"{cangjie_project_name}\entry\libs"
+3. 配置打包文件路径：{cangjie_project_name}\entry\src\main\cangjie\module.json 文件中 pakage_requires/path_option 添加 editorkit 文件夹路径
+
+### 使用
+
+```
+from editorkit import editor_kit.*
+```
+
+## 功能示例
+
+### editorKit库UI交互
+
+用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、缩进长度(tabLen)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、编辑器内代码（text，根据用户的编辑实时改变）的设置，进而实现代码高亮、滚动条等功能。
+
+定义示例代码如下：
+
+```
+from ohos import base.*
+from ohos import component.*
+from ohos import state_manage.*
+from ohos import state_macro_manage.*
+from std import collection.*
+from editorkit import editor_kit.*
+from editorkit import editor_kit.editorKitUtils.*
+
+@MainEntry
+@Component
+class MyView {
+    // 默认组件高度
+    @State var subHeight: Float64 = 300.0
+    // 默认组件宽度
+    @State var subWidth: Float64 = 380.0
+    // language 默认 C 语言
+    @State var language: LANGUAGETYPE = LANGUAGETYPE.C
+    // fontSize 默认 16fp
+    @State var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+    // tabLen 默认 4
+    @State var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+    // theme 默认 DARCULA
+    @State  var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+    // 当前文本编辑器内文本（全量文本，实时更新）
+    @State var text: String = ""
+    // 预制C语言模板，字符串格式
+    @State var template: String = """
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+
+}
+"""
+
+    func render() {
+        Column() {
+        	// 调用editorKit组件，并给属性赋初始值。
+            EditorKit(
+                language: language,
+                fontSize: fontSize,
+                themeName: themeName,
+                tabLen: tabLen,
+                template: template,
+                subHeight: subHeight,
+                subWidth: subWidth,
+                text: text,
+            )
+        }
+    }
 }
 ```
 
-执行结果如下：
+上面代码中通过修改代码实现相关功能，修改代码如下：
 
-```shell
-xxx
+```julia
+EditorKit(
+    language: language,
+    fontSize: fontSize,
+    themeName: themeName,
+    tabLen: tabLen,
+    template: template,
+    subHeight: subHeight,
+    subWidth: subWidth,
+    text: text,
+)
 ```
 
-#### xxx 功能示例
-
-功能示例描述:
-
-示例代码如下：
-
-```cangjie
-import xxx.*
-main() {
- xxxx
-}
-```
-
-执行结果如下：
-
-```shell
-xxx
-```
+当前默认语言为C语言，字体大小为16，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新
 
 ## 约束与限制
-描述环境限制，版本限制，依赖版本等
+
+当前基于  [OpenHarmony Cangjie Mobile1.1.0.B034](https://cmc-szv.clouddragon.huawei.com/cmcversion/index/releaseView?deltaId=10344368806823168&isSelect=Software)版本实现的
 
 ## 开源协议
-xxx License
 
 ## 参与贡献
 

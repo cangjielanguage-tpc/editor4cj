@@ -1,0 +1,27 @@
+package editor_kit.editorKitUtils
+
+public enum THEMENAMETYPE {
+    | DARCULA
+    | MONOKAI
+    | OBSIDIAN
+    | LADIES_NIGHT
+    | TOMORROW_NIGHT
+    | VISUAL_STUDIO
+    | INTELLIJ_LIGHT
+    | SOLARIZED_LIGHT
+    | ECLIPSE
+}
+
+public func convertThemeName(themeName: THEMENAMETYPE): String {
+    match(themeName) {
+        case THEMENAMETYPE.DARCULA => "DARCULA"
+        case THEMENAMETYPE.MONOKAI => "MONOKAI"
+        case THEMENAMETYPE.OBSIDIAN => "OBSIDIAN"
+        case THEMENAMETYPE.LADIES_NIGHT =>  "LADIES_NIGHT"
+        case THEMENAMETYPE.TOMORROW_NIGHT => "TOMORROW_NIGHT"
+        case THEMENAMETYPE.VISUAL_STUDIO => "VISUAL_STUDIO"
+        case THEMENAMETYPE.INTELLIJ_LIGHT => "INTELLIJ_LIGHT"
+        case THEMENAMETYPE.SOLARIZED_LIGHT => "SOLARIZED_LIGHT"
+        case THEMENAMETYPE.ECLIPSE => "ECLIPSE"
+    }
+}

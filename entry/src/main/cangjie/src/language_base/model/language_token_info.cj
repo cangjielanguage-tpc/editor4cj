@@ -1,0 +1,34 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package language_base.model
+
+public struct TokenInfo<T> {
+    private let start: UIntNative
+    private let end: UIntNative
+    private let name: String
+    private let tsType: T
+
+    public init(start: UIntNative, end: UIntNative, name: String, tsType: T) {
+        this.start = start
+        this.end = end
+        this.name = name
+        this.tsType = tsType
+    }
+
+    public func getStart(): UIntNative {
+        this.start
+    }
+
+    public func getEnd(): UIntNative {
+        this.end
+    }
+
+    public func getTsType(): T {
+        this.tsType
+    }
+
+    public func getName(): String {
+        this.name.toString()
+    }
+}
