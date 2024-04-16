@@ -1,0 +1,77 @@
+package language_java.lexer
+
+from std import collection.*
+import language_base.processor.*
+import language_base.common.*
+import language_base.model.*
+import treesitter.*
+
+public class JavaProcessor <: LanguageProcessor {
+    private var tokenList = ArrayList<TokenInfo<JAVATOKEN>>()
+
+    public func getTokenList() {
+        this.tokenList
+    }
+
+    public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
+        let nodeType = node.getNodeType().toString()
+        let startByte = UIntNative(node.getStartByte())
+        let endByte = UIntNative(node.getEndByte())
+        let nameStr = source[Int64(startByte)..Int64(endByte)]
+
+        var tsType = getJavaTokenFromStr(nodeType)
+        match(parent) {
+            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+                                    if (pNode.getNodeType().toString() == "method_declaration" && nodeType.toString() == "identifier") {
+                                        tsType = JAVATOKEN.FUNCTION
+                                    }
+                                }
+
+            case None => "none"
+        }
+        let token = TokenInfo(startByte, endByte, nameStr, tsType)
+        this.tokenList.append(token)
+        let typeStr = printJavaTOKEN(tsType)
+
+        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
+    }
+
+    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        if (node.getNodeType().toString() == "string_literal") {
+            pushTokenList(source, node, parent)
+            return
+        }
+
+        var count: UInt32 = node.getChildCount()
+        if (count == 0) {
+            let nodeStart = node.getStartByte()
+            let nodeEnd = node.getEndByte()
+            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, start, end, node)
+        }
+    }
+
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
+        let parser = Parser()
+        let language = getLanguageFromStr("Java")
+        parser.setLanguage(language)
+        let pContent = getProcessedContent(spansValue)
+        let tree: Tree = parser.parseString(pContent)
+        let rootNode: Node = tree.getRootNode()
+        this.tokenList.clear()
+        getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+        tree.close()
+        parser.close()
+    }
+}
