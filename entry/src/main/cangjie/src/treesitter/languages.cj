@@ -23,4 +23,8 @@ public class Languages {
     public static func Go(): CPointer<Unit> {
         unsafe { tree_sitter_go() }
     }
+
+    public static func Swift(): CPointer<Unit> {
+        unsafe { tree_sitter_swift() }
+    }
 }

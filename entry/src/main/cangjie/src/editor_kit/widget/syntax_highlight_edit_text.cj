@@ -7,6 +7,7 @@ import language_cj.*
 import language_go.*
 import language_java.*
 import language_kotlin.*
+import language_swift.*
 import editor_kit.utils.*
 from std import collection.*
 from std import time.*
@@ -48,6 +49,7 @@ public class SyntaxHighlightEditText {
                case "Go" => GoLanguage(languageName)
                case "Java" => JavaLanguage(languageName)
                case "Kotlin" => KotlinLanguage(languageName)
+               case "Swift" => SwiftLanguage(languageName)
                case _ => CLanguage(languageName)
             }
         }
@@ -133,11 +135,9 @@ public class SyntaxHighlightEditText {
                 let processedResults = processHighlightResults(highlightResults)
                 let curThread = Thread.currentThread
                 if (!curThread.hasPendingCancellation && processedResults.size > 0) {
-                    if (highlightResults.size > 0) {
-                        launch {
-                            if (!curThread.hasPendingCancellation) {
-                                updateSyntaxHighlighting(controller, themeName, fontSize, spanValue, processedResults, lineStart, lineEnd)
-                            }
+                    launch {
+                        if (!curThread.hasPendingCancellation) {
+                            updateSyntaxHighlighting(controller, themeName, fontSize, spanValue, processedResults, lineStart, lineEnd)
                         }
                     }
                 }

@@ -33,6 +33,7 @@ foreign {
     func tree_sitter_kotlin(): CPointer<Unit>
     func tree_sitter_java(): CPointer<Unit>
     func tree_sitter_go(): CPointer<Unit>
+    func tree_sitter_swift(): CPointer<Unit>
 }
 
 @C

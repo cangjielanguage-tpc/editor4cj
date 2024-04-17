@@ -35,6 +35,8 @@
       path = "../../../../library"
     [ffi.c.kotlin_parser]
       path = "../../../../library"
+    [ffi.c.swift_parser]
+      path = "../../../../library"
 
 [profile]
   build = {incremental = false, lto = ""}

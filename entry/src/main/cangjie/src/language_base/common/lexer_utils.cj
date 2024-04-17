@@ -17,6 +17,7 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Kotlin" => Languages.Kotlin()
         case "Java" => Languages.Java()
         case "Go" => Languages.Go()
+        case "Swift" => Languages.Swift()
         case _ => throw Exception()
     }
 }
