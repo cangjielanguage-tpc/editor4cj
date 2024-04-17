@@ -9,7 +9,7 @@
   compile-option = ""
   description = "CangjieUI Application"
   link-option = ""
-  name = "ohos_app"
+  name = "editorkit"
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""

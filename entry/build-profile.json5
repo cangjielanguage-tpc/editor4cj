@@ -9,7 +9,7 @@
   ],
   "targets": [
     {
-      "name": "default"
+      "name": "editorkit"
     },
     {
       "name": "ohosTest"
