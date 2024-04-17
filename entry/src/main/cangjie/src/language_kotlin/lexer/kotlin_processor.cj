@@ -41,9 +41,11 @@ public class KotlinProcessor <: LanguageProcessor {
             return
         }
 
-        if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line") {
-            pushTokenList(source, node, parent)
-            return
+        if (!node.hasError() && !node.isMissing()) {
+            if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line") {
+                pushTokenList(source, node, parent)
+                return
+            }
         }
 
         var count: UInt32 = node.getChildCount()

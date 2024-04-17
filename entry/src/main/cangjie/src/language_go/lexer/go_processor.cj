@@ -41,7 +41,7 @@ public class GoProcessor <: LanguageProcessor {
             return
         }
 
-        if (node.getNodeType().toString() == "interpreted_string_literal") {
+        if (!node.hasError() && !node.isMissing() && node.getNodeType().toString() == "interpreted_string_literal") {
             pushTokenList(source, node, parent)
             return
         }

@@ -41,7 +41,7 @@ public class JavaProcessor <: LanguageProcessor {
             return
         }
 
-        if (node.getNodeType().toString() == "string_literal") {
+        if (!node.hasError() && !node.isMissing() && node.getNodeType().toString() == "string_literal") {
             pushTokenList(source, node, parent)
             return
         }
