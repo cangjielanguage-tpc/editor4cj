@@ -102,6 +102,7 @@ public enum LANGUAGETYPE {
     | GO
     | JAVA
     | KOTLIN
+    | SWIFT
 }
 
 public func convertLanguage(language: LANGUAGETYPE): String {
@@ -111,6 +112,7 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.GO => "Go"
         case LANGUAGETYPE.JAVA => "Java"
         case LANGUAGETYPE.KOTLIN => "Kotlin"
+        case LANGUAGETYPE.SWIFT => "Swift"
     }
 }
 ```
@@ -238,7 +240,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 """
 
     let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT]
     let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
     let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
 
@@ -277,6 +279,13 @@ class Solution {
             case LANGUAGETYPE.KOTLIN => return """
 class Solution {
     fun twoSum(nums: IntArray, target: Int): IntArray {
+
+    }
+}
+"""
+            case LANGUAGETYPE.SWIFT => return """
+class Solution {
+    func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
 
     }
 }

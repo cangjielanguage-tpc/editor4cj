@@ -6,6 +6,7 @@ public enum LANGUAGETYPE {
     | GO
     | JAVA
     | KOTLIN
+    | SWIFT
 }
 
 public func convertLanguage(language: LANGUAGETYPE): String {
@@ -15,5 +16,6 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.GO => "Go"
         case LANGUAGETYPE.JAVA => "Java"
         case LANGUAGETYPE.KOTLIN => "Kotlin"
+        case LANGUAGETYPE.SWIFT => "Swift"
     }
 }

@@ -7,7 +7,7 @@
 ## 特性
 
 * 支持代码编辑功能
-* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin语言
+* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift语言
 * 支持代码滚动功能
 * 支持自动缩进功能
 * 支持语言切换、模板代码显示功能
