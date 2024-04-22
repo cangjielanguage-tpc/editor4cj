@@ -1,0 +1,85 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package language_python.lexer
+
+from std import collection.*
+import language_base.processor.*
+import language_base.common.*
+import language_base.model.*
+import treesitter.*
+
+public class PythonProcessor <: LanguageProcessor {
+    private var tokenList = ArrayList<TokenInfo<PYTHONTOKEN>>()
+
+    public func getTokenList() {
+        this.tokenList
+    }
+
+    public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
+        let nodeType = node.getNodeType().toString()
+        let startByte = UIntNative(node.getStartByte())
+        let endByte = UIntNative(node.getEndByte())
+        let nameStr = source[Int64(startByte)..Int64(endByte)]
+
+        var tsType = getPythonTokenFromStr(nodeType, nameStr)
+        match(parent) {
+            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+                                    if(pNode.getNodeType().toString() == "function_definition" && nodeType == "identifier") {
+                                       tsType = PYTHONTOKEN.FUNCTION
+                                    } else if(pNode.getNodeType().toString() == "type" && nodeType == "identifier") {
+                                        tsType = PYTHONTOKEN.TYPE_IDENTIFIER
+                                    }
+                                }
+
+            case None => "none"
+        }
+        let token = TokenInfo(startByte, endByte, nameStr, tsType)
+        this.tokenList.append(token)
+        let typeStr = printPythonTOKEN(tsType)
+
+        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
+    }
+
+    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        if (!node.hasError() && !node.isMissing() && node.getNodeType().toString() == "string") {
+            pushTokenList(source, node, parent)
+            return
+        }
+
+        var count: UInt32 = node.getChildCount()
+        let nodeStart = node.getStartByte()
+        if (nodeStart > end) {
+            return
+        }
+        if (count == 0) {
+            let nodeEnd = node.getEndByte()
+            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, start, end, node)
+        }
+    }
+
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
+        let parser = Parser()
+        let language = getLanguageFromStr("Python")
+        parser.setLanguage(language)
+        let pContent = getProcessedContent(spansValue)
+        let tree: Tree = parser.parseString(pContent)
+        let rootNode: Node = tree.getRootNode()
+        this.tokenList.clear()
+        getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+        tree.close()
+        parser.close()
+    }
+}

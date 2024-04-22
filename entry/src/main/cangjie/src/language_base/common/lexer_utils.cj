@@ -18,6 +18,12 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Java" => Languages.Java()
         case "Go" => Languages.Go()
         case "Swift" => Languages.Swift()
+        case "C#" => Languages.CSharp()
+        case "C++" => Languages.Cpp()
+        case "Javascript" => Languages.Javascript()
+        case "Typescript" => Languages.Typescript()
+        case "Rust" => Languages.Rust()
+        case "Python" => Languages.Python()
         case _ => throw Exception()
     }
 }

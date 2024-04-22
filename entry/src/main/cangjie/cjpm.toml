@@ -37,6 +37,18 @@
       path = "../../../../library"
     [ffi.c.swift_parser]
       path = "../../../../library"
+    [ffi.c.cpp_parser]
+      path = "../../../../library"
+    [ffi.c.csharp_parser]
+      path = "../../../../library"
+    [ffi.c.javascript_parser]
+      path = "../../../../library"
+    [ffi.c.python_parser]
+      path = "../../../../library"
+    [ffi.c.rust_parser]
+      path = "../../../../library"
+    [ffi.c.typescript_parser]
+      path = "../../../../library"
 
 [profile]
   build = {incremental = false, lto = ""}

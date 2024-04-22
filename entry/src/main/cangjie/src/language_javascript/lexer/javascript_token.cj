@@ -1,0 +1,303 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package language_javascript.lexer
+
+public enum JAVASCRIPTTOKEN {
+    | NUMBER_LITERAL
+
+    | FUNC
+    | PROTOTYPE
+    | DEBUGGER
+    | SUPER
+    | THIS
+    | ASYNC
+    | AWAIT
+    | EXPORT
+    | FROM
+    | EXTENDS
+    | FINAL
+    | IMPLEMENTS
+    | NATIVE
+    | PRIVATE
+    | PROTECTED
+    | PUBLIC
+    | STATIC
+    | SYNCHRONIZED
+    | THROWS
+    | TRANSIENT
+    | VOLATILE
+    | YIELD
+    | DELETE
+    | NEW
+    | IN
+    | INSTANCEOF
+    | TYPEOF
+    | OF
+    | WITH
+    | BREAK
+    | CASE
+    | CATCH
+    | CONTINUE
+    | DEFAULT
+    | DO
+    | ELSE
+    | FINALLY
+    | FOR
+    | GOTO
+    | IF
+    | IMPORT
+    | PACKAGE
+    | RETURN
+    | SWITCH
+    | THROW
+    | TRY
+    | WHILE
+    | GET
+    | SET
+    | AS
+    | STATIC_GET
+
+    | CLASS
+    | INTERFACE
+    | ENUM
+    | BOOLEAN
+    | BYTE
+    | CHAR
+    | DOUBLE
+    | FLOAT
+    | INT
+    | LONG
+    | SHORT
+    | VOID
+    | CONST
+    | VAR
+    | LET
+
+    | TRUE
+    | FALSE
+    | NULL
+    | NAN
+    | UNDEFINED
+
+    | EQEQ
+    | NOTEQ
+    | OROR
+    | PLUSPLUS
+    | MINUSMINUS
+
+    | LT
+    | LTLT
+    | LTEQ
+    | LTLTEQ
+
+    | GT
+    | GTGT
+    | GTGTGT
+    | GTEQ
+    | GTGTEQ
+    | GTGTGTEQ
+
+    | AND
+    | ANDAND
+
+    | PLUSEQ
+    | MINUSEQ
+    | MULTEQ
+    | DIVEQ
+    | ANDEQ
+    | OREQ
+    | XOREQ
+    | MODEQ
+
+    | LPAREN
+    | RPAREN
+    | LBRACE
+    | RBRACE
+    | LBRACK
+    | RBRACK
+    | SEMICOLON
+    | COMMA
+    | DOT
+    | ELLIPSIS
+
+    | EQ
+    | NOT
+    | TILDE
+    | QUEST
+    | COLON
+    | PLUS
+    | MINUS
+    | MULT
+    | DIV
+    | OR
+    | XOR
+    | MOD
+    | ARROW
+    | MULTI_EQ
+    | AND_ED
+    | OR_EQ
+    | MULTI_MULTI
+    | EQEQEQ
+    | NOTEQEQ
+    | TICK
+    | DOLLAR_LBRACE
+    | AT
+    | QUEST_DOT
+
+    | SHEBANG
+
+    | QUOTED_STRING
+
+    | COMMENT
+
+    | FUNCTION
+
+    | IDENTIFIER
+    | WHITESPACE
+    | BAD_CHARACTER
+
+}
+
+public func printJavascriptTOKEN(javascriptToken: JAVASCRIPTTOKEN): String {
+    match (javascriptToken) {
+        case JAVASCRIPTTOKEN.NUMBER_LITERAL => "NUMBER_LITERAL"
+        case JAVASCRIPTTOKEN.FUNC => "FUNC"
+        case JAVASCRIPTTOKEN.PROTOTYPE => "PROTOTYPE"
+        case JAVASCRIPTTOKEN.DEBUGGER => "DEBUGGER"
+        case JAVASCRIPTTOKEN.SUPER => "SUPER"
+        case JAVASCRIPTTOKEN.THIS => "THIS"
+        case JAVASCRIPTTOKEN.ASYNC => "ASYNC"
+        case JAVASCRIPTTOKEN.AWAIT => "AWAIT"
+        case JAVASCRIPTTOKEN.EXPORT => "EXPORT"
+        case JAVASCRIPTTOKEN.FROM => "FROM"
+        case JAVASCRIPTTOKEN.EXTENDS => "EXTENDS"
+        case JAVASCRIPTTOKEN.FINAL => "FINAL"
+        case JAVASCRIPTTOKEN.IMPLEMENTS => "IMPLEMENTS"
+        case JAVASCRIPTTOKEN.NATIVE => "NATIVE"
+        case JAVASCRIPTTOKEN.PRIVATE => "PRIVATE"
+        case JAVASCRIPTTOKEN.PROTECTED => "PROTECTED"
+        case JAVASCRIPTTOKEN.PUBLIC => "PUBLIC"
+        case JAVASCRIPTTOKEN.STATIC => "STATIC"
+        case JAVASCRIPTTOKEN.SYNCHRONIZED => "SYNCHRONIZED"
+        case JAVASCRIPTTOKEN.THROWS => "THROWS"
+        case JAVASCRIPTTOKEN.TRANSIENT => "TRANSIENT"
+        case JAVASCRIPTTOKEN.VOLATILE => "VOLATILE"
+        case JAVASCRIPTTOKEN.YIELD => "YIELD"
+        case JAVASCRIPTTOKEN.DELETE => "DELETE"
+        case JAVASCRIPTTOKEN.NEW => "NEW"
+        case JAVASCRIPTTOKEN.IN => "IN"
+        case JAVASCRIPTTOKEN.INSTANCEOF => "INSTANCEOF"
+        case JAVASCRIPTTOKEN.TYPEOF => "TYPEOF"
+        case JAVASCRIPTTOKEN.OF => "OF"
+        case JAVASCRIPTTOKEN.WITH => "WITH"
+        case JAVASCRIPTTOKEN.BREAK => "BREAK"
+        case JAVASCRIPTTOKEN.CASE => "CASE"
+        case JAVASCRIPTTOKEN.CATCH => "CATCH"
+        case JAVASCRIPTTOKEN.CONTINUE => "CONTINUE"
+        case JAVASCRIPTTOKEN.DEFAULT => "DEFAULT"
+        case JAVASCRIPTTOKEN.DO => "DO"
+        case JAVASCRIPTTOKEN.ELSE => "ELSE"
+        case JAVASCRIPTTOKEN.FINALLY => "FINALLY"
+        case JAVASCRIPTTOKEN.FOR => "FOR"
+        case JAVASCRIPTTOKEN.GOTO => "GOTO"
+        case JAVASCRIPTTOKEN.IF => "IF"
+        case JAVASCRIPTTOKEN.IMPORT => "IMPORT"
+        case JAVASCRIPTTOKEN.PACKAGE => "PACKAGE"
+        case JAVASCRIPTTOKEN.RETURN => "RETURN"
+        case JAVASCRIPTTOKEN.SWITCH => "SWITCH"
+        case JAVASCRIPTTOKEN.THROW => "THROW"
+        case JAVASCRIPTTOKEN.TRY => "TRY"
+        case JAVASCRIPTTOKEN.WHILE => "WHILE"
+        case JAVASCRIPTTOKEN.GET => "GET"
+        case JAVASCRIPTTOKEN.SET => "SET"
+        case JAVASCRIPTTOKEN.AS => "AS"
+        case JAVASCRIPTTOKEN.STATIC_GET => "STATIC_GET"
+        case JAVASCRIPTTOKEN.CLASS => "CLASS"
+        case JAVASCRIPTTOKEN.INTERFACE => "INTERFACE"
+        case JAVASCRIPTTOKEN.ENUM => "ENUM"
+        case JAVASCRIPTTOKEN.BOOLEAN => "BOOLEAN"
+        case JAVASCRIPTTOKEN.BYTE => "BYTE"
+        case JAVASCRIPTTOKEN.CHAR => "CHAR"
+        case JAVASCRIPTTOKEN.DOUBLE => "DOUBLE"
+        case JAVASCRIPTTOKEN.FLOAT => "FLOAT"
+        case JAVASCRIPTTOKEN.INT => "INT"
+        case JAVASCRIPTTOKEN.LONG => "LONG"
+        case JAVASCRIPTTOKEN.SHORT => "SHORT"
+        case JAVASCRIPTTOKEN.VOID => "VOID"
+        case JAVASCRIPTTOKEN.CONST => "CONST"
+        case JAVASCRIPTTOKEN.VAR => "VAR"
+        case JAVASCRIPTTOKEN.LET => "LET"
+        case JAVASCRIPTTOKEN.TRUE => "TRUE"
+        case JAVASCRIPTTOKEN.FALSE => "FALSE"
+        case JAVASCRIPTTOKEN.NULL => "NULL"
+        case JAVASCRIPTTOKEN.NAN => "NAN"
+        case JAVASCRIPTTOKEN.UNDEFINED => "UNDEFINED"
+        case JAVASCRIPTTOKEN.EQEQ => "EQEQ"
+        case JAVASCRIPTTOKEN.NOTEQ => "NOTEQ"
+        case JAVASCRIPTTOKEN.OROR => "OROR"
+        case JAVASCRIPTTOKEN.PLUSPLUS => "PLUSPLUS"
+        case JAVASCRIPTTOKEN.MINUSMINUS => "MINUSMINUS"
+        case JAVASCRIPTTOKEN.LT => "LT"
+        case JAVASCRIPTTOKEN.LTLT => "LTLT"
+        case JAVASCRIPTTOKEN.LTEQ => "LTEQ"
+        case JAVASCRIPTTOKEN.LTLTEQ => "LTLTEQ"
+        case JAVASCRIPTTOKEN.GT => "GT"
+        case JAVASCRIPTTOKEN.GTGT => "GTGT"
+        case JAVASCRIPTTOKEN.GTGTGT => "GTGTGT"
+        case JAVASCRIPTTOKEN.GTEQ => "GTEQ"
+        case JAVASCRIPTTOKEN.GTGTEQ => "GTGTEQ"
+        case JAVASCRIPTTOKEN.GTGTGTEQ => "GTGTGTEQ"
+        case JAVASCRIPTTOKEN.AND => "AND"
+        case JAVASCRIPTTOKEN.ANDAND => "ANDAND"
+        case JAVASCRIPTTOKEN.PLUSEQ => "PLUSEQ"
+        case JAVASCRIPTTOKEN.MINUSEQ => "MINUSEQ"
+        case JAVASCRIPTTOKEN.MULTEQ => "MULTEQ"
+        case JAVASCRIPTTOKEN.DIVEQ => "DIVEQ"
+        case JAVASCRIPTTOKEN.ANDEQ => "ANDEQ"
+        case JAVASCRIPTTOKEN.OREQ => "OREQ"
+        case JAVASCRIPTTOKEN.XOREQ => "XOREQ"
+        case JAVASCRIPTTOKEN.MODEQ => "MODEQ"
+        case JAVASCRIPTTOKEN.LPAREN => "LPAREN"
+        case JAVASCRIPTTOKEN.RPAREN => "RPAREN"
+        case JAVASCRIPTTOKEN.LBRACE => "LBRACE"
+        case JAVASCRIPTTOKEN.RBRACE => "RBRACE"
+        case JAVASCRIPTTOKEN.LBRACK => "LBRACK"
+        case JAVASCRIPTTOKEN.RBRACK => "RBRACK"
+        case JAVASCRIPTTOKEN.SEMICOLON => "SEMICOLON"
+        case JAVASCRIPTTOKEN.COMMA => "COMMA"
+        case JAVASCRIPTTOKEN.DOT => "DOT"
+        case JAVASCRIPTTOKEN.ELLIPSIS => "ELLIPSIS"
+        case JAVASCRIPTTOKEN.EQ => "EQ"
+        case JAVASCRIPTTOKEN.NOT => "NOT"
+        case JAVASCRIPTTOKEN.TILDE => "TILDE"
+        case JAVASCRIPTTOKEN.QUEST => "QUEST"
+        case JAVASCRIPTTOKEN.COLON => "COLON"
+        case JAVASCRIPTTOKEN.PLUS => "PLUS"
+        case JAVASCRIPTTOKEN.MINUS => "MINUS"
+        case JAVASCRIPTTOKEN.MULT => "MULT"
+        case JAVASCRIPTTOKEN.DIV => "DIV"
+        case JAVASCRIPTTOKEN.OR => "OR"
+        case JAVASCRIPTTOKEN.XOR => "XOR"
+        case JAVASCRIPTTOKEN.MOD => "MOD"
+        case JAVASCRIPTTOKEN.ARROW => "ARROW"
+        case JAVASCRIPTTOKEN.MULTI_EQ => "MULTI_EQ"
+        case JAVASCRIPTTOKEN.AND_ED => "AND_ED"
+        case JAVASCRIPTTOKEN.OR_EQ => "OR_EQ"
+        case JAVASCRIPTTOKEN.MULTI_MULTI => "MULTI_MULTI"
+        case JAVASCRIPTTOKEN.EQEQEQ => "EQEQEQ"
+        case JAVASCRIPTTOKEN.NOTEQEQ => "NOTEQEQ"
+        case JAVASCRIPTTOKEN.TICK => "TICK"
+        case JAVASCRIPTTOKEN.DOLLAR_LBRACE => "DOLLAR_LBRACE"
+        case JAVASCRIPTTOKEN.AT => "AT"
+        case JAVASCRIPTTOKEN.QUEST_DOT => "QUEST_DOT"
+        case JAVASCRIPTTOKEN.SHEBANG => "SHEBANG"
+        case JAVASCRIPTTOKEN.QUOTED_STRING => "QUOTED_STRING"
+        case JAVASCRIPTTOKEN.COMMENT => "COMMENT"
+        case JAVASCRIPTTOKEN.FUNCTION => "FUNCTION"
+        case JAVASCRIPTTOKEN.IDENTIFIER => "IDENTIFIER"
+        case JAVASCRIPTTOKEN.WHITESPACE => "WHITESPACE"
+        case JAVASCRIPTTOKEN.BAD_CHARACTER => "BAD_CHARACTER"
+
+    }
+}

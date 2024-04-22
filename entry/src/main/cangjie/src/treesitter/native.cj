@@ -34,6 +34,12 @@ foreign {
     func tree_sitter_java(): CPointer<Unit>
     func tree_sitter_go(): CPointer<Unit>
     func tree_sitter_swift(): CPointer<Unit>
+    func tree_sitter_cpp(): CPointer<Unit>
+    func tree_sitter_c_sharp(): CPointer<Unit>
+    func tree_sitter_javascript(): CPointer<Unit>
+    func tree_sitter_tsx(): CPointer<Unit>
+    func tree_sitter_rust(): CPointer<Unit>
+    func tree_sitter_python(): CPointer<Unit>
 }
 
 @C
