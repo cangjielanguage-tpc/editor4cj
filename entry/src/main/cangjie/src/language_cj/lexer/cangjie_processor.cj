@@ -36,7 +36,6 @@ public class CangjieProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
         let typeStr = printCJTOKEN(tsType)
-        AppLog.info("ly -- type: ${typeStr}, name: ${nameStr}")
         printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 

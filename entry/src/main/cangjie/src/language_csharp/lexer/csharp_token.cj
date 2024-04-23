@@ -123,39 +123,32 @@ public enum CSHARPTOKEN {
     | MOD
     | MULT
     | MINUS
-
     | PLUSEQ
     | DIVEQ
     | MODEQ
     | MULTEQ
     | MINUSEQ
-
     | EQ
-
     | AND
     | LTLT
     | TILDE
     | OR
     | GTGT
     | XOR
-
     | ANDEQ
     | LTLTEQ
     | OREQ
     | GTGTEQ
     | XOREQ
-
     | EQEQ
     | GT
     | GTEQ
     | NOTEQ
     | LT
     | LTEQ
-
     | ANDAND
     | NOT
     | OROR
-
     | LPAREN
     | RPAREN
     | LBRACE
@@ -178,6 +171,7 @@ public enum CSHARPTOKEN {
     | LBRACE_LBRACE
 
     | PREPROCESSOR
+
     | DOUBLE_QUOTED_STRING
     | SINGLE_QUOTED_STRING
 
@@ -186,7 +180,9 @@ public enum CSHARPTOKEN {
     | FUNCTION
 
     | IDENTIFIER
+
     | WHITESPACE
+
     | BAD_CHARACTER
 }
 
