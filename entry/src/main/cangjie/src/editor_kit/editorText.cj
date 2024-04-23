@@ -196,37 +196,7 @@ public class EditorKit {
                     })
                     .onPaste({ event: PasteEvent =>
                         event.preventDefault()
-
-                        let systemPasteboard: SystemPasteboard = getSystemPasteboard()
-                        let pasteData = systemPasteboard.getData()
-                        let count: Int64 = pasteData.getRecordCount();
-                        var textAll: String = ""
-                        for (i in 0..count) {
-                            textAll += pasteData.getRecord(Int32(i)).toPlainText()
-                        }
-
-                        let copy_start = start
-                        let copy_end = end
-                        controller.deleteSpans(
-                          start: start,
-                          end: end
-                        )
-
-                        controller.addTextSpan(
-                            value: textAll,
-                            options: RichEditorTextSpanOptions(
-                                offset: copy_start,
-                                style: RichEditorTextStyle(
-                                    fontColor: Color(0X000000),
-                                    fontSize:  convertFontSize(fontSize).vp,
-                                    ),
-                                )
-                        )
-
-                        getFullText()
-                        getLines()
-                        updateEditorSpanStyle()
-                        controller.setCaretOffset(Int64(copy_start))
+                        manualPasteProcess()
                 })
             }
 
@@ -235,6 +205,39 @@ public class EditorKit {
         .scrollBar(BarState.On)
         .height(subHeight)
         .width(subWidth)
+    }
+
+    private func manualPasteProcess() {
+        let systemPasteboard: SystemPasteboard = getSystemPasteboard()
+        let pasteData = systemPasteboard.getData()
+        let count: Int64 = pasteData.getRecordCount();
+        var textAll: String = ""
+        for (i in 0..count) {
+            textAll += pasteData.getRecord(Int32(i)).toPlainText()
+        }
+
+        let copy_start = start
+        let copy_end = end
+        controller.deleteSpans(
+          start: start,
+          end: end
+        )
+
+        controller.addTextSpan(
+            value: textAll,
+            options: RichEditorTextSpanOptions(
+                offset: copy_start,
+                style: RichEditorTextStyle(
+                    fontColor: Color(0X000000),
+                    fontSize:  convertFontSize(fontSize).vp,
+                    ),
+                )
+        )
+
+        getFullText()
+        getLines()
+        updateEditorSpanStyle()
+        controller.setCaretOffset(Int64(copy_start))
     }
 
     /*
