@@ -36,7 +36,7 @@ public class CangjieProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
         let typeStr = printCJTOKEN(tsType)
-
+        AppLog.info("ly -- type: ${typeStr}, name: ${nameStr}")
         printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
@@ -47,7 +47,7 @@ public class CangjieProcessor <: LanguageProcessor {
 
         if (!node.hasError() && !node.isMissing()) {
             if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
-                node.getNodeType().toString() == "lineStringLiteral") {
+                node.getNodeType().toString() == "lineStringLiteral" || node.getNodeType().toString() == "multiLineStringLiteral") {
                 pushTokenList(source, node, parent)
                 return
             }
