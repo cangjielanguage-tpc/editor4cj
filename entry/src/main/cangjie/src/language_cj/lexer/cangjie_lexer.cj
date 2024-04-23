@@ -141,7 +141,7 @@ func getCJTokenFromStr(str: String, name: String): CJTOKEN {
         case "#" => CJTOKEN.POUND
         case "\\" => CJTOKEN.BSLASH
 
-        case "WS" | "\"" | "b\"" | "jQuoteOpen" | "\"\"\"" | "b'" | "'" | "lineStringContent_token1" | "multilineRawStringLiteral" | "multiLineStringContent" | "lineStringContent"  => CJTOKEN.QUOTED_STRING
+        case "WS" | "\"" | "b\"" | "jQuoteOpen" | "\"\"\"" | "b'" | "'" | "lineStringContent_token1" | "multilineRawStringLiteral" | "multiLineStringContent" | "lineStringContent" | "lineStringLiteral" => CJTOKEN.QUOTED_STRING
 
         case "MAIN" | "println" | "print" => CJTOKEN.FUNCTION
 

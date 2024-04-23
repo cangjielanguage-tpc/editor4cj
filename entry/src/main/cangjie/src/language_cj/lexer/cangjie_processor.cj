@@ -40,6 +40,38 @@ public class CangjieProcessor <: LanguageProcessor {
         printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
+    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        if (!node.hasError() && !node.isMissing()) {
+            if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
+                node.getNodeType().toString() == "lineStringLiteral") {
+                pushTokenList(source, node, parent)
+                return
+            }
+        }
+
+        var count: UInt32 = node.getChildCount()
+        let nodeStart = node.getStartByte()
+        if (nodeStart > end) {
+            return
+        }
+        if (count == 0) {
+            let nodeEnd = node.getEndByte()
+            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, start, end, node)
+        }
+    }
+
     public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
         let parser = Parser()
         let language = getLanguageFromStr("Cangjie")
