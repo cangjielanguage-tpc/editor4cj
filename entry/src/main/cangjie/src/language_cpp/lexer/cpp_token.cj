@@ -5,6 +5,7 @@ package language_cpp.lexer
 
 public enum CPPTOKEN {
     | NUMBER_LITERAL
+
     | AUTO
     | BREAK
     | CASE
@@ -54,14 +55,6 @@ public enum CPPTOKEN {
     | WHILE
     | RETURN
     | RESTRICT
-    | NULL
-    | TRUE
-    | FALSE
-    | LONG
-    | SHORT
-    | SIGNED
-    | UNSIGNED
-    | PRIMITIVE_TYPE
     | OPERATOR_KEYWORD
     | THREAD_LOCAL
     | NOEXCEPT
@@ -82,7 +75,19 @@ public enum CPPTOKEN {
     | NORETURN
     | COMPL
     | EXTERNAL_KEYWORD
+
+    | NULL
+    | TRUE
+    | FALSE
+
+    | LONG
+    | SHORT
+    | SIGNED
+    | UNSIGNED
+    | PRIMITIVE_TYPE
+
     | FUNCTION
+
     | TRIGRAPH
     | EQ
     | PLUS
@@ -116,12 +121,9 @@ public enum CPPTOKEN {
     | OROR
     | QUEST
     | COLON
-    | COMMA
     | NOT
     | PLUSPLUS
     | MINUSMINUS
-    | DOT
-    | SEMICOLON
     | LPAREN
     | RPAREN
     | LBRACE
@@ -138,14 +140,21 @@ public enum CPPTOKEN {
     | ARROW_MULTI
     | LRPAREN
     | LRBRACK
+
     | __DATE__
     | __TIME__
     | __FILE__
     | __LINE__
     | __STDC__
     | PREPROCESSOR
+
     | QUOTED_STRING
+
     | COMMENT
+
+    | COMMA
+    | DOT
+    | SEMICOLON
     | IDENTIFIER
     | WHITESPACE
     | BAD_CHARACTER

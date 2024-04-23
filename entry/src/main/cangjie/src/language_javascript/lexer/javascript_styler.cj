@@ -1,0 +1,176 @@
+package language_javascript.lexer
+
+from std import collection.*
+import language_base.model.*
+import language_base.styler.*
+import language_base.processor.*
+import treesitter.*
+from ohos import base.*
+from ohos import component.*
+
+public class JavascriptStyler <: LanguageStyler {
+    private var languageName: String
+
+    public init(languageName: String) {
+        this.languageName = languageName
+    }
+
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+        var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
+        let JavascriptProcessor = JavascriptProcessor()
+        JavascriptProcessor.execute(spansValue, lineStart, lineEnd)
+        var lexer = JavascriptProcessor.getTokenList()
+
+        for (tokenInfo in lexer) {
+            match(tokenInfo.getTsType()) {
+                case JAVASCRIPTTOKEN.NUMBER_LITERAL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.NUMBER, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                   syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.EQEQ
+                     | JAVASCRIPTTOKEN.NOTEQ
+                     | JAVASCRIPTTOKEN.OROR
+                     | JAVASCRIPTTOKEN.PLUSPLUS
+                     | JAVASCRIPTTOKEN.MINUSMINUS
+                     | JAVASCRIPTTOKEN.LT
+                     | JAVASCRIPTTOKEN.LTLT
+                     | JAVASCRIPTTOKEN.LTEQ
+                     | JAVASCRIPTTOKEN.LTLTEQ
+                     | JAVASCRIPTTOKEN.GT
+                     | JAVASCRIPTTOKEN.GTGT
+                     | JAVASCRIPTTOKEN.GTGTGT
+                     | JAVASCRIPTTOKEN.GTEQ
+                     | JAVASCRIPTTOKEN.GTGTEQ
+                     | JAVASCRIPTTOKEN.GTGTGTEQ
+                     | JAVASCRIPTTOKEN.AND
+                     | JAVASCRIPTTOKEN.ANDAND
+                     | JAVASCRIPTTOKEN.PLUSEQ
+                     | JAVASCRIPTTOKEN.MINUSEQ
+                     | JAVASCRIPTTOKEN.MULTEQ
+                     | JAVASCRIPTTOKEN.DIVEQ
+                     | JAVASCRIPTTOKEN.ANDEQ
+                     | JAVASCRIPTTOKEN.OREQ
+                     | JAVASCRIPTTOKEN.XOREQ
+                     | JAVASCRIPTTOKEN.MODEQ
+                     | JAVASCRIPTTOKEN.LPAREN
+                     | JAVASCRIPTTOKEN.RPAREN
+                     | JAVASCRIPTTOKEN.LBRACE
+                     | JAVASCRIPTTOKEN.RBRACE
+                     | JAVASCRIPTTOKEN.LBRACK
+                     | JAVASCRIPTTOKEN.RBRACK
+                     | JAVASCRIPTTOKEN.ELLIPSIS
+                     | JAVASCRIPTTOKEN.EQ
+                     | JAVASCRIPTTOKEN.NOT
+                     | JAVASCRIPTTOKEN.TILDE
+                     | JAVASCRIPTTOKEN.QUEST
+                     | JAVASCRIPTTOKEN.COLON
+                     | JAVASCRIPTTOKEN.PLUS
+                     | JAVASCRIPTTOKEN.MINUS
+                     | JAVASCRIPTTOKEN.MULT
+                     | JAVASCRIPTTOKEN.DIV
+                     | JAVASCRIPTTOKEN.OR
+                     | JAVASCRIPTTOKEN.XOR
+                     | JAVASCRIPTTOKEN.MOD
+                     | JAVASCRIPTTOKEN.ARROW
+                     | JAVASCRIPTTOKEN.MULTI_EQ
+                     | JAVASCRIPTTOKEN.AND_ED
+                     | JAVASCRIPTTOKEN.OR_EQ
+                     | JAVASCRIPTTOKEN.MULTI_MULTI
+                     | JAVASCRIPTTOKEN.EQEQEQ
+                     | JAVASCRIPTTOKEN.NOTEQEQ
+                     | JAVASCRIPTTOKEN.TICK
+                     | JAVASCRIPTTOKEN.DOLLAR_LBRACE
+                     | JAVASCRIPTTOKEN.AT
+                     | JAVASCRIPTTOKEN.QUEST_DOT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
+                                              syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.FUNC
+                     | JAVASCRIPTTOKEN.PROTOTYPE
+                     | JAVASCRIPTTOKEN.DEBUGGER
+                     | JAVASCRIPTTOKEN.SUPER
+                     | JAVASCRIPTTOKEN.THIS
+                     | JAVASCRIPTTOKEN.ASYNC
+                     | JAVASCRIPTTOKEN.AWAIT
+                     | JAVASCRIPTTOKEN.EXPORT
+                     | JAVASCRIPTTOKEN.FROM
+                     | JAVASCRIPTTOKEN.EXTENDS
+                     | JAVASCRIPTTOKEN.FINAL
+                     | JAVASCRIPTTOKEN.IMPLEMENTS
+                     | JAVASCRIPTTOKEN.NATIVE
+                     | JAVASCRIPTTOKEN.PRIVATE
+                     | JAVASCRIPTTOKEN.PROTECTED
+                     | JAVASCRIPTTOKEN.PUBLIC
+                     | JAVASCRIPTTOKEN.STATIC
+                     | JAVASCRIPTTOKEN.SYNCHRONIZED
+                     | JAVASCRIPTTOKEN.THROWS
+                     | JAVASCRIPTTOKEN.TRANSIENT
+                     | JAVASCRIPTTOKEN.VOLATILE
+                     | JAVASCRIPTTOKEN.YIELD
+                     | JAVASCRIPTTOKEN.DELETE
+                     | JAVASCRIPTTOKEN.NEW
+                     | JAVASCRIPTTOKEN.IN
+                     | JAVASCRIPTTOKEN.INSTANCEOF
+                     | JAVASCRIPTTOKEN.TYPEOF
+                     | JAVASCRIPTTOKEN.OF
+                     | JAVASCRIPTTOKEN.WITH
+                     | JAVASCRIPTTOKEN.BREAK
+                     | JAVASCRIPTTOKEN.CASE
+                     | JAVASCRIPTTOKEN.CATCH
+                     | JAVASCRIPTTOKEN.CONTINUE
+                     | JAVASCRIPTTOKEN.DEFAULT
+                     | JAVASCRIPTTOKEN.DO
+                     | JAVASCRIPTTOKEN.ELSE
+                     | JAVASCRIPTTOKEN.FINALLY
+                     | JAVASCRIPTTOKEN.FOR
+                     | JAVASCRIPTTOKEN.GOTO
+                     | JAVASCRIPTTOKEN.IF
+                     | JAVASCRIPTTOKEN.IMPORT
+                     | JAVASCRIPTTOKEN.PACKAGE
+                     | JAVASCRIPTTOKEN.RETURN
+                     | JAVASCRIPTTOKEN.SWITCH
+                     | JAVASCRIPTTOKEN.THROW
+                     | JAVASCRIPTTOKEN.TRY
+                     | JAVASCRIPTTOKEN.WHILE
+                     | JAVASCRIPTTOKEN.GET
+                     | JAVASCRIPTTOKEN.SET
+                     | JAVASCRIPTTOKEN.AS
+                     | JAVASCRIPTTOKEN.STATIC_GET
+                     | JAVASCRIPTTOKEN.CONST
+                     | JAVASCRIPTTOKEN.VAR
+                     | JAVASCRIPTTOKEN.LET => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.CLASS
+                     | JAVASCRIPTTOKEN.INTERFACE
+                     | JAVASCRIPTTOKEN.ENUM
+                     | JAVASCRIPTTOKEN.BOOLEAN
+                     | JAVASCRIPTTOKEN.BYTE
+                     | JAVASCRIPTTOKEN.CHAR
+                     | JAVASCRIPTTOKEN.DOUBLE
+                     | JAVASCRIPTTOKEN.FLOAT
+                     | JAVASCRIPTTOKEN.INT
+                     | JAVASCRIPTTOKEN.LONG
+                     | JAVASCRIPTTOKEN.SHORT
+                     | JAVASCRIPTTOKEN.VOID => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.TRUE
+                     | JAVASCRIPTTOKEN.FALSE
+                     | JAVASCRIPTTOKEN.NULL
+                     | JAVASCRIPTTOKEN.NAN
+                     | JAVASCRIPTTOKEN.UNDEFINED => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
+                                          syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.QUOTED_STRING => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
+                                             syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.FUNCTION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.METHOD, tokenInfo.getStart(), tokenInfo.getEnd())
+                                             syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.COMMENT
+                     | JAVASCRIPTTOKEN.SHEBANG => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.COMMENT, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.IDENTIFIER
+                     | JAVASCRIPTTOKEN.WHITESPACE
+                     | JAVASCRIPTTOKEN.SEMICOLON
+                     | JAVASCRIPTTOKEN.COMMA
+                     | JAVASCRIPTTOKEN.DOT
+                     | JAVASCRIPTTOKEN.BAD_CHARACTER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.DEFAULT, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+            }
+        }
+        return syntaxHighlightResults
+    }
+}

@@ -8,6 +8,12 @@ import language_go.*
 import language_java.*
 import language_kotlin.*
 import language_swift.*
+import language_python.*
+import language_rust.*
+import language_cpp.*
+import language_csharp.*
+import language_javascript.*
+import language_typescript.*
 import editor_kit.utils.*
 from std import collection.*
 from std import time.*
@@ -50,6 +56,13 @@ public class SyntaxHighlightEditText {
                case "Java" => JavaLanguage(languageName)
                case "Kotlin" => KotlinLanguage(languageName)
                case "Swift" => SwiftLanguage(languageName)
+               case "Python" => PythonLanguage(languageName)
+               case "Python3" => PythonLanguage(languageName)
+               case "Rust" => RustLanguage(languageName)
+               case "JavaScript" => JavascriptLanguage(languageName)
+               case "TypeScript" => TypescriptLanguage(languageName)
+               case "C#" => CSharpLanguage(languageName)
+               case "C++" => CppLanguage(languageName)
                case _ => CLanguage(languageName)
             }
         }
