@@ -22,8 +22,10 @@ public class KotlinProcessor <: LanguageProcessor {
         var tsType = getKotlinTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType.toString() == "simple_identifier") {
+                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
                                         tsType = KOTLINTOKEN.FUNCTION
+                                    } else if(pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
+                                        tsType = KOTLINTOKEN.IDENTIFIER
                                     }
                                 }
 

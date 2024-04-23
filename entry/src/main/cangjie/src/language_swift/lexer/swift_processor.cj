@@ -25,10 +25,12 @@ public class SwiftProcessor <: LanguageProcessor {
         var tsType = getSwiftTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType.toString() == "simple_identifier") {
+                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
                                         tsType = SWIFTTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "raw_str_interpolation" && nodeType.toString() == ")") {
+                                    } else if (pNode.getNodeType().toString() == "raw_str_interpolation" && nodeType == ")") {
                                         tsType = SWIFTTOKEN.DOUBLE_QUOTED_STRING
+                                    } else if (pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
+                                        tsType = SWIFTTOKEN.IDENTIFIER
                                     }
                                 }
 
