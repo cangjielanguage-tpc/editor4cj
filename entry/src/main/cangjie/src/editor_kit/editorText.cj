@@ -2,10 +2,12 @@ package editor_kit
 
 from ohos import base.*
 from ohos import component.*
+from ohos import measure.*
 from ohos import pasteboard.*
 from ohos import state_manage.*
 from ohos import state_macro_manage.*
 from std import collection.*
+from std import math.*
 from std import time.*
 import editor_kit.widget.*
 import editor_kit.editorKitUtils.*
@@ -62,6 +64,21 @@ public class EditorKit {
      */
     @Link var tabLen: TABLENTYPE
 
+    // 记录文本真实占据行数信息
+    @State var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
+
+    // 行号区域宽度
+    @State var textCompWidth = 0.0
+
+    // 行号区域高度
+    @State var textCompHeight = 0.0
+
+    private var spanHeight = 0.0
+
+    private var padLen = 3.0
+
+    private var fontsizeChange = false
+
     private var preLanguage: String = ""
 
     // 记录文本编辑器中光标位置
@@ -93,14 +110,31 @@ public class EditorKit {
     public func render() {
         Scroll(this.scroller) {
             Flex(FlexParams(alignItems: ItemAlign.Start)) {
+                Text("") {
+                    ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Span("${idx + 1}\n")
+                            .fontColor(Color.GRAY)
+                        ForEach(createArray(item-1), itemGeneratorFunc: {item1: Int64, idx1: Int64 =>
+                            Span(" \n")
+                        })
+                    })
+                }
+                    .textAlign(TextAlign.End)
+                    .fontSize(convertFontSize(fontSize).vp)
+                    .align(Alignment.Top)
+                    .padding(top: 0.0, left: 0.0, right: padLen, bottom: 0.0)
+                    .width(textCompWidth + padLen)
+                    .height(textCompHeight)
+                    .backgroundColor(0xfafafa)
                 Divider()
-                    .height(100.percent)
+                    .height(textCompHeight)
+                    .width(1)
                     .vertical(true)
                     .color(Color.GRAY)
                     .opacity(0)
                 RichEditor(controller)
-                    .padding(top: 0.vp, left:0.vp)
-                    .flexGrow(1)
+                    .padding(top: 0.0, left: padLen, right: 0.0, bottom: 0.0)
+                    .width(subWidth - textCompWidth - 1.0 - padLen)
                     .onReady({ =>
                         controller.addTextSpan(
                             value: template,
@@ -133,7 +167,7 @@ public class EditorKit {
                         }
 
                         if (value.value != "\n") {
-                            updateEditorSpanStyle(spanResult: value)
+                            updateEditorSpanStyle(index: insertOffset)
                         }
                     })
                     .aboutToDelete({ value: RichEditorDeleteValue =>
@@ -151,6 +185,8 @@ public class EditorKit {
                         var newTime = DateTime.now().toUnixTimeStamp()
                         if (newTime-originTime < 50 * Duration.millisecond) {
                             originTime = newTime
+                            getFullText()
+                            getLines()
                             return
                         }
                         originTime = newTime
@@ -201,12 +237,28 @@ public class EditorKit {
         .width(subWidth)
     }
 
+    /*
+     * 获取长度是 num，元素为 0 的数组
+     */
+    private func createArray(num: Int64) {
+        let tempArray = Array(num, item: 0)
+        return ArrayList<Int64>(tempArray)
+    }
+
+    /*
+     * 更新字体的大小，文本全量更新
+     */
     private func fontSizeUpdate() {
+        fontsizeChange = true
         getFullText()
         getLines()
         updateEditorSpanStyle()
+        fontsizeChange = false
     }
 
+    /*
+     * 更新主题，文本高亮全量更新
+     */
     private func themeNameUpdate() {
         getFullText()
         getLines()
@@ -280,6 +332,9 @@ public class EditorKit {
         return ArrayList<Int64>([start, end])
     }
 
+    /*
+     * 获取全量文本
+     */
     private func getFullText(spanResult!: Option<RichEditorTextSpanResult> = None) {
         spansValue = controller.getSpans()
         var curText = ""
@@ -290,6 +345,11 @@ public class EditorKit {
                 case IMAGE => ()
             }
         }
+        if (let Some(span) <- spanResult) {
+            if(span.value == "\n") {
+                curText = curText[0..Int64(span.spanPosition.spanRange[0])] + "\n" + curText[Int64(span.spanPosition.spanRange[0])..]
+            }
+        }
         text = curText
     }
 
@@ -297,16 +357,12 @@ public class EditorKit {
      * 用户输入完成后调用此方法，刷新组件
      * @param value {RichEditorTextSpanResult} information of input value
      */
-    private func updateEditorSpanStyle(spanResult!: Option<RichEditorTextSpanResult> = None, index!: Int32 = -1): Unit {
+    private func updateEditorSpanStyle(index!: Int32 = -1): Unit {
         var lineRange = ArrayList<Int64>([0, text.size])
-        if (let Some(span) <- spanResult) {
-            let index = insertOffset
-            lineRange = getLineInfo(text, index)
-        }
         if (index > -1) {
             lineRange = getLineInfo(text, index)
         }
-        editor.syntaxHighlight(text, convertLanguage(language), convertThemeName(themeName), convertFontSize(fontSize).vp, controller, lineRange[0], lineRange[1])
+        editor.syntaxHighlight(text, convertLanguage(language), convertThemeName(themeName), convertFontSize(fontSize).vp, controller, (lineRange[0], lineRange[1]))
     }
 
     /*
@@ -354,12 +410,17 @@ public class EditorKit {
             var preLineIndentation = getIndentationForOffset()
             newIndent = preLineIndentation
             newCursorPosition = insertOffset + Int32(preLineIndentation.size) + 1
-            if (start > 0 && "{" == runeArr[start-1].toString()) {
+            var lang = convertLanguage(language) == "Python" || convertLanguage(language) == "Python3"
+            if (!lang && start > 0 && "{" == runeArr[start-1].toString()) {
                 newIndent += (" " * convertTabLen(tabLen))
                 newCursorPosition = insertOffset + Int32(newIndent.size) + 1
             }
-            if (start + 1 < runeArr.size && runeArr[start + 1].toString() == "}") {
+            if (!lang && start + 1 < runeArr.size && runeArr[start + 1].toString() == "}") {
                 newIndent += ("\n" + preLineIndentation)
+            }
+            if (lang && start > 0 && ":" == runeArr[start-1].toString()) {
+                newIndent += (" " * convertTabLen(tabLen))
+                newCursorPosition = insertOffset + Int32(newIndent.size) + 1
             }
             return (newIndent.toString(), newCursorPosition)
         }
@@ -438,6 +499,11 @@ public class EditorKit {
         var array = text.split("\n")
         var count = 0
         lines.clear()
+        if (!fontsizeChange) {
+            lineHeightArray.clear()
+        }
+        calcTextHeight()
+        getTextCompWidth()
         for (i in 0..array.size) {
             lines.append(LineInfo(count))
             if (array.size == i + 1 ) {
@@ -447,8 +513,92 @@ public class EditorKit {
                 lines[i].setValue(array[i] + "\n")
                 count += (array[i].size + 1)
             }
+            let res = calcTextSize(array[i])
+            lines[i].setLineNo(res[0])
+            if (!fontsizeChange) {
+                lineHeightArray.append(res[0])
+            }
+            if (i == 0) {
+                lines[i].setHeight(res[1])
+            } else {
+                lines[i].setHeight(res[1] + lines[i-1].getHeight())
+            }
         }
         lineCount = array.size
+        getHeight()
+    }
+
+    /**
+     * 计算单行文本高度
+     */
+    private func calcTextHeight() {
+        let context: CJMeasureContext = CJMeasureContext(textContent: "hello", fontWeight: "regular",
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: subWidth.vp,
+                                                        fontSize: convertFontSize(fontSize).vp, lineHeight: 0.vp,
+                                                        baselineOffset: 0.vp, letterSpacing: 0.vp)
+        spanHeight = Measure.MeasureTextSize(context: context).height
+    }
+
+    /**
+     * 计算文本高度，占用行数
+     */
+    private func calcTextSize(str: String): (Int64, Float64) {
+        if (str == "") {
+            return (1, spanHeight / 3.25)
+        }
+        let context: CJMeasureContext = CJMeasureContext(textContent: str, fontWeight: "regular",
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (subWidth- textCompWidth - 1.0 - padLen * 2.0).vp,
+                                                        fontSize: convertFontSize(fontSize).vp, lineHeight: 0.vp,
+                                                        baselineOffset: 0.vp, letterSpacing: 0.vp)
+        let contextHeight = Measure.MeasureTextSize(context: context).height
+        let num = Int64(contextHeight / spanHeight)
+        if (num == 0) {
+            return (1, contextHeight / 3.25)
+        } else {
+            return (num, contextHeight / 3.25)
+        }
+    }
+
+    /*
+     * 获取行号宽度
+     */
+    private func getTextCompWidth() {
+        var digitCount = 3
+        var widestNumber = 0
+        var widestWidth = 0.0
+
+        if (lineCount > 999) {
+            digitCount = 4
+        }
+
+        for (i in 0..10) {
+            let context: CJMeasureContext = CJMeasureContext(textContent: i.toString(), fontWeight: "regular",
+                                                            fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
+                                                            fontSize: convertFontSize(fontSize).vp, lineHeight: 0.vp,
+                                                            baselineOffset: 0.vp, letterSpacing: 0.vp)
+            let contextWidth = Measure.MeasureText(context: context)
+            if (contextWidth > widestWidth) {
+                widestWidth = contextWidth
+                widestNumber = i
+            }
+        }
+        let widestNumberContext: CJMeasureContext = CJMeasureContext(textContent: widestNumber.toString() * digitCount, fontWeight: "regular",
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
+                                                        fontSize: convertFontSize(fontSize).vp, lineHeight: 0.vp,
+                                                        baselineOffset: 0.vp, letterSpacing: 0.vp)
+        textCompWidth = ceil(Measure.MeasureText(context: widestNumberContext) / 3.25)
+    }
+
+    /*
+     * 设置 editorKit 高度
+     */
+    private func getHeight() {
+        var tempHeight = lines[lineCount-1].getHeight()
+        if (tempHeight < subHeight) {
+            textCompHeight = subHeight
+        } else {
+            textCompHeight = tempHeight
+        }
     }
 
     /*

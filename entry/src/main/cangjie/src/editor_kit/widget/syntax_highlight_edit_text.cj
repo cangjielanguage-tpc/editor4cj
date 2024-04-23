@@ -55,7 +55,9 @@ public class SyntaxHighlightEditText {
         }
     }
 
-    private func updateSyntaxHighlighting(controller: RichEditorController, themeName: String, fontSize: Length, spanValue: String, processedHighlightResults: ArrayList<TokenColorInfo>, lineStart: Int64, lineEnd: Int64) {
+    private func updateSyntaxHighlighting(controller: RichEditorController, themeName: String, fontSize: Length, spanValue: String, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64)) {
+        let lineStart = lineRange[0]
+        let lineEnd = lineRange[1]
         this.onEditorThemeChanged(themeName)
         controller.updateSpanStyle(
             start: Int32(lineStart),
@@ -125,9 +127,11 @@ public class SyntaxHighlightEditText {
         newColorArr
     }
 
-    public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineStart: Int64, lineEnd: Int64) {
+    public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
         this.task.cancel()
         this.onLanguageChanged(languageName)
+        let lineStart = lineRange[0]
+        let lineEnd = lineRange[1]
 
         let newThread = spawn { =>
             try {
@@ -137,7 +141,7 @@ public class SyntaxHighlightEditText {
                 if (!curThread.hasPendingCancellation && processedResults.size > 0) {
                     launch {
                         if (!curThread.hasPendingCancellation) {
-                            updateSyntaxHighlighting(controller, themeName, fontSize, spanValue, processedResults, lineStart, lineEnd)
+                            updateSyntaxHighlighting(controller, themeName, fontSize, spanValue, processedResults, lineRange)
                         }
                     }
                 }

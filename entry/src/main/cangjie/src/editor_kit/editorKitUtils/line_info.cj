@@ -1,6 +1,3 @@
-/**
- * Created on 2024/3/26
- */
 package editor_kit.editorKitUtils
 
 /*
@@ -9,20 +6,63 @@ package editor_kit.editorKitUtils
 public class LineInfo {
     private var start: Int64
     private var value: String = ""
+    private var lineNo: Int64 = 0
+    private var height: Float64 = 0.0
 
+    /*
+     * 构造方法，初始化行起始位置
+     */
     public init(start: Int64) {
         this.start = start
     }
 
+    /*
+     * 设置行具体内容
+     */
     public func setValue(value: String) {
         this.value = value
     }
 
+    /*
+     * 设置当前行在编辑器中真实占用行数
+     */
+    public func setLineNo(num: Int64) {
+        this.lineNo = num
+    }
+
+    /*
+     * 设置当前行距离编辑器顶部距离
+     */
+    public func setHeight(num: Float64) {
+        this.height = num
+    }
+
+    /*
+     * 获取行起始位置
+     */
     public func getStart() {
         this.start
     }
 
+    /*
+     * 获取行起始具体内容
+     */
     public func getValue() {
         this.value
     }
+
+    /*
+     * 获取当前行在编辑器中真实占用行数
+     */
+    public func getLineNo() {
+        this.lineNo
+    }
+
+    /*
+     * 获取当前行距离编辑器顶部距离
+     */
+    public func getHeight() {
+        this.height
+    }
+
 }
