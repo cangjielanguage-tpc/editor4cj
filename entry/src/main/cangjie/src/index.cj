@@ -37,12 +37,11 @@ class MyView {
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
 
     // 测试用户输入不同语言，不同字体大小时候响应情况
     let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP]
     let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
     let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
     /*
@@ -56,41 +55,78 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
             case LANGUAGETYPE.CANGJIE => return """
 class Solution {
     public func twoSum(nums: ArrayList<Int64>, target: Int64): ArrayList<Int64> {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.GO => return """
 func twoSum(nums []int, target int) []int {
 
-}
-"""
+}"""
             case LANGUAGETYPE.JAVA => return """
 class Solution {
     public int[] twoSum(int[] nums, int target) {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.KOTLIN => return """
 class Solution {
     fun twoSum(nums: IntArray, target: Int): IntArray {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.SWIFT => return """
 class Solution {
     func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
 
     }
-}
-"""
+}"""
+            case LANGUAGETYPE.PYTHON => return """
+class Solution(object):
+    def twoSum(self, nums, target):
+        \"\"\"
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        \"\"\""""
+            case LANGUAGETYPE.PYTHON3 => return """
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:"""
+            case LANGUAGETYPE.RUST => return """
+impl Solution {
+   pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+
+   }
+}"""
+            case LANGUAGETYPE.JAVASCRIPT => return """
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function(nums, target) {
+
+};"""
+            case LANGUAGETYPE.TYPESCRIPT => return """
+function twoSum(nums: number[], target: number): number[] {
+
+};"""
+            case LANGUAGETYPE.CSHARP => return """
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+
+    }
+}"""
+            case LANGUAGETYPE.CPP => return """
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+
+    }
+};"""
         }
     }
 

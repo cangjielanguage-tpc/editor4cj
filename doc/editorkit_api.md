@@ -50,6 +50,15 @@ public class EditorKit {
      * 创建自动缩进长度变量，TABLENTYPE类型，父组件提供的变量进行初始化。参考枚举类型 TABLENTYPE
      */
     @Link var tabLen: TABLENTYPE
+    
+    // 记录文本真实占据行数信息
+    @State var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
+
+    // 行号区域宽度
+    @State var textCompWidth = 0.0
+
+    // 行号区域高度
+    @State var textCompHeight = 0.0
   
     /*
      * 渲染
@@ -62,7 +71,7 @@ public class EditorKit {
 /*
  * 记录代码编辑器内文本信息（起始位置，具体内容）
  */
-public class Line {
+public class LineInfo {
     /*
      * 构造方法，初始化行起始位置
      */
@@ -75,6 +84,20 @@ public class Line {
      */
     public func setValue(value: String) {
         this.value = value
+    }
+    
+    /*
+     * 设置当前行在编辑器中真实占用行数
+     */
+    public func setLineNo(num: Int64) {
+        this.lineNo = num
+    }
+    
+    /*
+     * 设置当前行距离编辑器顶部距离
+     */
+    public func setHeight(num: Float64) {
+        this.height = num
     }
   
     /*
@@ -90,6 +113,21 @@ public class Line {
     public func getValue() {
         this.value
     }
+    
+    /*
+     * 获取当前行在编辑器中真实占用行数
+     */
+    public func getLineNo() {
+        this.lineNo
+    }
+    
+    /*
+     * 获取当前行距离编辑器顶部距离
+     */
+    public func getHeight() {
+        this.height
+    }
+    
 }
 ```
 
@@ -103,6 +141,13 @@ public enum LANGUAGETYPE {
     | JAVA
     | KOTLIN
     | SWIFT
+    | PYTHON
+    | PYTHON3
+    | RUST
+    | JAVASCRIPT
+    | TYPESCRIPT
+    | CSHARP
+    | CPP
 }
 
 public func convertLanguage(language: LANGUAGETYPE): String {
@@ -113,6 +158,13 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.JAVA => "Java"
         case LANGUAGETYPE.KOTLIN => "Kotlin"
         case LANGUAGETYPE.SWIFT => "Swift"
+        case LANGUAGETYPE.PYTHON => "Python"
+        case LANGUAGETYPE.PYTHON3 => "Python3"
+        case LANGUAGETYPE.RUST => "Rust"
+        case LANGUAGETYPE.JAVASCRIPT => "JavaScript"
+        case LANGUAGETYPE.TYPESCRIPT => "TypeScript"
+        case LANGUAGETYPE.CSHARP => "C#"
+        case LANGUAGETYPE.CPP => "C++"
     }
 }
 ```
@@ -236,11 +288,10 @@ class MyView {
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
 
     let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP]
     let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
     let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
 
@@ -255,41 +306,78 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
             case LANGUAGETYPE.CANGJIE => return """
 class Solution {
     public func twoSum(nums: ArrayList<Int64>, target: Int64): ArrayList<Int64> {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.GO => return """
 func twoSum(nums []int, target int) []int {
 
-}
-"""
+}"""
             case LANGUAGETYPE.JAVA => return """
 class Solution {
     public int[] twoSum(int[] nums, int target) {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.KOTLIN => return """
 class Solution {
     fun twoSum(nums: IntArray, target: Int): IntArray {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.SWIFT => return """
 class Solution {
     func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
 
     }
-}
-"""
+}"""
+            case LANGUAGETYPE.PYTHON => return """
+class Solution(object):
+    def twoSum(self, nums, target):
+        \"\"\"
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        \"\"\""""
+            case LANGUAGETYPE.PYTHON3 => return """
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:"""
+            case LANGUAGETYPE.RUST => return """
+impl Solution {
+   pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+
+   }
+}"""
+            case LANGUAGETYPE.JAVASCRIPT => return """
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function(nums, target) {
+
+};"""
+            case LANGUAGETYPE.TYPESCRIPT => return """
+function twoSum(nums: number[], target: number): number[] {
+
+};"""
+            case LANGUAGETYPE.CSHARP => return """
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+
+    }
+}"""
+            case LANGUAGETYPE.CPP => return """
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+
+    }
+};"""
         }
     }
 
