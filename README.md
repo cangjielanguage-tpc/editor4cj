@@ -25,25 +25,32 @@
 ## 源码目录
 
 ```
-├── README.md                        # 整体介绍
-├── build.py                         # editorkit编译产物打包脚本
-├── doc                              # 文档目录，包括设计文档，API接口文档等
-│   └── editkit_api.md               # API接口文档
+├── README.md                                # 整体介绍
+├── build.py                                 # editorkit编译产物打包脚本
+├── doc                                      # 文档目录，包括设计文档，API接口文档等
+│   └── editkit_api.md                       # API接口文档
 │   └─src
 │      └─main
-│          ├─cangjie                 # 源码目录
+│          ├─cangjie                         # 源码目录
 │          │  ├─src
-│          │  │  ├─editor_kit        # 支持多语言的代码编辑库，为开发者提供便携代码的界面
-│          │  │  ├─language_base     # 语言词法高亮基类
-│          │  │  ├─language_c        # C语言词法高亮归类
-│          │  │  ├─language_cj       # Cangjie语言词法高亮归类
-│          │  │  ├─language_go       # Go语言词法高亮归类
-│          │  │  ├─language_java     # Java语言词法高亮归类
-│          │  │  ├─language_kotlin   # Kotlin语言词法高亮归类
-│          │  │  └─treesitter        # 语言词法解析库封装
-│          │  │  └─index.cj          # 默认页面
-│          │  │  └─main_ability.cj   # 页面主入口
-│          │  │  └─ability_stage.cj  # ability实体
+│          │  │  ├─editor_kit                # 支持多语言的代码编辑库，为开发者提供便携代码的界面
+│          │  │  ├─language_base             # 语言词法高亮基类
+│          │  │  ├─language_c                # C语言词法高亮归类
+│          │  │  ├─language_cj               # Cangjie语言词法高亮归类
+│          │  │  ├─language_language_cpp     # C++语言词法高亮归类
+│          │  │  ├─language_csharp           # C#语言词法高亮归类
+│          │  │  ├─language_go               # Go语言词法高亮归类
+│          │  │  ├─language_java             # Java语言词法高亮归类
+│          │  │  ├─language_javascript       # Javascript语言词法高亮归类
+│          │  │  ├─language_kotlin           # Kotlin语言词法高亮归类
+│          │  │  ├─language_python           # Python语言词法高亮归类
+│          │  │  ├─language_rust             # Rust语言词法高亮归类
+│          │  │  ├─language_swift            # Swift语言词法高亮归类
+│          │  │  ├─language_typescript       # Typescript语言词法高亮归类
+│          │  │  └─treesitter                # 语言词法解析库封装
+│          │  │  └─index.cj                  # 默认页面
+│          │  │  └─main_ability.cj           # 页面主入口
+│          │  │  └─ability_stage.cj          # ability实体
 ```
 
 ## 接口说明
