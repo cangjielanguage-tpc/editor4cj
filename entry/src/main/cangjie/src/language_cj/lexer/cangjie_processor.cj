@@ -46,7 +46,8 @@ public class CangjieProcessor <: LanguageProcessor {
 
         if (!node.hasError() && !node.isMissing()) {
             if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
-                node.getNodeType().toString() == "lineStringLiteral" || node.getNodeType().toString() == "multiLineStringLiteral") {
+                node.getNodeType().toString() == "lineStringLiteral" || node.getNodeType().toString() == "multiLineStringLiteral" ||
+                node.getNodeType().toString() == "stringLiteral") {
                 pushTokenList(source, node, parent)
                 return
             }

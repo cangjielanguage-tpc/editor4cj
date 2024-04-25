@@ -32,7 +32,7 @@ public func getProcessedContent(content: String): String {
     let runeArr = content.toRuneArray()
     var id = 0
     for (rune in runeArr) {
-        if (rune.toString().size == 3) {
+        if (rune.toString().size != 1) {
             runeArr[id] = 'z'
         }
         id = id + 1
