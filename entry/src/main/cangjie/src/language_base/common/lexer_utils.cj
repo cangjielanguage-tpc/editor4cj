@@ -29,16 +29,11 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
 }
 
 public func getProcessedContent(content: String): String {
-    let map = HashMap<String, Rune>([("〈", '<'), ("〉", '>'), ("¥", '$'), ("｜", '|'), ("＊", '*'), ("，", ','), ("…", '.'), ("％", '%'), ("。", '.'), ("？", '?'), ("“", '\"'), ("”", '\"'), ("；", ';'), ("、", '\\'), ("‘", '\''), ("’", '\''), ("《", '<'), ("》", '>'), ("／", '/'), ("＼", '\\'), ("—", '-'), ("＃", '#'), ("｛", '{'), ("｝", '}'), ("！", '!'), ("～", '~'), ("（", '('), ("）", ')')])
     let runeArr = content.toRuneArray()
     var id = 0
     for (rune in runeArr) {
         if (rune.toString().size == 3) {
-            if (map.contains(rune.toString())) {
-                runeArr[id] = map[rune.toString()]
-            } else {
-                runeArr[id] = 'z'
-            }
+            runeArr[id] = 'z'
         }
         id = id + 1
     }
