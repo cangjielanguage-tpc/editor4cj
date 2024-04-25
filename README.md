@@ -55,7 +55,7 @@
 
 ## 接口说明
 
-主要类和函数接口说明详见 [API](https://open.codehub.huawei.com/innersource/CangjieLang/Cangjie-Community/Cangjie-EditorKit/files?ref=editkit&filePath=doc%2Feditorkit_api.md&isFile=true)
+主要类和函数接口说明详见 [API](https://gitee.com/HW-PLLab/editor4cj/blob/develop/doc/editorkit_api.md)
 
 # 使用说明
 

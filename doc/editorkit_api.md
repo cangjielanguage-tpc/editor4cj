@@ -2044,6 +2044,59 @@ public class Languages {
         unsafe { tree_sitter_go() }
     }
 
+   /*
+    * 获得指向Cpp语言的结构体指针
+    *
+    * 返回值: 指向Cpp语言的结构体指针类型
+    */
+    public static func Cpp(): CPointer<Unit> {
+        unsafe { tree_sitter_cpp() }
+    }
+
+   /*
+    * 获得指向CSharp语言的结构体指针
+    *
+    * 返回值: 指向CSharp语言的结构体指针类型
+    */
+    public static func CSharp(): CPointer<Unit> {
+        unsafe { tree_sitter_c_sharp() }
+    }
+
+   /*
+    * 获得指向Javascript语言的结构体指针
+    *
+    * 返回值: 指向Javascript语言的结构体指针类型
+    */
+    public static func Javascript(): CPointer<Unit> {
+        unsafe { tree_sitter_javascript() }
+    }
+
+   /*
+    * 获得指向Typescript语言的结构体指针
+    *
+    * 返回值: 指向Typescript语言的结构体指针类型
+    */
+    public static func Typescript(): CPointer<Unit> {
+        unsafe { tree_sitter_tsx() }
+    }
+
+   /*
+    * 获得指向Rust语言的结构体指针
+    *
+    * 返回值: 指向Rust语言的结构体指针类型
+    */
+    public static func Rust(): CPointer<Unit> {
+        unsafe { tree_sitter_rust() }
+    }
+
+   /*
+    * 获得指向Python语言的结构体指针
+    *
+    * 返回值: 指向Python语言的结构体指针类型
+    */
+    public static func Python(): CPointer<Unit> {
+        unsafe { tree_sitter_python() }
+    }
 }
 ```
 
