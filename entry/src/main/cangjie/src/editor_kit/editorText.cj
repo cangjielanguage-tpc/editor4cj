@@ -15,10 +15,17 @@ import treesitter.*
 
 @Component
 public class EditorKit {
+    private var TOKEN = "!@#$%^&*()_+-={}|[]:;'<>/<.? \r\n\t"
+
     /*
      * 创建高亮实例
      */
     var editor: SyntaxHighlightEditText = SyntaxHighlightEditText()
+
+    /*
+     * 创建自动补全实例
+     */
+    var autoComplete: AutoCompletePlugin = AutoCompletePlugin()
 
     /*
      * 初始化 richEditor 控制器
@@ -75,7 +82,9 @@ public class EditorKit {
 
     private var spanHeight = 0.0
 
-    private var padLen = 3.0
+    private let padLen = 3.0
+
+    private let dividerCompWidth = 1.0
 
     private var fontsizeChange = false
 
@@ -107,9 +116,53 @@ public class EditorKit {
 
     private var originTime: Duration = DateTime.now().toUnixTimeStamp()
 
+    @State var valid = false
+    @State var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
+
+    private var suffix = ""
+
+    private var scrollY: Float64 = 0.0
+    private let listPadding = 8.0
+    private let listStrokeWidth = 6.0
+
+    private var inputProcess = false
+    private var deleteProcess = false
+
+    private var popX = 0.0
+    private var popY = 0.0
+
     public func render() {
         Scroll(this.scroller) {
             Flex(FlexParams(alignItems: ItemAlign.Start)) {
+                if (valid) {
+                    List() {
+                        ForEach(suggestionList, itemGeneratorFunc: {item: String, index: Int64 =>
+                            ListItem(){
+                                Text(item)
+                                    .fontSize(14.vp)
+                                    .width(100.percent)
+                                    .maxLines(1)
+                                    .textOverflow(TextOverflow.Ellipsis)
+                                    .textAlign(TextAlign.Start)
+                                    .onClick({ event =>
+                                        insertSuggestWord(item)
+                                    })
+                            }.editable(false)
+                        })
+                    }
+                        .position(x: popX, y: popY)
+                        .constraintSize(maxHeight: 340.px)
+                        .padding(listPadding)
+                        .width(subWidth / 2.0)
+                        .zIndex(999)
+                        .shadow(radius: 30)
+                        .borderRadius(10)
+                        .backgroundColor(Color.WHITE)
+                        .divider(strokeWidth: listStrokeWidth.vp, color: Color.WHITE)
+                        .listDirection(Axis.Vertical)
+                        .chainAnimation(false)
+                        .editMode(false)
+                }
                 Text("") {
                     ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Span("${idx + 1}\n")
@@ -119,84 +172,58 @@ public class EditorKit {
                         })
                     })
                 }
-                    .textAlign(TextAlign.End)
-                    .fontSize(convertFontSize(fontSize).vp)
-                    .align(Alignment.Top)
-                    .padding(top: 0.0, left: 0.0, right: padLen, bottom: 0.0)
                     .width(textCompWidth + padLen)
                     .height(textCompHeight)
+                    .padding(top: 0.0, left: 0.0, right: padLen, bottom: 0.0)
+                    .fontSize(convertFontSize(fontSize).vp)
+                    .textAlign(TextAlign.End)
+                    .align(Alignment.Top)
                     .backgroundColor(0xfafafa)
+                    .onTouch( {event =>
+                        setPopWindowHidden()
+                    })
                 Divider()
                     .height(textCompHeight)
-                    .width(1)
+                    .width(dividerCompWidth)
                     .vertical(true)
                     .color(Color.GRAY)
                     .opacity(0)
+                    .onTouch({ event =>
+                        setPopWindowHidden()
+                    })
                 RichEditor(controller)
+                    .onTouch({ event =>
+                        setPopWindowHidden()
+                    })
                     .padding(top: 0.0, left: padLen, right: 0.0, bottom: 0.0)
-                    .width(subWidth - textCompWidth - 1.0 - padLen)
+                    .width(subWidth - getCompWidth())
                     .onReady({ =>
-                        controller.addTextSpan(
-                            value: template,
-                            options: RichEditorTextSpanOptions(
-                                style: RichEditorTextStyle(
-                                    fontColor: Color(0X000000),
-                                    fontSize: convertFontSize(fontSize).vp,
-                                )
-                            )
-                        )
-                        getFullText()
-                        getLines()
-                        updateEditorSpanStyle()
-                        preLanguage = convertLanguage(language)
+                        initRichEditor()
                     })
                     .onSelect({value: RichEditorSelection =>
+                        setPopWindowHidden()
                         start = value.selection[0];
                         end = value.selection[1];
                     })
                     .aboutToIMEInput({value: RichEditorInsertValue =>
+                        setPopWindowHidden()
                         insertValue = value.insertValue
                         insertOffset = value.insertOffset
                         return true
                     })
                     .onIMEInputComplete({ value: RichEditorTextSpanResult =>
-                        getFullText(spanResult: value)
-                        getLines()
-                        if (insertValue == "\n") {
-                            completeIndentation()
-                        }
-
-                        if (value.value != "\n") {
-                            updateEditorSpanStyle(index: insertOffset)
-                        }
+                        inputComplete(value)
                     })
                     .aboutToDelete({ value: RichEditorDeleteValue =>
+                        setPopWindowHidden()
                         deleteoffset = value.offset
-                        match(value.richEditorDeleteSpans[0].spanType) {
-                            case TEXT =>
-                                if (value.richEditorDeleteSpans.size == 1) {
-                                    deleteValue = value.richEditorDeleteSpans[0].textResult.getOrThrow().value
-                                }
-                            case IMAGE => ()
-                        }
                         return true
                     })
                     .onDeleteComplete({  =>
-                        var newTime = DateTime.now().toUnixTimeStamp()
-                        if (newTime-originTime < 50 * Duration.millisecond) {
-                            originTime = newTime
-                            getFullText()
-                            getLines()
-                            return
-                        }
-                        originTime = newTime
-                        getFullText()
-                        getLines()
-                        updateEditorSpanStyle(index: deleteoffset)
+                        deleteComplete()
                     })
                     .onPaste({ event: PasteEvent =>
-                        event.preventDefault()
-                        manualPasteProcess()
+                        manualPasteProcess(event)
                 })
             }
 
@@ -205,9 +232,151 @@ public class EditorKit {
         .scrollBar(BarState.On)
         .height(subHeight)
         .width(subWidth)
+        .onScroll({ offset =>
+            setPopWindowHidden()
+            scrollY = scroller.currentOffset().yOffset
+        })
     }
 
-    private func manualPasteProcess() {
+    private func initRichEditor() {
+        controller.addTextSpan(
+            value: template,
+            options: RichEditorTextSpanOptions(
+                style: RichEditorTextStyle(
+                    fontColor: Color(0X000000),
+                    fontSize: convertFontSize(fontSize).vp,
+                )
+            )
+        )
+        getFullText()
+        getLines()
+        updateEditorSpanStyle()
+        preLanguage = convertLanguage(language)
+        updateAutoComplete()
+    }
+
+    private func inputComplete(value: RichEditorTextSpanResult) {
+        inputProcess = true
+        getFullText(spanResult: value)
+        getLines()
+        position = insertOffset
+        if (insertValue == "\n") {
+            completeIndentation()
+        }
+
+        if (value.value != "\n") {
+            updateEditorSpanStyle(index: insertOffset)
+        }
+
+        findSuffix()
+        if (suffix != "") {
+            updateAutoComplete(popup: true, index: insertOffset, suffix: suffix)
+        }
+    }
+
+    private func deleteComplete() {
+        deleteProcess = true
+        var newTime = DateTime.now().toUnixTimeStamp()
+        if (newTime-originTime < 50 * Duration.millisecond) {
+            originTime = newTime
+            getFullText()
+            getLines()
+            return
+        }
+        originTime = newTime
+        getFullText()
+        getLines()
+
+        updateEditorSpanStyle(index: deleteoffset)
+
+        position = deleteoffset - 1
+        findSuffix()
+        if (suffix != "") {
+            updateAutoComplete(popup: true, index: deleteoffset, suffix: suffix)
+        }
+    }
+
+    private func findSuffix(){
+        // 通过SymbolsTokenizer获取suffix. insertOffset是字符数，string[a,b]中参数需要字节数
+        var lineArrays = lines[getLineForIndex()].getValue().toRuneArray() //按字符拆分
+
+        var suffixStart = 0
+        var charList = ArrayList<Char>()
+        suffixStart = findTokenStart(position, lineArrays)
+        for(i in suffixStart..=(Int64(position) - lines[getLineForIndex()].getStart())) {
+            charList.append(lineArrays[i])
+        }
+        suffix = String(charList)
+    }
+
+    private func insertSuggestWord(item: String) {
+        var tempOffset: Int32 = 0
+        if (inputProcess) {
+            tempOffset = insertOffset + 1
+        }
+        if (deleteProcess) {
+            tempOffset = deleteoffset
+        }
+        controller.deleteSpans(
+            start: tempOffset - Int32(suffix.size),
+            end: tempOffset
+        )
+        controller.addTextSpan(
+            value: item,
+            options: RichEditorTextSpanOptions(
+                offset: tempOffset - Int32(suffix.size),
+                style: RichEditorTextStyle(
+                    fontColor: Color(0X000000),
+                    fontSize: convertFontSize(fontSize).vp,
+                )
+            )
+        )
+        getFullText()
+        getLines()
+        if (inputProcess) {
+            updateEditorSpanStyle(index: insertOffset)
+            updateAutoComplete(index: insertOffset)
+        }
+        if (deleteProcess) {
+            updateEditorSpanStyle(index: deleteoffset)
+            updateAutoComplete(index: deleteoffset)
+        }
+        controller.setCaretOffset(Int64(tempOffset) + item.size - suffix.size)
+        setPopWindowHidden()
+    }
+
+    private func findTokenStart(offset: Int32, lineChar: Array<Rune>): Int64 {
+        var i = Int64(offset) - lines[getLineForIndex()].getStart()
+        while (i >= 0 && !TOKEN.contains(lineChar[i].toString()) && lineChar[i].toString() != " ") {
+            i--
+        }
+        i++
+        return i
+    }
+
+    private func updateAutoComplete(popup!:Bool = false, index!: Int32 = -1, suffix!: String = ""): Unit {
+        var lineRange = ArrayList<Int64>([0, text.size])
+        var lineNumber = 0
+        if (index > -1) {
+            lineRange = getLineInfo(text, index)
+            lineNumber = getLineForIndex()
+        }
+
+        let completeLists: HashSet<String> = autoComplete.autoComplete(popup, text, convertLanguage(language), lineRange[0], lineRange[1], suffix, lines, lineNumber)
+        if (completeLists.size > 0) {
+            suggestionList = ObservedArrayList<String>(completeLists.toArray())
+            calcPopPosition()
+            valid = false
+        } else {
+            inputProcess = false
+            deleteProcess = false
+        }
+    }
+
+
+    private func manualPasteProcess(event: PasteEvent) {
+        setPopWindowHidden()
+        event.preventDefault()
         let systemPasteboard: SystemPasteboard = getSystemPasteboard()
         let pasteData = systemPasteboard.getData()
         let count: Int64 = pasteData.getRecordCount();
@@ -237,21 +406,69 @@ public class EditorKit {
         getFullText()
         getLines()
         updateEditorSpanStyle()
+        updateAutoComplete()
         controller.setCaretOffset(Int64(copy_start))
+    }
+
+    private func setPopWindowHidden() {
+        valid = false
+        inputProcess = false
+        deleteProcess = false
+    }
+
+    /*
+     * 计算自动补全框出现位置信息
+     */
+    private func calcPopPosition() {
+        let curLine = getLineForIndex()
+        let str = text[lines[curLine].getStart()..convertCharToByte(Int64(position))]
+        let ans = calcTextSize(str)
+        var tempHeight = 0.0
+        if (curLine > 0) {
+            tempHeight = ans[1] + lines[curLine-1].getHeight()
+        } else {
+            tempHeight = ans[1]
+        }
+        popX = calcWidth(str) + getCompWidth() + padLen + 5.0
+        if (popX > subWidth / 2.0 - getCompWidth()) {
+            popX = subWidth / 2.0
+        }
+        popY = tempHeight
+        var popWindowHeight = (55.0 / 3.25 + listStrokeWidth) * Float64(suggestionList.size) + listPadding * 2.0 - listStrokeWidth
+        if (popWindowHeight > 340.0/3.25) {
+            popWindowHeight = 340.0/3.25
+        }
+        if ((popY + popWindowHeight) > subHeight + scrollY) {
+            popY = subHeight + scrollY - popWindowHeight
+        }
+    }
+
+    /*
+     * 计算部分文本的宽度
+     */
+    private func calcWidth(str: String): Float64 {
+        if (str == "") {
+            return 0.0
+        }
+        let context: CJMeasureContext = CJMeasureContext(textContent: str, fontWeight: "regular",
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
+                                                        fontSize: convertFontSize(fontSize).vp, lineHeight: 0.vp,
+                                                        baselineOffset: 0.vp, letterSpacing: 0.vp)
+        return Float64(Int64(Measure.MeasureText(context: context) / 3.25) % Int64(subWidth - getCompWidth() - padLen))
     }
 
     /*
      * 获取长度是 num，元素为 0 的数组
      */
     private func createArray(num: Int64) {
-        let tempArray = Array(num, item: 0)
-        return ArrayList<Int64>(tempArray)
+        return ArrayList<Int64>(Array(num, item: 0))
     }
 
     /*
      * 更新字体的大小，文本全量更新
      */
     private func fontSizeUpdate() {
+        setPopWindowHidden()
         fontsizeChange = true
         getFullText()
         getLines()
@@ -263,6 +480,7 @@ public class EditorKit {
      * 更新主题，文本高亮全量更新
      */
     private func themeNameUpdate() {
+        setPopWindowHidden()
         getFullText()
         getLines()
         updateEditorSpanStyle()
@@ -272,6 +490,7 @@ public class EditorKit {
      * language变化 -> 保存当前文本 -> 清空编辑器 -> 添加新的文本
      */
     private func templateUpdate(): Unit {
+        setPopWindowHidden()
         getFullText()
         var lang = convertLanguage(language)
         if (cacheTextMap.contains(preLanguage)) {
@@ -306,6 +525,7 @@ public class EditorKit {
         getFullText()
         getLines()
         updateEditorSpanStyle()
+        updateAutoComplete()
         return
     }
 
@@ -468,7 +688,7 @@ public class EditorKit {
      * 获取当前用户输入数据的行号
      */
     private func getLineForIndex(): Int64 {
-        var index = convertCharToByte(Int64(insertOffset))
+        var index = convertCharToByte(Int64(position))
         var first = 0
         var last = lineCount - 1
         while (first < last) {
@@ -542,6 +762,10 @@ public class EditorKit {
         spanHeight = Measure.MeasureTextSize(context: context).height
     }
 
+    private func getCompWidth(): Float64  {
+        return textCompWidth + dividerCompWidth + padLen
+    }
+
     /**
      * 计算文本高度，占用行数
      */
@@ -550,7 +774,7 @@ public class EditorKit {
             return (1, spanHeight / 3.25)
         }
         let context: CJMeasureContext = CJMeasureContext(textContent: str, fontWeight: "regular",
-                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (subWidth- textCompWidth - 1.0 - padLen * 2.0).vp,
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (subWidth - getCompWidth() - padLen).vp,
                                                         fontSize: convertFontSize(fontSize).vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
         let contextHeight = Measure.MeasureTextSize(context: context).height
