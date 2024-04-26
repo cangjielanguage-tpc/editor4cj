@@ -24,7 +24,6 @@ from ohos import concurrency.*
 import treesitter.*
 
 public class SyntaxHighlightEditText {
-    private var isSyntaxHighlighting: Bool
     private var languageName: String
     private var language: Language
     private var themeName: String
@@ -32,8 +31,7 @@ public class SyntaxHighlightEditText {
     private var task: Future<Unit>
 
     public init() {
-        this.isSyntaxHighlighting = false
-        this.languageName = "c"
+        this.languageName = "C"
         this.language = CLanguage(languageName)
         this.themeName = "DARCULA"
         this.editorTheme = EditorTheme(themeName)
@@ -42,6 +40,7 @@ public class SyntaxHighlightEditText {
 
     private func onEditorThemeChanged(themeName: String) {
         if (this.themeName != themeName) {
+            this.themeName = themeName
             this.editorTheme = EditorTheme(themeName)
         }
     }
@@ -71,7 +70,6 @@ public class SyntaxHighlightEditText {
     private func updateSyntaxHighlighting(controller: RichEditorController, themeName: String, fontSize: Length, spanValue: String, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64)) {
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
-        this.onEditorThemeChanged(themeName)
         controller.updateSpanStyle(
             start: Int32(lineStart),
             end: Int32(lineEnd),
@@ -91,7 +89,6 @@ public class SyntaxHighlightEditText {
                 )
             )
         }
-        isSyntaxHighlighting = false
     }
 
     private func processHighlightResults(syntaxHighlightResults: ArrayList<SyntaxHighlightResult>): ArrayList<TokenColorInfo> {
@@ -143,6 +140,7 @@ public class SyntaxHighlightEditText {
     public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
         this.task.cancel()
         this.onLanguageChanged(languageName)
+        this.onEditorThemeChanged(themeName)
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
 
