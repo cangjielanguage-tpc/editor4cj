@@ -616,7 +616,6 @@ public class EditorKit {
                 )
         )
         controller.setCaretOffset(Int64(newCursorPosition))
-        // 更新了文本，需要重新计算全量文本以及行号
         getFullText()
         getLines()
     }
@@ -726,6 +725,18 @@ public class EditorKit {
             lineHeightArray.clear()
         }
         calcTextHeight()
+        if (array.size == 0) {
+            lineCount = 1
+            getTextCompWidth()
+            lines.append(LineInfo(0))
+            lines[0].setValue("")
+            lines[0].setLineNo(1)
+            lines[0].setHeight(spanHeight / 3.25)
+            lineHeightArray.append(1)
+            getHeight()
+            return
+        }
+        lineCount = array.size
         getTextCompWidth()
         for (i in 0..array.size) {
             lines.append(LineInfo(count))
@@ -747,7 +758,6 @@ public class EditorKit {
                 lines[i].setHeight(res[1] + lines[i-1].getHeight())
             }
         }
-        lineCount = array.size
         getHeight()
     }
 
