@@ -70,6 +70,10 @@ public class SyntaxHighlightEditText {
     private func updateSyntaxHighlighting(controller: RichEditorController, themeName: String, fontSize: Length, spanValue: String, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64)) {
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
+        if (lineEnd - lineStart <= 0) {
+            return
+        }
+
         controller.updateSpanStyle(
             start: Int32(lineStart),
             end: Int32(lineEnd),
@@ -112,7 +116,7 @@ public class SyntaxHighlightEditText {
                                         case TokenType.ENTITY_REF => editorTheme.entityRefColor
                                         case TokenType.DEFAULT => 0X000000
             }
-            if (textColor != 0X000000) {
+            if (textColor != 0X000000 && syntaxHighlightResult.end - syntaxHighlightResult.start > 0) {
                 tokenColorArr.append(TokenColorInfo(Int32(syntaxHighlightResult.start), Int32(syntaxHighlightResult.end), UInt32(textColor)))
             }
 
