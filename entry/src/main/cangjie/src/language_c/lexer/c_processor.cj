@@ -29,13 +29,45 @@ public class CProcessor <: LanguageProcessor {
                                         tsType = CTOKEN.FUNCTION
                                     }
                                 }
-
+                                AppLog.info("ly -- parent type: ${pNode.getNodeType().toString()}")
             case None => "none"
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
         let typeStr = printCTOKEN(tsType)
+        AppLog.info("ly -- type: ${typeStr}, name: ${nameStr}")
         printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
+    }
+
+    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        if (!node.isMissing()) {
+            if (node.getNodeType().toString() == "comment") {
+                pushTokenList(source, node, parent)
+                return
+            }
+        }
+
+        var count: UInt32 = node.getChildCount()
+        let nodeStart = node.getStartByte()
+        if (nodeStart > end) {
+            return
+        }
+        if (count == 0) {
+            let nodeEnd = node.getEndByte()
+            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, start, end, node)
+        }
     }
 
     public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {

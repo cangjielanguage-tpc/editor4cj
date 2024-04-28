@@ -46,7 +46,8 @@ public class TypescriptProcessor <: LanguageProcessor {
         }
 
         if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "predefined_type") {
+            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "predefined_type" ||
+                node.getNodeType().toString() == "comment") {
                 pushTokenList(source, node, parent)
                 return
             }

@@ -45,7 +45,8 @@ public class CppProcessor <: LanguageProcessor {
         }
 
         if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "raw_string_literal" || node.getNodeType().toString() == "string_literal") {
+            if (node.getNodeType().toString() == "raw_string_literal" || node.getNodeType().toString() == "string_literal" ||
+                node.getNodeType().toString() == "comment") {
                 pushTokenList(source, node, parent)
                 return
             }

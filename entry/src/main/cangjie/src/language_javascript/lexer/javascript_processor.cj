@@ -45,7 +45,8 @@ public class JavascriptProcessor <: LanguageProcessor {
         }
 
         if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "regex") {
+            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "regex" ||
+                node.getNodeType().toString() == "comment") {
                 pushTokenList(source, node, parent)
                 return
             }

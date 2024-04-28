@@ -41,9 +41,11 @@ public class JavaProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing() && node.getNodeType().toString() == "string_literal") {
-            pushTokenList(source, node, parent)
-            return
+        if (!node.hasError() && !node.isMissing()) {
+            if (node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "block_comment") {
+                pushTokenList(source, node, parent)
+                return
+            }
         }
 
         var count: UInt32 = node.getChildCount()

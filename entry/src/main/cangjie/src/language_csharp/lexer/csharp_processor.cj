@@ -52,7 +52,8 @@ public class CSharpProcessor <: LanguageProcessor {
         }
 
         if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "character_literal") {
+            if (node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "character_literal" ||
+                node.getNodeType().toString() == "comment") {
                 pushTokenList(source, node, parent)
                 return
             }

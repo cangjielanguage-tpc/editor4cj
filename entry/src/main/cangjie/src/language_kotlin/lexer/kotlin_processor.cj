@@ -44,7 +44,8 @@ public class KotlinProcessor <: LanguageProcessor {
         }
 
         if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line") {
+            if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
+                node.getNodeType().toString() == "multiline_comment") {
                 pushTokenList(source, node, parent)
                 return
             }

@@ -49,7 +49,8 @@ public class SwiftProcessor <: LanguageProcessor {
         }
 
         if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "line_string_literal" || node.getNodeType().toString() == "shebang_line") {
+            if (node.getNodeType().toString() == "line_string_literal" || node.getNodeType().toString() == "shebang_line" ||
+                node.getNodeType().toString() == "comment" || node.getNodeType().toString() == "multiline_comment") {
                 pushTokenList(source, node, parent)
                 return
             }

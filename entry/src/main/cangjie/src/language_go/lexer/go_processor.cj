@@ -41,9 +41,11 @@ public class GoProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing() && node.getNodeType().toString() == "interpreted_string_literal") {
-            pushTokenList(source, node, parent)
-            return
+        if (!node.hasError() && !node.isMissing()) {
+            if (node.getNodeType().toString() == "interpreted_string_literal" || node.getNodeType().toString() == "comment") {
+                pushTokenList(source, node, parent)
+                return
+            }
         }
 
         var count: UInt32 = node.getChildCount()
