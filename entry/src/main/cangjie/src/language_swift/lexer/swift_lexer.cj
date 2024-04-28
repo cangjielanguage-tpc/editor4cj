@@ -3,8 +3,20 @@
  */
 package language_swift.lexer
 
-func getSwiftTokenFromStr(str: String): SWIFTTOKEN {
+var swiftTypeArr = Array<String>(["Int", "UInt", "Float", "Double", "Bool", "String", "Character", "Optional", "Dictionay", "Set", "Array", "Any", "AnyObject"])
+func isSwiftType(name: String) {
+    if (swiftTypeArr.contains(name)) {
+        return true
+    }
+    return false
+}
+
+func getSwiftTokenFromStr(str: String, name: String): SWIFTTOKEN {
     let swiftTypeStr: String = str
+
+    if (isSwiftType(name)) {
+        return SWIFTTOKEN.EXTERNAL_TYPE
+    }
 
     var token: SWIFTTOKEN = match (swiftTypeStr) {
         case "u" | "integer_literal" | "hex_literal" | "oct_literal" | "bin_literal" | "real_literal" => SWIFTTOKEN.
@@ -37,7 +49,6 @@ func getSwiftTokenFromStr(str: String): SWIFTTOKEN {
         case "struct" => SWIFTTOKEN.STRUCT
         case "let" => SWIFTTOKEN.LET
         case "var" => SWIFTTOKEN.VAR
-        case "type_identifier" => SWIFTTOKEN.TYPE_IDENTIFIER
         case "func" => SWIFTTOKEN.FUNC
         case "lazy" => SWIFTTOKEN.LAZY
         case "repeat" => SWIFTTOKEN.REPEAT
@@ -151,7 +162,7 @@ func getSwiftTokenFromStr(str: String): SWIFTTOKEN {
         case "comment" | "multiline_comment" => SWIFTTOKEN.COMMENT
         case "init" => SWIFTTOKEN.FUNCTION
 
-        case "identifier" | "raw_string_literal" | "field_identifier" | "getter:" | "setter:" | "package_identifier" | "label_name" | "simple_identifier" | "_modify" => SWIFTTOKEN.IDENTIFIER
+        case "identifier" | "raw_string_literal" | "field_identifier" | "getter:" | "setter:" | "package_identifier" | "label_name" | "simple_identifier" | "_modify" | "type_identifier" => SWIFTTOKEN.IDENTIFIER
 
         case "escape_sequence" | "\\" | "_escaped_identifier" => SWIFTTOKEN.WHITESPACE
         case _ => SWIFTTOKEN.BAD_CHARACTER

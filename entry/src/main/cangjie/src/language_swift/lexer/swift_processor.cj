@@ -22,7 +22,7 @@ public class SwiftProcessor <: LanguageProcessor {
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
 
-        var tsType = getSwiftTokenFromStr(nodeType)
+        var tsType = getSwiftTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
                                     if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
