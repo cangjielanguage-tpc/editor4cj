@@ -481,8 +481,6 @@ public class EditorKit {
      */
     private func themeNameUpdate() {
         setPopWindowHidden()
-        getFullText()
-        getLines()
         updateEditorSpanStyle()
     }
 
