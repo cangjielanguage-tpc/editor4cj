@@ -29,13 +29,11 @@ public class CProcessor <: LanguageProcessor {
                                         tsType = CTOKEN.FUNCTION
                                     }
                                 }
-                                AppLog.info("ly -- parent type: ${pNode.getNodeType().toString()}")
             case None => "none"
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
         let typeStr = printCTOKEN(tsType)
-        AppLog.info("ly -- type: ${typeStr}, name: ${nameStr}")
         printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
