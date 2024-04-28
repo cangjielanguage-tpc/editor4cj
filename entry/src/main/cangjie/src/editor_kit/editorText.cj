@@ -470,7 +470,6 @@ public class EditorKit {
     private func fontSizeUpdate() {
         setPopWindowHidden()
         fontsizeChange = true
-        getFullText()
         getLines()
         updateEditorSpanStyle()
         fontsizeChange = false
@@ -489,7 +488,6 @@ public class EditorKit {
      */
     private func templateUpdate(): Unit {
         setPopWindowHidden()
-        getFullText()
         var lang = convertLanguage(language)
         if (cacheTextMap.contains(preLanguage)) {
             cacheTextMap[preLanguage] = text
