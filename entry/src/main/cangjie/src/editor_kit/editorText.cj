@@ -314,25 +314,26 @@ public class EditorKit {
     }
 
     private func insertSuggestWord(item: String) {
-        controller.deleteSpans(
-            start: position + 1 - Int32(suffix.size),
-            end: position + 1
-        )
+        let tempOffset = position + 1
         controller.addTextSpan(
             value: item,
             options: RichEditorTextSpanOptions(
-                offset: position + 1 - Int32(suffix.size),
+                offset: tempOffset - Int32(suffix.size),
                 style: RichEditorTextStyle(
                     fontColor: Color(0X000000),
                     fontSize: convertFontSize(fontSize).vp,
                 )
             )
         )
+        controller.deleteSpans(
+            start: tempOffset - Int32(suffix.size) + Int32(item.size),
+            end: tempOffset + Int32(item.size)
+        )
         getFullText()
         getLines()
         updateEditorSpanStyle(index: tempIndex)
         updateAutoComplete(index: tempIndex)
-        controller.setCaretOffset(Int64(position + 1) + item.size - suffix.size)
+        controller.setCaretOffset(Int64(tempOffset) + item.size - suffix.size)
         setPopWindowHidden()
     }
 
