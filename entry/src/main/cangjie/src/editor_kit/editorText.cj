@@ -93,6 +93,8 @@ public class EditorKit {
     // 记录文本编辑器中光标位置
     private var position: Int32 = 0
 
+    private var tempIndex: Int32 =0
+
     // 记录文本编辑器文本的行数
     private var lineCount = 0
 
@@ -260,6 +262,7 @@ public class EditorKit {
         getFullText(spanResult: value)
         getLines()
         position = insertOffset
+        tempIndex = insertOffset
         if (insertValue == "\n") {
             completeIndentation()
         }
@@ -290,6 +293,7 @@ public class EditorKit {
         updateEditorSpanStyle(index: deleteoffset)
 
         position = deleteoffset - 1
+        tempIndex = deleteoffset
         findSuffix()
         if (suffix != "") {
             updateAutoComplete(popup: true, index: deleteoffset, suffix: suffix)
@@ -310,21 +314,14 @@ public class EditorKit {
     }
 
     private func insertSuggestWord(item: String) {
-        var tempOffset: Int32 = 0
-        if (inputProcess) {
-            tempOffset = insertOffset + 1
-        }
-        if (deleteProcess) {
-            tempOffset = deleteoffset
-        }
         controller.deleteSpans(
-            start: tempOffset - Int32(suffix.size),
-            end: tempOffset
+            start: position + 1 - Int32(suffix.size),
+            end: position + 1
         )
         controller.addTextSpan(
             value: item,
             options: RichEditorTextSpanOptions(
-                offset: tempOffset - Int32(suffix.size),
+                offset: position + 1 - Int32(suffix.size),
                 style: RichEditorTextStyle(
                     fontColor: Color(0X000000),
                     fontSize: convertFontSize(fontSize).vp,
@@ -333,15 +330,9 @@ public class EditorKit {
         )
         getFullText()
         getLines()
-        if (inputProcess) {
-            updateEditorSpanStyle(index: insertOffset)
-            updateAutoComplete(index: insertOffset)
-        }
-        if (deleteProcess) {
-            updateEditorSpanStyle(index: deleteoffset)
-            updateAutoComplete(index: deleteoffset)
-        }
-        controller.setCaretOffset(Int64(tempOffset) + item.size - suffix.size)
+        updateEditorSpanStyle(index: tempIndex)
+        updateAutoComplete(index: tempIndex)
+        controller.setCaretOffset(Int64(position + 1) + item.size - suffix.size)
         setPopWindowHidden()
     }
 
@@ -366,7 +357,7 @@ public class EditorKit {
         if (completeLists.size > 0) {
             suggestionList = ObservedArrayList<String>(completeLists.toArray())
             calcPopPosition()
-            valid = false
+            valid = true
         } else {
             inputProcess = false
             deleteProcess = false

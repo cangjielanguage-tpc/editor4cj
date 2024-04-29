@@ -59,6 +59,12 @@ public class EditorKit {
 
     // 行号区域高度
     @State var textCompHeight = 0.0
+    
+    // 是否显示补全框条件
+    @State var valid = false
+    
+    // 自动补全项列表
+    @State var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
   
     /*
      * 渲染
@@ -243,7 +249,43 @@ public func convertTabLen(tabLen: TABLENTYPE): Int64 {
 }
 ```
 
+##### 1.1.2.6 WordsManager
+
+```
+public class WordsManager {
+    /*
+     * 构造方法
+     */
+    public init()
+   
+    /*
+     * 获取符合用户输入前缀的补全项
+     * 
+     * 参数 String - 用户输入前缀
+     * 返回值 HashSet<String> - 符合用户输入前缀的补全项集合
+     */
+    public func getFilter(suffix:String) : HashSet<String>
+    
+    /*
+     * 更新lineMap中全文token信息
+     * 
+     * 参数 ArrayList<LineInfo> - 全文行信息
+     */
+    public func processAllLines(lines: ArrayList<LineInfo>)
+    
+    /*
+     * 更新lineMap中变更行token信息
+     * 
+     * 参数 Int64 - 变更行行号
+     * 参数 String - 变更行文本
+     */
+    public func processLine(lineNumber: Int64, lineText: String)
+}
+```
+
 #### 1.1.3 示例
+
+##### 1.1.3.1 editorKit库实例
 
 以下是使用editorKit 库的一个实例，可以展示代码，以及更改属性（高度，宽度，字体大小，语言，模板，高亮主题）的一种方法。
 
@@ -514,6 +556,34 @@ public:
 
 ```
 
+##### 1.1.3.2 自动补全的token更新及补全项过滤
+
+```
+from editorkit import editor_kit.editorKitUtils.*
+from std import collection.*
+
+main() {
+	var spanValue: String = """
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}
+"""
+	var wordsManager = WordsManager()
+	var lineInfo = LineInfo(0)
+	lineInfo.setValue("int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}")
+	var lines = ArrayList<LineInfo>()
+	lines.append(lineInfo)
+	wordsManager.processAllLines(lines)
+	var suffix = "t"
+	var completeList: HashSet<String> = wordsManager.getFilter(suffix)
+	println("completeList size is ${completeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+completeList size is 2
+```
+
 ### 1.2 editor_kit.widget包
 
 #### 1.2.1 介绍
@@ -546,9 +616,36 @@ public class SyntaxHighlightEditText {
 }
 ```
 
+##### 1.2.2.2 AutoCompletePlugin
+
+```
+public class AutoCompletePlugin {
+    /*
+     * 构造方法
+     */
+    public init()
+   
+    /*
+     * 自动补全分析，更新lineMap中存储的全文token，返回符合用户输入前缀的补全项
+     * 
+     * 参数 Bool - 控制是否进行补全项过滤
+     * 参数 String - 全文代码
+     * 参数 String - 用户设置的编程语言
+     * 参数 Int64 - 补全分析对应的行起始偏移量
+     * 参数 Int64 - 补全分析对应的行末尾偏移量
+     * 参数 String - 用户输入前缀
+     * 参数 ArrayList<LineInfo> - 全文行信息
+     * 参数 Int64 - 变更行行号
+     * 返回值 HashSet<String> - 符合用户输入前缀的补全项集合
+     */
+    public func autoComplete(valid: Bool, spanValue: String, languageName: String, lineStart: Int64, lineEnd: Int64,
+                             suffix: String, lines: ArrayList<LineInfo>, lineNumber: Int64): HashSet<String>
+}
+```
+
 #### 1.2.3 示例
 
-下面是代码高亮的用例，代码如下：
+##### 1.2.3.1 代码高亮解析及界面刷新
 
 ```
 from editorkit import editor_kit.widget.*
@@ -570,6 +667,33 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 	editor.syntaxHighlight(spanValue, languageName, themeName, fontSize.vp, controller, lineStart, lineEnd)
 	// 需要连接手机查看高亮效果
 }
+```
+
+##### 1.2.3.2 自动补全解析及获取补全项
+
+```
+from editorkit import editor_kit.widget.*
+from editorkit import editor_kit.editorKitUtils.*
+
+main() {
+	var spanValue: String = """
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}
+"""
+	var autoComplete = AutoCompletePlugin()
+	var lineInfo = LineInfo(0)
+	lineInfo.setValue("int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}")
+	var lines = ArrayList<LineInfo>()
+	lines.append(lineInfo)
+	var suffix = "t"
+	var completeList = autoComplete.autoComplete(true, spanValue, "C"), 0, spanValue.size, suffix, lines, 0)
+	println("completeList size is ${completeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+completeList size is 2
 ```
 
 ### 1.3 language_c.lexer包

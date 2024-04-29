@@ -1,6 +1,6 @@
 # 介绍
 
-**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、自动缩进(tabLen)、编辑器文本(text)的设置，进而实现代码高亮、滚动条、行号显示等功能，当前只支持utf8编码。
+**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、自动缩进(tabLen)、编辑器文本(text)的设置，进而实现代码高亮、滚动条、行号显示、自动补全等功能，当前只支持utf8编码。
 
 注意：当前代码编辑器仅支持输入语法正确的场景进行关键字的高亮显色，如果输入的语法不正确，代码编辑器中的代码可能高亮显色异常。
 
@@ -10,6 +10,7 @@
 * 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift、Python、Python3、Rust、JavaScript、TypeScript、C#、C++语言
 * 支持代码滚动功能
 * 支持行号显示功能
+* 支持自动补全功能
 * 支持自动缩进功能
 * 支持语言切换、模板代码显示功能
 * 支持字体大小设置
