@@ -22,6 +22,10 @@ public class RustProcessor <: LanguageProcessor {
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
 
+        if (endByte - startByte > 0 && nameStr == "\n") {
+            return
+        }
+
         var tsType = getRustTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
@@ -72,15 +76,19 @@ public class RustProcessor <: LanguageProcessor {
     }
 
     public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
-        let parser = Parser()
-        let language = getLanguageFromStr("Rust")
-        parser.setLanguage(language)
-        let pContent = getProcessedContent(spansValue)
-        let tree: Tree = parser.parseString(pContent)
-        let rootNode: Node = tree.getRootNode()
-        this.tokenList.clear()
-        getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
-        tree.close()
-        parser.close()
+        try {
+            let parser = Parser()
+            let language = getLanguageFromStr("Rust")
+            parser.setLanguage(language)
+            let pContent = getProcessedContent(spansValue)
+            let tree: Tree = parser.parseString(pContent)
+            let rootNode: Node = tree.getRootNode()
+            this.tokenList.clear()
+            getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+            tree.close()
+            parser.close()
+        } catch (e: Exception) {
+            this.tokenList.clear()
+        }
     }
 }
