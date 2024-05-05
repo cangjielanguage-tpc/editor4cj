@@ -307,7 +307,7 @@ public class EditorKit {
         var suffixStart = 0
         var charList = ArrayList<Char>()
         suffixStart = findTokenStart(position, lineArrays)
-        for(i in suffixStart..=(Int64(position) - lines[getLineForIndex()].getStart())) {
+        for(i in suffixStart..=(Int64(position) - convertByteToChar(lines[getLineForIndex()].getStart()))) {
             charList.append(lineArrays[i])
         }
         suffix = String(charList)
@@ -338,7 +338,7 @@ public class EditorKit {
     }
 
     private func findTokenStart(offset: Int32, lineChar: Array<Rune>): Int64 {
-        var i = Int64(offset) - lines[getLineForIndex()].getStart()
+        var i = Int64(offset) - convertByteToChar(lines[getLineForIndex()].getStart())
         while (i >= 0 && !TOKEN.contains(lineChar[i].toString()) && lineChar[i].toString() != " ") {
             i--
         }
