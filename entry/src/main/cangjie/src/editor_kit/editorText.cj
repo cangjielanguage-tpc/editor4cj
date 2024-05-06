@@ -529,9 +529,9 @@ public class EditorKit {
         for (rune in runeArr) {
             if (id < index) {
                 if (rune == '\n') {
-                    start = Int64(id)
+                    start = Int64(id) + 1
                 }
-            } else if (id > index) {
+            } else if (id >= index) {
                 if (rune == '\n') {
                     end = Int64(id)
                     break
