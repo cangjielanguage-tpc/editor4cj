@@ -215,17 +215,42 @@ func isCTRIGRAPH(str: String): Bool {
 }
 
 func isCFunctionNames(str: String): Bool {
-    for (funcStr in cFunctionNames) {
-        if (funcStr == str) {
-            return true
-        }
+    if (cFunctionNames.contains(str)) {
+        return true
     }
     return false
 }
 
+let cTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
+"signed", "size_t", "unsigned", "void", "wchar_t"])
+func isCType(str: String): Bool {
+    if (cTypeArr.contains(str)) {
+        return true
+    }
+    false
+}
+
 func getCTokenFromStr(str: String, name: String): CTOKEN {
-    let cNameStr: String = name
     let cTypeStr: String = str
+    if (isCFunctionNames(name)) {
+        return CTOKEN.FUNCTION
+    } else if (isCTRIGRAPH(name)) {
+        return CTOKEN.TRIGRAPH
+    } else if (name == "__DATE__") {
+        return CTOKEN.__DATE__
+    } else if (name == "__TIME__") {
+        return CTOKEN.__TIME__
+    } else if (name == "__FILE__") {
+        return CTOKEN.__FILE__
+    } else if (name == "__LINE__") {
+        return CTOKEN.__LINE__
+    } else if (name == "__STDC__") {
+        return CTOKEN.__STDC__
+    } else if (name == "EOF") {
+        return CTOKEN.EOF
+    } else if (isCType(name)) {
+        return CTOKEN.PRIMITIVE_TYPE
+    }
 
     var token: CTOKEN = match (cTypeStr) {
         // NUMBER
@@ -263,10 +288,6 @@ func getCTokenFromStr(str: String, name: String): CTOKEN {
         case "false" => CTOKEN.FALSE
 
         // TYPE
-        case "long" => CTOKEN.LONG
-        case "short" => CTOKEN.SHORT
-        case "signed" => CTOKEN.SIGNED
-        case "unsigned" => CTOKEN.UNSIGNED
         case "primitive_type" => CTOKEN.PRIMITIVE_TYPE
         case "type_identifier" => CTOKEN.TYPE_IDENTIFIER
 
@@ -325,37 +346,12 @@ func getCTokenFromStr(str: String, name: String): CTOKEN {
 
         case "\n" | "escape_sequence" => CTOKEN.WHITESPACE
 
-        case "__attribute__" | "__declspec" | "__based" | "__cdecl" | "__clrcall" | "__stdcall" | "__fastcall" | "__thiscall" | "__vectorcall" | "__try" | "__except" | "__finally" | "__leave" | "__alignof__" | "__alignof" | "_alignof" | "_Alignof" | "_Generic" | "field_identifier" => CTOKEN.IDENTIFIER
+        case "__attribute__" | "__declspec" | "__based" | "__cdecl" | "__clrcall" | "__stdcall" | "__fastcall" | "__thiscall" | "__vectorcall" | "__try" | "__except" | "__finally" | "__leave" | "__alignof__" | "__alignof" | "_alignof" | "_Alignof" | "_Generic" | "field_identifier" | "identifier" => CTOKEN.IDENTIFIER
 
         case "offsetof" => CTOKEN.FUNCTION
 
-        case _ => CTOKEN.NONE
+        case _ => CTOKEN.BAD_CHARACTER
     }
 
-    match (token) {
-        case CTOKEN.NONE => {
-            => if (isCFunctionNames(cNameStr)) {
-                return CTOKEN.FUNCTION
-            } else if (isCTRIGRAPH(cNameStr)) {
-                return CTOKEN.TRIGRAPH
-            } else if (cNameStr == "__DATE__") {
-                return CTOKEN.__DATE__
-            } else if (cNameStr == "__TIME__") {
-                return CTOKEN.__TIME__
-            } else if (cNameStr == "__FILE__") {
-                return CTOKEN.__FILE__
-            } else if (cNameStr == "__LINE__") {
-                return CTOKEN.__LINE__
-            } else if (cNameStr == "__STDC__") {
-                return CTOKEN.__STDC__
-            } else if (cNameStr == "EOF") {
-                return CTOKEN.EOF
-            } else if (cTypeStr == "identifier") {
-                return CTOKEN.IDENTIFIER
-            } else {
-                return CTOKEN.BAD_CHARACTER
-            }
-        }()
-        case _ => token
-    }
+    token
 }

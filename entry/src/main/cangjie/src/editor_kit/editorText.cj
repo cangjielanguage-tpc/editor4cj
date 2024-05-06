@@ -242,13 +242,7 @@ public class EditorKit {
 
     private func initRichEditor() {
         controller.addTextSpan(
-            value: template,
-            options: RichEditorTextSpanOptions(
-                style: RichEditorTextStyle(
-                    fontColor: Color(0X000000),
-                    fontSize: convertFontSize(fontSize).vp,
-                )
-            )
+            value: template
         )
         getFullText()
         getLines()
