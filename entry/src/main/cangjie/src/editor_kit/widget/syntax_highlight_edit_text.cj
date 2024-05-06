@@ -95,7 +95,24 @@ public class SyntaxHighlightEditText {
         }
     }
 
-    private func processHighlightResults(syntaxHighlightResults: ArrayList<SyntaxHighlightResult>): ArrayList<TokenColorInfo> {
+    private func isRemovePlaceholders(spanValue: String, start: Int32, end: Int32): Bool {
+        if (start > end) {
+            return true
+        }
+
+        var runeArr = spanValue.toRuneArray()
+        for (i in Int64(start)..Int64(end)) {
+            if (runeArr[i] == ' ' || runeArr[i] == '\n') {
+                continue
+            } else {
+                return false
+            }
+        }
+
+        return true
+    }
+
+    private func processHighlightResults(spanValue: String, syntaxHighlightResults: ArrayList<SyntaxHighlightResult>): ArrayList<TokenColorInfo> {
     	var tokenColorArr = ArrayList<TokenColorInfo>()
         for(syntaxHighlightResult in syntaxHighlightResults) {
             var textColor: Int32 = match(syntaxHighlightResult.tokenType) {
@@ -138,7 +155,17 @@ public class SyntaxHighlightEditText {
             }
         }
 
-        newColorArr
+        // Remove placeholders
+        var removePlaceholders = ArrayList<TokenColorInfo>()
+        for (i in 0..newColorArr.size) {
+            if (i != 0 && newColorArr[i].getColor() == removePlaceholders[removePlaceholders.size - 1].getColor() && isRemovePlaceholders(spanValue, removePlaceholders[removePlaceholders.size - 1].getEnd()+1, newColorArr[i].getStart())) {
+                removePlaceholders[removePlaceholders.size - 1].setEnd(newColorArr[i].getEnd())
+            } else {
+                removePlaceholders.append(newColorArr[i])
+            }
+        }
+
+        removePlaceholders
     }
 
     public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
@@ -151,7 +178,7 @@ public class SyntaxHighlightEditText {
         let newThread = spawn { =>
             try {
                 let highlightResults = language.getStyler().execute(spanValue, lineStart, lineEnd)
-                let processedResults = processHighlightResults(highlightResults)
+                let processedResults = processHighlightResults(spanValue, highlightResults)
                 let curThread = Thread.currentThread
                 if (!curThread.hasPendingCancellation && processedResults.size > 0) {
                     launch {
