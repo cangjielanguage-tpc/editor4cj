@@ -65,11 +65,11 @@ public class CSharpProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         let nodeStart = node.getStartByte()
-        if (nodeStart > end) {
+        let nodeEnd = node.getEndByte()
+        if (nodeStart > end || nodeEnd < start) {
             return
         }
         if (count == 0) {
-            let nodeEnd = node.getEndByte()
             if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
                 pushTokenList(source, node, parent)
             }
