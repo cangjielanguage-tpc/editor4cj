@@ -96,7 +96,7 @@ public class SyntaxHighlightEditText {
     }
 
     private func isRemovePlaceholders(spanValue: String, start: Int32, end: Int32): Bool {
-        if (start > end) {
+        if (start >= end) {
             return true
         }
 
