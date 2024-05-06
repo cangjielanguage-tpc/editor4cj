@@ -524,7 +524,7 @@ public class EditorKit {
         var id: Int32 = 0
         let runeArr = text.toRuneArray()
         var start = 0
-        var end = text.size
+        var end = runeArr.size
 
         for (rune in runeArr) {
             if (id < index) {
@@ -569,7 +569,7 @@ public class EditorKit {
      * @param value {RichEditorTextSpanResult} information of input value
      */
     private func updateEditorSpanStyle(index!: Int32 = -1): Unit {
-        var lineRange = ArrayList<Int64>([0, text.size])
+        var lineRange = ArrayList<Int64>([0, text.toRuneArray().size])
         if (index > -1) {
             lineRange = getLineInfo(text, index)
         }
