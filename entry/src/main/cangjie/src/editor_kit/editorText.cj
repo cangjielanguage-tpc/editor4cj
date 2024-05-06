@@ -127,9 +127,6 @@ public class EditorKit {
     private let listPadding = 8.0
     private let listStrokeWidth = 6.0
 
-    private var inputProcess = false
-    private var deleteProcess = false
-
     private var popX = 0.0
     private var popY = 0.0
 
@@ -252,7 +249,6 @@ public class EditorKit {
     }
 
     private func inputComplete(value: RichEditorTextSpanResult) {
-        inputProcess = true
         getFullText(spanResult: value)
         getLines()
         position = insertOffset
@@ -272,7 +268,6 @@ public class EditorKit {
     }
 
     private func deleteComplete() {
-        deleteProcess = true
         var newTime = DateTime.now().toUnixTimeStamp()
         if (newTime-originTime < 50 * Duration.millisecond) {
             originTime = newTime
@@ -353,9 +348,6 @@ public class EditorKit {
             suggestionList = ObservedArrayList<String>(completeLists.toArray())
             calcPopPosition()
             valid = true
-        } else {
-            inputProcess = false
-            deleteProcess = false
         }
     }
 
@@ -398,8 +390,6 @@ public class EditorKit {
 
     private func setPopWindowHidden() {
         valid = false
-        inputProcess = false
-        deleteProcess = false
     }
 
     /*
