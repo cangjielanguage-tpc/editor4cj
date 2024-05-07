@@ -40,6 +40,15 @@ public func getProcessedContent(content: String): String {
     String(runeArr)
 }
 
+public func isIntersection(start: UInt32, end: UInt32, nodeStart: UInt32, nodeEnd: UInt32): Bool {
+    if (start >= nodeStart && start <= nodeEnd ||
+        start <= nodeStart && nodeEnd <= end ||
+        end >= nodeStart && end <= nodeEnd) {
+        return true
+    }
+    return false
+}
+
 
 public func printTokenUnitInfo(cType: String, typeStr: String, startByte: UIntNative, endByte: UIntNative, nameStr: String): Unit {
     println("language symbol: ${cType}")

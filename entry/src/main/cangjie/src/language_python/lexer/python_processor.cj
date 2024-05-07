@@ -50,6 +50,12 @@ public class PythonProcessor <: LanguageProcessor {
             return
         }
 
+        let nodeStart = node.getStartByte()
+        let nodeEnd = node.getEndByte()
+        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
+            return
+        }
+
         if (!node.hasError() && !node.isMissing()) {
             if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "comment") {
                 pushTokenList(source, node, parent)
@@ -58,13 +64,8 @@ public class PythonProcessor <: LanguageProcessor {
         }
 
         var count: UInt32 = node.getChildCount()
-        let nodeStart = node.getStartByte()
-        let nodeEnd = node.getEndByte()
-        if (nodeStart > end || nodeEnd < start) {
-            return
-        }
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+            if (!node.hasError() && !node.isMissing()) {
                 pushTokenList(source, node, parent)
             }
             return

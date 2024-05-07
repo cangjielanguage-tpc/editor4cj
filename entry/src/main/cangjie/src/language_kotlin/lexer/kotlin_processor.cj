@@ -47,6 +47,12 @@ public class KotlinProcessor <: LanguageProcessor {
             return
         }
 
+        let nodeStart = node.getStartByte()
+        let nodeEnd = node.getEndByte()
+        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
+            return
+        }
+
         if (!node.hasError() && !node.isMissing()) {
             if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
                 node.getNodeType().toString() == "multiline_comment") {
@@ -56,14 +62,8 @@ public class KotlinProcessor <: LanguageProcessor {
         }
 
         var count: UInt32 = node.getChildCount()
-        let nodeStart = node.getStartByte()
-        let nodeEnd = node.getEndByte()
-        if (nodeStart > end || nodeEnd < start) {
-            return
-        }
-
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+            if (!node.hasError() && !node.isMissing()) {
                 pushTokenList(source, node, parent)
             }
             return
