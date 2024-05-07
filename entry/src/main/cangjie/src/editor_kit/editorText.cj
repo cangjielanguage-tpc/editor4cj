@@ -291,6 +291,10 @@ public class EditorKit {
             originTime = newTime
             getFullText()
             getLines()
+            let caretHeight = getCaretHeight()
+            if (caretHeight < scrollY + spanHeight / 3.25) {
+                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight / 3.25)
+            }
             return
         }
         originTime = newTime
