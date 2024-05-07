@@ -265,6 +265,24 @@ public class EditorKit {
         if (suffix != "") {
             updateAutoComplete(popup: true, index: insertOffset, suffix: suffix)
         }
+        let caretHeight = getCaretHeight()
+        if (caretHeight > subHeight + scrollY) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - subHeight)
+        }
+    }
+
+    private func getCaretHeight(): Float64 {
+        let cursorOffset = controller.getCaretOffset()
+        let curLine = getLineForIndex(pos: cursorOffset)
+        let str = text[lines[curLine].getStart()..convertCharToByte(Int64(cursorOffset))]
+        let ans = calcTextSize(str)
+        var caretHeight = 0.0
+        if (curLine > 0) {
+            caretHeight = ans[1] + lines[curLine-1].getHeight()
+        } else {
+            caretHeight = ans[1]
+        }
+        return caretHeight
     }
 
     private func deleteComplete() {
@@ -286,6 +304,10 @@ public class EditorKit {
         findSuffix()
         if (suffix != "") {
             updateAutoComplete(popup: true, index: deleteoffset, suffix: suffix)
+        }
+        let caretHeight = getCaretHeight()
+        if (caretHeight < scrollY + spanHeight / 3.25) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight / 3.25)
         }
     }
 
@@ -658,8 +680,13 @@ public class EditorKit {
     /*
      * 获取当前用户输入数据的行号
      */
-    private func getLineForIndex(): Int64 {
-        var index = convertCharToByte(Int64(position))
+    private func getLineForIndex(pos!: Int64 = -1): Int64 {
+        var index = 0
+        if (pos != -1) {
+            index = convertCharToByte(pos)
+        } else {
+            index = convertCharToByte(Int64(position))
+        }
         var first = 0
         var last = lineCount - 1
         while (first < last) {
