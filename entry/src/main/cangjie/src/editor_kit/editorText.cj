@@ -172,7 +172,7 @@ public class EditorKit {
                     })
                 }
                     .width(textCompWidth + padLen)
-                    .height(textCompHeight)
+                    .height(getCompHeight(textCompHeight, subHeight))
                     .padding(top: 0.0, left: 0.0, right: padLen, bottom: 0.0)
                     .fontSize(convertFontSize(fontSize).vp)
                     .textAlign(TextAlign.End)
@@ -182,7 +182,7 @@ public class EditorKit {
                         setPopWindowHidden()
                     })
                 Divider()
-                    .height(textCompHeight)
+                    .height(getCompHeight(textCompHeight, subHeight))
                     .width(dividerCompWidth)
                     .vertical(true)
                     .color(Color.GRAY)
@@ -838,6 +838,14 @@ public class EditorKit {
             textCompHeight = subHeight
         } else {
             textCompHeight = tempHeight
+        }
+    }
+
+    private func getCompHeight(flexHeight: Float64, scrollHeight: Float64): Float64 {
+        if(flexHeight < scrollHeight) {
+            return scrollHeight
+        } else {
+            return flexHeight
         }
     }
 
