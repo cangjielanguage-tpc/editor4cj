@@ -113,17 +113,17 @@ from editorkit import editor_kit.editorKitUtils.*
 @Entry
 @Component
 class MyView {
-    var subHeight: Float64 = 300.0
+    var height: Float64 = 300.0
 
-    var subWidth: Float64 = 380.0
+    var width: Float64 = 380.0
 
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
-    var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+    var fontSize: Int64 = 16
 
     var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
-    var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+    var tabLen: Int64 = 4
 
     var text: String = """
 /**
@@ -133,7 +133,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
 }"""
 
-   var editorKitController: EditorKitController = EditorKitController(subWidth, subHeight, language, text, fontSize, themeName, tabLen)
+   var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
 
     func render() {
         Column() {
@@ -148,8 +148,9 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 上面代码中通过设置变量实现相关功能，使用方法如下：
 
 ```julia
-editorKitController.setLanguageAndText(language, text)
+editorKitController.setWidth(width)
 editorKitController.setHeight(height)
+editorKitController.setLanguageAndText(language, text)
 editorKitController.setText(text)
 editorKitController.setFontSize(fontSize)
 editorKitController.setTabLen(tabLen)

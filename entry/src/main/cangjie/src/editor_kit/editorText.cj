@@ -15,6 +15,17 @@ import editor_kit.editorKitUtils.*
 import treesitter.*
 
 public class EditorKitController {
+
+    public EditorKitController(
+        var width!: Float64 = 0.0,
+        var height!: Float64 = 0.0,
+        var language!: LANGUAGETYPE = LANGUAGETYPE.C,
+        var text!: String = "",
+        var fontSize!: Int64 = 16,
+        var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
+        var tabLen!: Int64 = 4
+    ) {}
+
     private var TOKEN = "!@#$%^&*()_+-={}|[]:;'<>/<.? \r\n\t"
     // 创建editorKit 实例
     private var editorKit: ?EditorKit = None
@@ -23,15 +34,7 @@ public class EditorKitController {
     // 创建自动补全实例
     var autoComplete: AutoCompletePlugin = AutoCompletePlugin()
 
-    private var language: String = "C"
-    private var text: String = ""
-    private var fontSize: Int64 = 0
-    private var themeName: String = ""
-    private var tabLen: Int64 = 0
-
     // 对应 editorKit 中状态变量
-    private var subWidth: Float64 = 0.0
-    private var subHeight: Float64 = 0.0
     private var textCompWidth = 0.0
     private var textCompHeight = 0.0
     private var valid: Bool = false
@@ -39,7 +42,6 @@ public class EditorKitController {
     private var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
 
     // 普通变量
-    private var fontsizeChange = false
     private var spanHeight = 0.0
     private let padLen = 3.0
     private let dividerCompWidth = 1.0
@@ -49,99 +51,89 @@ public class EditorKitController {
     private var lines: ArrayList<LineInfo> = ArrayList<LineInfo>()
     private var suffix = ""
 
-    // 初始化变量
-    public init(subWidth: Float64, subHeight: Float64, language: LANGUAGETYPE, text: String, fontSize: FONTSIEZETYPE, themeName: THEMENAMETYPE, tabLen: TABLENTYPE) {
-        this.subWidth = subWidth
-        this.subHeight = subHeight
-        this.language = convertLanguage(language)
-        this.text = text
-        this.fontSize = convertFontSize(fontSize)
-        this.themeName = convertThemeName(themeName)
-        this.tabLen = convertTabLen(tabLen)
-    }
-
     // 绑定 editorKit
     func bindEditorKit(editorKit: EditorKit) {
         this.editorKit = editorKit
-        launch {
-            this.editorKit.getOrThrow().controller.addTextSpan(
-                value: this.text,
-            )
-            getLines()
-            updateEditorSpanStyle()
-            updateAutoComplete()
-            this.editorKit.getOrThrow().setHeight(this.subHeight)
-            this.editorKit.getOrThrow().setWidth(this.subWidth)
-            this.editorKit.getOrThrow().setValid(this.valid)
-            this.editorKit.getOrThrow().setSuggestionList(this.suggestionList)
-        }
+        this.editorKit.getOrThrow().setHeight(this.height)
+        this.editorKit.getOrThrow().setWidth(this.width)
+    }
+
+    func initRichEditor() {
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: this.text,
+        )
+        updateDisplay()
+        this.editorKit.getOrThrow().setValid(this.valid)
+        this.editorKit.getOrThrow().setSuggestionList(this.suggestionList)
     }
 
     // 设置语言和文本内容
     public func setLanguageAndText(language: LANGUAGETYPE, text: String) {
         setPopWindowHidden()
-        this.language = convertLanguage(language)
+        this.language = language
         this.text = text
-        launch {
+//        launch {
             this.editorKit.getOrThrow().controller.deleteSpans()
             this.editorKit.getOrThrow().controller.addTextSpan(
                 value: this.text,
             )
-            getLines()
-            updateEditorSpanStyle()
-            updateAutoComplete()
-        }
+            updateDisplay()
+//        }
+    }
+
+    private func updateDisplay() {
+        getLines()
+        updateEditorSpanStyle()
+        updateAutoComplete()
     }
 
     // 设置文本内容
     public func setText(text: String):Unit {
         setPopWindowHidden()
         this.text = text
-        launch {
+//        launch {
             this.editorKit.getOrThrow().controller.deleteSpans()
             this.editorKit.getOrThrow().controller.addTextSpan(
                 value: this.text,
             )
-            getLines()
-            updateEditorSpanStyle()
-            updateAutoComplete()
-        }
+            updateDisplay()
+//        }
     }
 
     // 设置缩进长度
-    public func setTabLen(tabLen: TABLENTYPE): Unit {
+    public func setTabLen(tabLen: Int64): Unit {
         setPopWindowHidden()
-        this.tabLen = convertTabLen(tabLen)
+        this.tabLen = tabLen
     }
 
     // 设置字体
-    public func setFontSize(fontSize: FONTSIEZETYPE): Unit {
+    public func setFontSize(fontSize: Int64): Unit {
         setPopWindowHidden()
-        this.fontSize = convertFontSize(fontSize)
+        this.fontSize = fontSize
         getLines()
         updateEditorSpanStyle()
     }
 
     // 设置主题
-    public func setThemeName(themeName: THEMENAMETYPE): Unit {
+    public func setTheme(theme: THEMENAMETYPE): Unit {
         setPopWindowHidden()
-        this.themeName = convertThemeName(themeName)
+        this.theme = theme
         updateEditorSpanStyle()
     }
 
     // 设置宽度
     public func setWidth(width: Float64): Unit {
         setPopWindowHidden()
-        this.subWidth = width
-        this.editorKit.getOrThrow().setWidth(this.subWidth)
+        this.width = width
+        this.editorKit.getOrThrow().setWidth(this.width)
     }
 
     // 设置高度
     public func setHeight(height: Float64): Unit {
         setPopWindowHidden()
-        this.subHeight = height
-        this.editorKit.getOrThrow().setHeight(this.subHeight)
-        this.textCompHeight = getCompHeight(this.textCompHeight, this.subHeight)
+        this.height = height
+        this.editorKit.getOrThrow().setHeight(this.height)
+        this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
     }
 
@@ -208,7 +200,7 @@ public class EditorKitController {
     // 计算单行文本高度
     private func calcTextHeight() {
         let context: CJMeasureContext = CJMeasureContext(textContent: "hello", fontWeight: "regular",
-                                                        fontFamily: "HarmonyOS Sans", constraintWidth: this.subWidth.vp,
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
         this.spanHeight = Measure.MeasureTextSize(context: context).height
@@ -246,8 +238,8 @@ public class EditorKitController {
     // 设置 editorKit 高度
     private func getHeight() {
         var tempHeight = this.lines[lineCount-1].getHeight()
-        if (tempHeight < this.subHeight) {
-            this.textCompHeight = this.subHeight
+        if (tempHeight < this.height) {
+            this.textCompHeight = this.height
         } else {
             this.textCompHeight = tempHeight
         }
@@ -255,11 +247,11 @@ public class EditorKitController {
 
     // 用户输入完成后调用此方法，刷新组件
     func updateEditorSpanStyle(index!: Int32 = -1): Unit {
-        var lineRange = ArrayList<Int64>([0, text.toRuneArray().size])
+        var lineRange = ArrayList<Int64>([0, this.text.toRuneArray().size])
         if (index > -1) {
             lineRange = getLineInfo(this.text, index)
         }
-        editor.syntaxHighlight(this.text, this.language, this.themeName, this.fontSize.vp, this.editorKit.getOrThrow().controller, (lineRange[0], lineRange[1]))
+        editor.syntaxHighlight(this.text, convertLanguage(this.language), convertTheme(this.theme), this.fontSize.vp, this.editorKit.getOrThrow().controller, (lineRange[0], lineRange[1]))
     }
 
     // get the start and end position of lines need to be updated.
@@ -294,7 +286,7 @@ public class EditorKitController {
             lineNumber = getLineForIndex()
         }
 
-        let completeLists: HashSet<String> = autoComplete.autoComplete(popup, this.text, this.language, lineRange[0], lineRange[1], this.suffix, this.lines, lineNumber)
+        let completeLists: HashSet<String> = autoComplete.autoComplete(popup, this.text, convertLanguage(this.language), lineRange[0], lineRange[1], this.suffix, this.lines, lineNumber)
         if (completeLists.size > 0) {
             this.suggestionList = ObservedArrayList<String>(completeLists.toArray())
             this.editorKit.getOrThrow().setPopPosition(calcPopPosition(scrollY))
@@ -364,16 +356,16 @@ public class EditorKitController {
             tempHeight = ans[1]
         }
         var popX = calcWidth(str) + getCompWidth() + padLen + 5.0
-        if (popX > this.subWidth / 2.0 - getCompWidth()) {
-            popX = this.subWidth / 2.0
+        if (popX > this.width / 2.0 - getCompWidth()) {
+            popX = this.width / 2.0
         }
         var popY = tempHeight
         var popWindowHeight = (55.0 / 3.25 + 6.0) * Float64(this.suggestionList.size) + 8.0 * 2.0 - 6.0
         if (popWindowHeight > 340.0/3.25) {
             popWindowHeight = 340.0/3.25
         }
-        if ((popY + popWindowHeight) > this.subHeight + scrollY) {
-            popY = this.subHeight + scrollY - popWindowHeight
+        if ((popY + popWindowHeight) > this.height + scrollY) {
+            popY = this.height + scrollY - popWindowHeight
         }
         return (popX, popY)
     }
@@ -384,7 +376,7 @@ public class EditorKitController {
             return (1, this.spanHeight / 3.25)
         }
         let context: CJMeasureContext = CJMeasureContext(textContent: str, fontWeight: "regular",
-                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (this.subWidth - getCompWidth() - this.padLen).vp,
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (this.width - getCompWidth() - this.padLen).vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
         let contextHeight = Measure.MeasureTextSize(context: context).height
@@ -413,7 +405,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        return Float64(Int64(Measure.MeasureText(context: context) / 3.25) % Int64(this.subWidth - getCompWidth() - this.padLen))
+        return Float64(Int64(Measure.MeasureText(context: context) / 3.25) % Int64(this.width - getCompWidth() - this.padLen))
     }
 
     public func getText(): String {
@@ -551,7 +543,7 @@ public class EditorKitController {
             var preLineIndentation = getIndentationForOffset()
             newIndent = preLineIndentation
             newCursorPosition = insertOffset + Int32(preLineIndentation.size) + 1
-            var lang = this.language == "Python" || this.language == "Python3"
+            var lang = convertLanguage(this.language) == "Python" || convertLanguage(this.language) == "Python3"
             if (!lang && start > 0 && "{" == runeArr[start-1].toString()) {
                 newIndent += (" " * this.tabLen)
                 newCursorPosition = insertOffset + Int32(newIndent.size) + 1
@@ -622,9 +614,7 @@ public class EditorKitController {
         )
 
         getFullText()
-        getLines()
-        updateEditorSpanStyle()
-        updateAutoComplete()
+        updateDisplay()
         this.editorKit.getOrThrow().controller.setCaretOffset(Int64(copy_start))
     }
 
@@ -648,7 +638,7 @@ public class EditorKitController {
 
 @Component
 public class EditorKit {
-    var editorKitController: EditorKitController = EditorKitController(380.0, 300.0, LANGUAGETYPE.C, "", FONTSIEZETYPE.SIXTEEN, THEMENAMETYPE.DARCULA, TABLENTYPE.FOUR)
+    var editorKitController: EditorKitController = EditorKitController()
 
     // 初始化 richEditor 控制器
     let controller = RichEditorController()
@@ -762,6 +752,7 @@ public class EditorKit {
                     .padding(top: 0.0, left: 3.0, right: 0.0, bottom: 0.0)
                     .width(subWidth - editorKitController.getCompWidth())
                     .onReady({ =>
+                        editorKitController.initRichEditor()
                     })
                     .onSelect({value: RichEditorSelection =>
                         editorKitController.setPopWindowHidden()

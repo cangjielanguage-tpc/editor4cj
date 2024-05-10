@@ -13,16 +13,16 @@ public class EditorKitController {
 
     /*
      * editorKitController initialize
-     *
-     * @param { Float64 } subWidth    editorKit height
-     * @param { Float64 } subHeight   editorKit width
-     * @param { LANGUAGETYPE } language    editorKit language
-     * @param { String } text     editorKit text
-     * @param { FONTSIEZETYPE } fontSize    editorKit font size
-     * @param { THEMENAMETYPE } themeName    editorKit theme
-     * @param { TABLENTYPE } tabLen    editorKit tab
      */
-    public init(subWidth: Float64, subHeight: Float64, language: LANGUAGETYPE, text: String, fontSize: FONTSIEZETYPE, themeName: THEMENAMETYPE, tabLen: TABLENTYPE) {}
+    public EditorKitController(
+        var width!: Float64 = 0.0,
+        var height!: Float64 = 0.0,
+        var language!: LANGUAGETYPE = LANGUAGETYPE.C,
+        var text!: String = "",
+        var fontSize!: Int64 = 16,
+        var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
+        var tabLen!: Int64 = 4
+    ) {}
     
     /*
      * set editorKit language and text
@@ -42,16 +42,16 @@ public class EditorKitController {
     /*
      * set editorKit tab
      *
-     * @param { TABLENTYPE } tabLen    editorKit tab
+     * @param { Int64 } tabLen    editorKit tab
      */
-    public func setTabLen(tabLen: TABLENTYPE): Unit {}
+    public func setTabLen(tabLen: Int64): Unit {}
     
     /*
      * set editorKit fontSize
      *
-     * @param { FONTSIEZETYPE } fontSize    editorKit font size
+     * @param { Int64 } fontSize    editorKit font size
      */
-    public func setFontSize(fontSize: FONTSIEZETYPE): Unit {}
+    public func setFontSize(fontSize: Int64): Unit {}
     
     /*
      * set editorKit theme
@@ -63,14 +63,14 @@ public class EditorKitController {
     /*
      * set editorKit width
      *
-     * @param { Float64 } subHeight   editorKit width
+     * @param { Float64 } width   editorKit width
      */
     public func setWidth(width: Float64): Unit {}
     
     /*
      * set editorKit height
      *
-     * @param { Float64 } subWidth    editorKit height
+     * @param { Float64 } height    editorKit height
      */
     public func setHeight(height: Float64): Unit {}
     
@@ -195,33 +195,7 @@ public func convertLanguage(language: LANGUAGETYPE): String {
 }
 ```
 
-##### 1.1.2.3 枚举类型 FONTSIEZETYPE
-
-```
-public enum FONTSIEZETYPE {
-    | TWELVE
-    | THIRTEEN
-    | FOURTEEN
-    | FIVETEEN
-    | SIXTEEN
-    | EIGHTTEEN
-    | TWENTY
-}
-
-public func convertFontSize(fontsize: FONTSIEZETYPE): Int64 {
-    match(fontsize) {
-        case FONTSIEZETYPE.TWELVE => 12
-        case FONTSIEZETYPE.THIRTEEN => 13
-        case FONTSIEZETYPE.FOURTEEN => 14
-        case FONTSIEZETYPE.FIVETEEN =>  15
-        case FONTSIEZETYPE.SIXTEEN => 16
-        case FONTSIEZETYPE.EIGHTTEEN => 18
-        case FONTSIEZETYPE.TWENTY => 20
-    }
-}
-```
-
-##### 1.1.2.4 枚举类型 THEMENAMETYPE
+##### 1.1.2.3 枚举类型 THEMENAMETYPE
 
 ```
 public enum THEMENAMETYPE {
@@ -251,25 +225,7 @@ public func convertThemeName(themeName: THEMENAMETYPE): String {
 }
 ```
 
-##### 1.1.2.5 枚举类型 TABLENTYPE
-
-```
-public enum TABLENTYPE {
-    | TWO
-    | FOUR
-    | EIGHT
-}
-
-public func convertTabLen(tabLen: TABLENTYPE): Int64 {
-    match(tabLen) {
-        case TABLENTYPE.TWO => 2
-        case TABLENTYPE.FOUR => 4
-        case TABLENTYPE.EIGHT => 8
-    }
-}
-```
-
-##### 1.1.2.6 WordsManager
+##### 1.1.2.4 WordsManager
 
 ```
 public class WordsManager {
@@ -321,17 +277,17 @@ from editorkit import editor_kit.editorKitUtils.*
 @Entry
 @Component
 class MyView {
-    var subHeight: Float64 = 300.0
+    var height: Float64 = 300.0
 
-    var subWidth: Float64 = 380.0
+    var width: Float64 = 380.0
 
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
-    var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+    var fontSize: Int64 = 16
 
-    var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+    var theme: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
-    var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+    var tabLen: Int64 = 4
 
     var text: String = """
 /**
@@ -427,11 +383,10 @@ others"""
         }
     }
 
-    var editorKitController: EditorKitController = EditorKitController(subWidth, subHeight, language, text, fontSize, themeName, tabLen)
-
-    let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
+    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
+    let tabLenArray = [2, 4, 8]
     let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
-    let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
+    let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
     let textArray = ["text 1","thiewanfia\nfueiahgfa\nafhueiahfua", "china\nUK\nUS", "this is a luanma", "oh my god", "finish?"]
     
@@ -477,14 +432,15 @@ others"""
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
                     ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
-                        Button(convertThemeName(item))
+                        Button(convertTheme(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
+                            .width(120)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                editorKitController.setThemeName(item)
+                                editorKitController.setTheme(item)
                             })
                     })
                 }
@@ -500,7 +456,7 @@ others"""
                         Button(idx.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .width(120)
+                            .width(50)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(16.fp)
@@ -517,8 +473,8 @@ others"""
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(fontSizeArray, itemGeneratorFunc: {item: FONTSIEZETYPE, idx: Int64 =>
-                        Button(convertFontSize(item).toString())
+                    ForEach(fontSizeArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
@@ -538,8 +494,8 @@ others"""
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(tabLenArray, itemGeneratorFunc: {item: TABLENTYPE, idx: Int64 =>
-                        Button(convertTabLen(item).toString())
+                    ForEach(tabLenArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .height(40)
@@ -562,7 +518,7 @@ others"""
                         Button(convertLanguage(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .width(80)
+                            .width(90)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
@@ -572,6 +528,7 @@ others"""
                     })
                 }
             }.borderWidth(2.vp)
+
         }
     }
 }

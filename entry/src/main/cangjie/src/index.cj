@@ -10,22 +10,22 @@ import editor_kit.editorKitUtils.*
 @Component
 class MyView {
     // 子组件高度
-    var subHeight: Float64 = 300.0
+    var height: Float64 = 300.0
 
     // 子组件宽度
-    var subWidth: Float64 = 380.0
+    var width: Float64 = 380.0
 
     // language 默认 C 语言
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
     // fontSize 默认 16
-    var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+    var fontSize: Int64 = 16
 
     // theme 默认 DARCULA
-    var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+    var theme: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
     // tabLen 默认 4
-    var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+    var tabLen: Int64 = 4
 
     var text: String = """
 /**
@@ -121,14 +121,14 @@ others"""
         }
     }
 
-    var editorKitController: EditorKitController = EditorKitController(subWidth, subHeight, language, text, fontSize, themeName, tabLen)
+    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
 
     // 测试用户输入不同语言，不同字体大小时候响应情况
-    let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
+    let tabLenArray = [2, 4, 8]
     let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
-    let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
+    let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
-    let textArray = ["text 1","thiewanfia\nfueiahgfa\nafhueiahfua", "china\nUK\nUS", "this is a luanma", "oh my god", "finish?"]
+    let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
 
     protected func onAppear() {
     }
@@ -140,33 +140,33 @@ others"""
                 editorKitController: editorKitController,
             )
 
-//           Column(){
-//               Text("高度")
-//                   .fontSize(16)
-//                   .backgroundColor(Color.GRAY)
-//               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-//                       Button("300vp")
-//                           .shape(ShapeType.Capsule)
-//                           .stateEffect(true)
-//                           .width(120)
-//                           .height(40)
-//                           .backgroundColor(0x317aff)
-//                           .fontSize(16.fp)
-//                           .onClick({ =>
-//                               editorKitController.setHeight(300.0)
-//                           })
-//                        Button("600vp")
-//                           .shape(ShapeType.Capsule)
-//                           .stateEffect(true)
-//                           .width(120)
-//                           .height(40)
-//                           .backgroundColor(0x317aff)
-//                           .fontSize(16.fp)
-//                           .onClick({ =>
-//                               editorKitController.setHeight(600.0)
-//                           })
-//                }
-//            }.borderWidth(2.vp)
+           Column(){
+               Text("高度")
+                   .fontSize(16)
+                   .backgroundColor(Color.GRAY)
+               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                       Button("300vp")
+                           .shape(ShapeType.Capsule)
+                           .stateEffect(true)
+                           .width(120)
+                           .height(40)
+                           .backgroundColor(0x317aff)
+                           .fontSize(16.fp)
+                           .onClick({ =>
+                               editorKitController.setHeight(300.0)
+                           })
+                        Button("600vp")
+                           .shape(ShapeType.Capsule)
+                           .stateEffect(true)
+                           .width(120)
+                           .height(40)
+                           .backgroundColor(0x317aff)
+                           .fontSize(16.fp)
+                           .onClick({ =>
+                               editorKitController.setHeight(600.0)
+                           })
+                }
+            }.borderWidth(2.vp)
 
             //测试切换主题接口，设置主题接口
             Column(){
@@ -175,14 +175,15 @@ others"""
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
                     ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
-                        Button(convertThemeName(item))
+                        Button(convertTheme(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .height(40)
+                            .width(110)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                editorKitController.setThemeName(item)
+                                editorKitController.setTheme(item)
                             })
                     })
                 }
@@ -198,11 +199,11 @@ others"""
                         Button(idx.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .width(120)
+                            .width(50)
                             .height(40)
                             .backgroundColor(0x317aff)
-                            .fontSize(16.fp)
-                            .onClick({evt =>
+                            .fontSize(14.fp)
+                            .onClick({ =>
                                 editorKitController.setText(item)
                             })
                     })
@@ -215,8 +216,8 @@ others"""
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(fontSizeArray, itemGeneratorFunc: {item: FONTSIEZETYPE, idx: Int64 =>
-                        Button(convertFontSize(item).toString())
+                    ForEach(fontSizeArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
@@ -236,8 +237,8 @@ others"""
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(tabLenArray, itemGeneratorFunc: {item: TABLENTYPE, idx: Int64 =>
-                        Button(convertTabLen(item).toString())
+                    ForEach(tabLenArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .height(40)
@@ -260,7 +261,7 @@ others"""
                         Button(convertLanguage(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .width(80)
+                            .width(90)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(16.fp)

@@ -12,8 +12,8 @@ public enum THEMENAMETYPE {
     | ECLIPSE
 }
 
-public func convertThemeName(themeName: THEMENAMETYPE): String {
-    match(themeName) {
+public func convertTheme(theme: THEMENAMETYPE): String {
+    match(theme) {
         case THEMENAMETYPE.DARCULA => "DARCULA"
         case THEMENAMETYPE.MONOKAI => "MONOKAI"
         case THEMENAMETYPE.OBSIDIAN => "OBSIDIAN"
