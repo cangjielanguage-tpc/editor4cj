@@ -15,13 +15,15 @@ public class EditorKitController {
      * editorKitController initialize
      */
     public EditorKitController(
-        var width!: Float64 = 0.0,
-        var height!: Float64 = 0.0,
-        var language!: LANGUAGETYPE = LANGUAGETYPE.C,
-        var text!: String = "",
-        var fontSize!: Int64 = 16,
-        var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
-        var tabLen!: Int64 = 4
+        private var width!: Float64 = 0.0,
+        private var height!: Float64 = 0.0,
+        private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
+        private var text!: String = "",
+        private var fontSize!: Int64 = 16,
+        private var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
+        private var tabLen!: Int64 = 4,
+        private var lineColor!: UInt32 = 0X808080,
+        private var lineBGColor!: UInt32 = 0xFAFAFA
     ) {}
     
     /*

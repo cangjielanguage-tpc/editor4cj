@@ -17,13 +17,15 @@ import treesitter.*
 public class EditorKitController {
 
     public EditorKitController(
-        var width!: Float64 = 0.0,
-        var height!: Float64 = 0.0,
-        var language!: LANGUAGETYPE = LANGUAGETYPE.C,
-        var text!: String = "",
-        var fontSize!: Int64 = 16,
-        var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
-        var tabLen!: Int64 = 4
+        private var width!: Float64 = 0.0,
+        private var height!: Float64 = 0.0,
+        private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
+        private var text!: String = "",
+        private var fontSize!: Int64 = 16,
+        private var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
+        private var tabLen!: Int64 = 4,
+        private var lineColor!: UInt32 = 0X808080,
+        private var lineBGColor!: UInt32 = 0xFAFAFA
     ) {}
 
     private var TOKEN = "!@#$%^&*()_+-={}|[]:;'<>/<.? \r\n\t"
@@ -56,6 +58,8 @@ public class EditorKitController {
         this.editorKit = editorKit
         this.editorKit.getOrThrow().setHeight(this.height)
         this.editorKit.getOrThrow().setWidth(this.width)
+        this.editorKit.getOrThrow().setLineColor(this.lineColor)
+        this.editorKit.getOrThrow().setLineBGColor(this.lineBGColor)
     }
 
     func initRichEditor() {
@@ -665,6 +669,10 @@ public class EditorKit {
 
     @State var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
 
+    @State var lineColor: UInt32 = 0X808080
+
+    @State var lineBGColor: UInt32 = 0XFAFAFA
+
     private var deleteoffset: Int32 = 0
     private var insertValue: String = ""
     private var insertOffset: Int32 = 0
@@ -720,7 +728,7 @@ public class EditorKit {
                 Text("") {
                     ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Span("${idx + 1}\n")
-                            .fontColor(Color.GRAY)
+                            .fontColor(Color(lineColor))
                         ForEach(createArray(item-1), itemGeneratorFunc: {item1: Int64, idx1: Int64 =>
                             Span(" \n")
                         })
@@ -732,7 +740,7 @@ public class EditorKit {
                     .fontSize(editorKitController.getFontSize().vp)
                     .textAlign(TextAlign.End)
                     .align(Alignment.Top)
-                    .backgroundColor(0xfafafa)
+                    .backgroundColor(lineBGColor)
                     .onTouch( {event =>
                         editorKitController.setPopWindowHidden()
                     })
@@ -828,6 +836,14 @@ public class EditorKit {
 
     func setSuffix(str: String) {
         this.suffix = str
+    }
+
+    func setLineColor(color: UInt32) {
+        this.lineColor = color
+    }
+
+    func setLineBGColor(color: UInt32) {
+        this.lineBGColor = color
     }
 
     private func inputComplete(value: RichEditorTextSpanResult) {
