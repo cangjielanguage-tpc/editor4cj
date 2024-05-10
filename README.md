@@ -110,25 +110,22 @@ from std import collection.*
 from editorkit import editor_kit.*
 from editorkit import editor_kit.editorKitUtils.*
 
-@MainEntry
+@Entry
 @Component
 class MyView {
-    // 默认组件高度
-    @State var subHeight: Float64 = 300.0
-    // 默认组件宽度
-    @State var subWidth: Float64 = 380.0
-    // language 默认 C 语言
-    @State var language: LANGUAGETYPE = LANGUAGETYPE.C
-    // fontSize 默认 16fp
-    @State var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
-    // tabLen 默认 4
-    @State var tabLen: TABLENTYPE = TABLENTYPE.FOUR
-    // theme 默认 DARCULA
-    @State  var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
-    // 当前文本编辑器内文本（全量文本，实时更新）
-    @State var text: String = ""
-    // 预制C语言模板，字符串格式
-    @State var template: String = """
+    var subHeight: Float64 = 300.0
+
+    var subWidth: Float64 = 380.0
+
+    var language: LANGUAGETYPE = LANGUAGETYPE.C
+
+    var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+
+    var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+
+    var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+
+    var text: String = """
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
@@ -136,37 +133,33 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
 }"""
 
+   var editorKitController: EditorKitController = EditorKitController(subWidth, subHeight, language, text, fontSize, themeName, tabLen)
+
     func render() {
         Column() {
-        	// 调用editorKit组件，并给属性赋初始值。
             EditorKit(
-                language: language,
-                fontSize: fontSize,
-                themeName: themeName,
-                tabLen: tabLen,
-                template: template,
-                subHeight: subHeight,
-                subWidth: subWidth,
-                text: text,
+                editorKitController: editorKitController,
             )
         }
     }
 }
 ```
 
-上面代码中通过修改代码实现相关功能，修改代码如下：
+上面代码中通过设置变量实现相关功能，使用方法如下：
 
 ```julia
-EditorKit(
-    language: language,
-    fontSize: fontSize,
-    themeName: themeName,
-    tabLen: tabLen,
-    template: template,
-    subHeight: subHeight,
-    subWidth: subWidth,
-    text: text,
-)
+editorKitController.setLanguageAndText(language, text)
+editorKitController.setHeight(height)
+editorKitController.setText(text)
+editorKitController.setFontSize(fontSize)
+editorKitController.setTabLen(tabLen)
+editorKitController.setThemeName(theme)
+```
+
+上面代码中通过使用方法获取 editorKit 中文本，使用方法如下：
+
+```julia
+editorKitController.getText()
 ```
 
 当前默认语言为C语言，字体大小为16，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新

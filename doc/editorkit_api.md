@@ -9,65 +9,83 @@ editorKit包用于提供编辑器相关的 UI 组件，用于设置编辑器高�
 ##### 1.1.2.1 EditorKit
 
 ```
+public class EditorKitController {
+
+    /*
+     * editorKitController initialize
+     *
+     * @param { Float64 } subWidth    editorKit height
+     * @param { Float64 } subHeight   editorKit width
+     * @param { LANGUAGETYPE } language    editorKit language
+     * @param { String } text     editorKit text
+     * @param { FONTSIEZETYPE } fontSize    editorKit font size
+     * @param { THEMENAMETYPE } themeName    editorKit theme
+     * @param { TABLENTYPE } tabLen    editorKit tab
+     */
+    public init(subWidth: Float64, subHeight: Float64, language: LANGUAGETYPE, text: String, fontSize: FONTSIEZETYPE, themeName: THEMENAMETYPE, tabLen: TABLENTYPE) {}
+    
+    /*
+     * set editorKit language and text
+     *
+     * @param { LANGUAGETYPE } language    editorKit language
+     * @param { String } text     editorKit text
+     */
+    public func setLanguageAndText(language: LANGUAGETYPE, text: String) {}
+    
+    /*
+     * set editorKit text
+     *
+     * @param { String } text     editorKit text
+     */
+    public func setText(text: String):Unit {}
+    
+    /*
+     * set editorKit tab
+     *
+     * @param { TABLENTYPE } tabLen    editorKit tab
+     */
+    public func setTabLen(tabLen: TABLENTYPE): Unit {}
+    
+    /*
+     * set editorKit fontSize
+     *
+     * @param { FONTSIEZETYPE } fontSize    editorKit font size
+     */
+    public func setFontSize(fontSize: FONTSIEZETYPE): Unit {}
+    
+    /*
+     * set editorKit theme
+     *
+     * @param { THEMENAMETYPE } themeName    editorKit theme
+     */
+    public func setThemeName(themeName: THEMENAMETYPE): Unit {}
+    
+    /*
+     * set editorKit width
+     *
+     * @param { Float64 } subHeight   editorKit width
+     */
+    public func setWidth(width: Float64): Unit {}
+    
+    /*
+     * set editorKit height
+     *
+     * @param { Float64 } subWidth    editorKit height
+     */
+    public func setHeight(height: Float64): Unit {}
+    
+    /*
+     * get editorKit text
+     *
+     * @return { String } 
+     */
+    public func getText(): String {}
+    
+}
 
 public class EditorKit {
     /*
-     * editorKit 编辑器高度，该参数无取值范围的限制，请用户根据实际应用需要设置合适的高度，推荐值300.0
-     */
-    @Link var subHeight: Float64
-  
-    /*
-     * editorKit 编辑器宽度，该参数无取值范围的限制，请用户根据实际应用需要设置合适的宽度，推荐值380.0
-     */
-    @Link var subWidth: Float64
-  
-    /*
-     * 当前文本编辑器内文本（全量文本，实时更新）
-     */
-    @Link var text: String
-
-    /*
-     * 创建字体变量，FONTSIEZETYPE类型，父组件提供的变量进行初始化。监控 fontSize 变化，触发组件刷新，当前范围：参考枚举类型 FONTSIEZETYPE
-     */
-    @Link @Watch[fontSizeUpdate] var fontSize: FONTSIEZETYPE
-
-    /*
-     * 创建主题变量(编辑器文本)，THEMENAMETYPE类型，父组件提供的变量进行初始化。监控 themeName 变化，触发组件刷新，当前范围：参考枚举类型 THEMENAMETYPE
-     */
-    @Link @Watch[themeNameUpdate] var themeName: THEMENAMETYPE
-
-    /*
-     * 创建语言变量，LANGUAGETYPE类型，当前范围：参考枚举类型 LANGUAGETYPE
-     */
-    @Link var language: LANGUAGETYPE
-
-    /*
-     * 创建模板变量，String类型，父组件提供的变量进行初始化。监控 language 变化，触发模板更新，组件刷新
-     */
-    @Link @Watch[templateUpdate] var template: String
-  
-    /*
-     * 创建自动缩进长度变量，TABLENTYPE类型，父组件提供的变量进行初始化。参考枚举类型 TABLENTYPE
-     */
-    @Link var tabLen: TABLENTYPE
-    
-    // 记录文本真实占据行数信息
-    @State var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
-
-    // 行号区域宽度
-    @State var textCompWidth = 0.0
-
-    // 行号区域高度
-    @State var textCompHeight = 0.0
-    
-    // 是否显示补全框条件
-    @State var valid = false
-    
-    // 自动补全项列表
-    @State var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
-  
-    /*
-     * 渲染
+     * render
      */
     public func render() {
         ...
@@ -154,6 +172,7 @@ public enum LANGUAGETYPE {
     | TYPESCRIPT
     | CSHARP
     | CPP
+    | OTHERS
 }
 
 public func convertLanguage(language: LANGUAGETYPE): String {
@@ -171,6 +190,7 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.TYPESCRIPT => "TypeScript"
         case LANGUAGETYPE.CSHARP => "C#"
         case LANGUAGETYPE.CPP => "C++"
+        case LANGUAGETYPE.OTHERS => "Others"
     }
 }
 ```
@@ -301,30 +321,19 @@ from editorkit import editor_kit.editorKitUtils.*
 @Entry
 @Component
 class MyView {
+    var subHeight: Float64 = 300.0
 
-    // 默认组件高度
-    @State var subHeight: Float64 = 300.0
-  
-    // 默认组件宽度
-    @State var subWidth: Float64 = 380.0
-  
-    // language 默认 C 语言
-    @State var language: LANGUAGETYPE = LANGUAGETYPE.C
+    var subWidth: Float64 = 380.0
 
-    // fontSize 默认 16
-    @State var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+    var language: LANGUAGETYPE = LANGUAGETYPE.C
 
-    // theme 默认 DARCULA
-    @State  var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+    var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
 
-    // tabLen 默认 4
-    @State var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+    var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
-    // 当前文本编辑器内文本（全量文本，实时更新）
-    @State var text: String = ""
+    var tabLen: TABLENTYPE = TABLENTYPE.FOUR
 
-    // 预制C语言模板，字符串格式
-    @State var template: String = """
+    var text: String = """
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
@@ -332,14 +341,6 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
 }"""
 
-    let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP]
-    let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
-    let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
-
-    /*
-     * 测试可以通过该方法更换不同语言对应的模板
-     */
     func getTemplate(language: LANGUAGETYPE): String {
         match (language) {
             case LANGUAGETYPE.C => return """
@@ -420,63 +421,83 @@ public:
 
     }
 };"""
+             case LANGUAGETYPE.OTHERS => return """
+others
+others"""
         }
     }
 
-    /*
-     * 测试可以通过该方法更换语言
-     */
-    func setLanguage(languageValue: LANGUAGETYPE): Unit {
-        language = languageValue
-        template = getTemplate(languageValue)
-    }
+    var editorKitController: EditorKitController = EditorKitController(subWidth, subHeight, language, text, fontSize, themeName, tabLen)
 
-    /*
-     * 测试可以通过该方法更换字体
-     */
-    func setFontSize(fontSizeValue: FONTSIEZETYPE): Unit {
-        fontSize = fontSizeValue
-    }
-
-    /*
-     * 测试可以通过该方法更换主题
-     */
-    func setThemeName(themeNameValue: THEMENAMETYPE): Unit {
-        themeName = themeNameValue
-    }
-  
-    /*
-     * 测试可以通过该方法更换语言
-     */
-    func setTabLen(len: TABLENTYPE): Unit {
-        tabLen = len
-    }
-
+    let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
+    let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
+    let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
+    let textArray = ["text 1","thiewanfia\nfueiahgfa\nafhueiahfua", "china\nUK\nUS", "this is a luanma", "oh my god", "finish?"]
+    
     func render() {
         Column() {
-        	// 调用editorKit组件，并给属性赋初始值。
+        
             EditorKit(
-                language: language,
-                fontSize: fontSize,
-                themeName: themeName,
-                template: template,
-                tabLen: tabLen,
-                subHeight: subHeight,
-                subWidth: subWidth,
-                text: text,
+                editorKitController: editorKitController,
             )
-             Text(text)
-                .height(200.vp)
-                .borderWidth(1.vp)
+
+           Column(){
+               Text("高度")
+                   .fontSize(16)
+                   .backgroundColor(Color.GRAY)
+               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                       Button("300vp")
+                           .shape(ShapeType.Capsule)
+                           .stateEffect(true)
+                           .width(120)
+                           .height(40)
+                           .backgroundColor(0x317aff)
+                           .fontSize(16.fp)
+                           .onClick({ =>
+                               editorKitController.setHeight(300.0)
+                           })
+                        Button("600vp")
+                           .shape(ShapeType.Capsule)
+                           .stateEffect(true)
+                           .width(120)
+                           .height(40)
+                           .backgroundColor(0x317aff)
+                           .fontSize(16.fp)
+                           .onClick({ =>
+                               editorKitController.setHeight(600.0)
+                           })
+                }
+            }.borderWidth(2.vp)
+
+            //测试切换主题接口，设置主题接口
+            Column(){
+                Text("切换主题")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
+                        Button(convertThemeName(item))
+                            .shape(ShapeType.Capsule)
+                            .stateEffect(true)
+                            .height(40)
+                            .backgroundColor(0x317aff)
+                            .fontSize(14.fp)
+                            .onClick({ =>
+                                editorKitController.setThemeName(item)
+                            })
+                    })
+                }
+            }.borderWidth(2.vp)
 
             // 测试切换语言接口 设置语言接口
             Column(){
-                Text("切换语言")
+                Text("切换文本")
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-                    ForEach(languageArray, itemGeneratorFunc: {item: LANGUAGETYPE, idx: Int64 =>
-                        Button(convertLanguage(item))
+                    ForEach(textArray, itemGeneratorFunc: {item: String, idx: Int64 =>
+                        Button(idx.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(120)
@@ -484,7 +505,7 @@ public:
                             .backgroundColor(0x317aff)
                             .fontSize(16.fp)
                             .onClick({evt =>
-                                setLanguage(item)
+                                editorKitController.setText(item)
                             })
                     })
                 }
@@ -505,7 +526,7 @@ public:
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                setFontSize(item)
+                                editorKitController.setFontSize(item)
                             })
                     })
                 }
@@ -525,27 +546,28 @@ public:
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                setTabLen(item)
+                                editorKitController.setTabLen(item)
                             })
                     })
                 }
             }.borderWidth(2.vp)
 
-            //测试切换主题接口，设置主题接口
+            // 测试切换语言接口 设置语言接口
             Column(){
-                Text("切换主题")
+                Text("切换语言")
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
-                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
-                        Button(convertThemeName(item))
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    ForEach(languageArray, itemGeneratorFunc: {item: LANGUAGETYPE, idx: Int64 =>
+                        Button(convertLanguage(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
+                            .width(80)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                setThemeName(item)
+                                editorKitController.setLanguageAndText(item, getTemplate(item))
                             })
                     })
                 }

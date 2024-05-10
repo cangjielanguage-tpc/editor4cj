@@ -170,6 +170,15 @@ public class SyntaxHighlightEditText {
 
     public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
         this.task.cancel()
+        if (languageName == "Others") {
+            controller.updateSpanStyle(
+                textStyle: RichEditorTextStyle(
+                    fontSize: fontSize,
+                    fontColor: Color(UInt32(0X000000)),
+                )
+            )
+            return
+        }
         this.onLanguageChanged(languageName)
         this.onEditorThemeChanged(themeName)
         let lineStart = lineRange[0]

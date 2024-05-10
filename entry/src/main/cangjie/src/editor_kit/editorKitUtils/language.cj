@@ -14,6 +14,7 @@ public enum LANGUAGETYPE {
     | TYPESCRIPT
     | CSHARP
     | CPP
+    | OTHERS
 }
 
 public func convertLanguage(language: LANGUAGETYPE): String {
@@ -31,5 +32,6 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.TYPESCRIPT => "TypeScript"
         case LANGUAGETYPE.CSHARP => "C#"
         case LANGUAGETYPE.CPP => "C++"
+        case LANGUAGETYPE.OTHERS => "Others"
     }
 }
