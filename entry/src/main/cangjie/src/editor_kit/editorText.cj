@@ -17,8 +17,8 @@ import treesitter.*
 public class EditorKitController {
 
     public EditorKitController(
-        private var width!: Float64 = 0.0,
-        private var height!: Float64 = 0.0,
+        private var width!: Float64,
+        private var height!: Float64,
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
         private var fontSize!: Int64 = 16,
@@ -642,7 +642,7 @@ public class EditorKitController {
 
 @Component
 public class EditorKit {
-    var editorKitController: EditorKitController = EditorKitController()
+    var editorKitController: EditorKitController = EditorKitController(width: 0.0, height: 0.0)
 
     // 初始化 richEditor 控制器
     let controller = RichEditorController()

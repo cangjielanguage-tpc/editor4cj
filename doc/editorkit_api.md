@@ -15,8 +15,8 @@ public class EditorKitController {
      * editorKitController initialize
      */
     public EditorKitController(
-        private var width!: Float64 = 0.0,
-        private var height!: Float64 = 0.0,
+        private var width!: Float64,
+        private var height!: Float64,
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
         private var fontSize!: Int64 = 16,
