@@ -43,7 +43,6 @@ public class EditorKitController {
     private var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
     private var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
 
-    // 普通变量
     private var spanHeight = 0.0
     private let padLen = 3.0
     private let dividerCompWidth = 1.0
@@ -76,13 +75,11 @@ public class EditorKitController {
         setPopWindowHidden()
         this.language = language
         this.text = text
-//        launch {
-            this.editorKit.getOrThrow().controller.deleteSpans()
-            this.editorKit.getOrThrow().controller.addTextSpan(
-                value: this.text,
-            )
-            updateDisplay()
-//        }
+        this.editorKit.getOrThrow().controller.deleteSpans()
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: this.text,
+        )
+        updateDisplay()
     }
 
     private func updateDisplay() {
@@ -95,13 +92,11 @@ public class EditorKitController {
     public func setText(text: String):Unit {
         setPopWindowHidden()
         this.text = text
-//        launch {
-            this.editorKit.getOrThrow().controller.deleteSpans()
-            this.editorKit.getOrThrow().controller.addTextSpan(
-                value: this.text,
-            )
-            updateDisplay()
-//        }
+        this.editorKit.getOrThrow().controller.deleteSpans()
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: this.text,
+        )
+        updateDisplay()
     }
 
     // 设置缩进长度
@@ -130,15 +125,17 @@ public class EditorKitController {
         setPopWindowHidden()
         this.width = width
         this.editorKit.getOrThrow().setWidth(this.width)
+        getLines()
     }
 
     // 设置高度
     public func setHeight(height: Float64): Unit {
         setPopWindowHidden()
         this.height = height
-        this.editorKit.getOrThrow().setHeight(this.height)
+        getHeight()
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
+        this.editorKit.getOrThrow().setHeight(this.height)
     }
 
     private func getCompHeight(flexHeight: Float64, scrollHeight: Float64): Float64 {
