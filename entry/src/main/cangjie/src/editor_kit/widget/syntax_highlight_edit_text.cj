@@ -67,7 +67,7 @@ public class SyntaxHighlightEditText {
         }
     }
 
-    private func updateSyntaxHighlighting(controller: RichEditorController, themeName: String, fontSize: Length, spanValue: String, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64)) {
+    private func updateSyntaxHighlighting(controller: RichEditorController, fontSize: Length, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64)) {
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
         if (lineEnd - lineStart <= 0) {
@@ -192,7 +192,7 @@ public class SyntaxHighlightEditText {
                 if (!curThread.hasPendingCancellation && processedResults.size > 0) {
                     launch {
                         if (!curThread.hasPendingCancellation) {
-                            updateSyntaxHighlighting(controller, themeName, fontSize, spanValue, processedResults, lineRange)
+                            updateSyntaxHighlighting(controller, fontSize, processedResults, lineRange)
                         }
                     }
                 }
