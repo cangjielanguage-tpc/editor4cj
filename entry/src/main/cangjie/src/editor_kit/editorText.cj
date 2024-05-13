@@ -62,6 +62,10 @@ public class EditorKitController {
     }
 
     func initRichEditor() {
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
         )
@@ -73,6 +77,10 @@ public class EditorKitController {
     // 设置语言和文本内容
     public func setLanguageAndText(language: LANGUAGETYPE, text: String) {
         setPopWindowHidden()
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         this.language = language
         this.text = text
         this.editorKit.getOrThrow().controller.deleteSpans()
@@ -91,6 +99,9 @@ public class EditorKitController {
     // 设置文本内容
     public func setText(text: String):Unit {
         setPopWindowHidden()
+        if (this.editorKit.isNone()) {
+            return
+        }
         this.text = text
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
@@ -124,13 +135,16 @@ public class EditorKitController {
     public func setWidth(width: Float64): Unit {
         setPopWindowHidden()
         this.width = width
-        this.editorKit.getOrThrow().setWidth(this.width)
         getLines()
     }
 
     // 设置高度
     public func setHeight(height: Float64): Unit {
         setPopWindowHidden()
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         this.height = height
         getHeight()
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
@@ -147,12 +161,19 @@ public class EditorKitController {
     }
 
     func setPopWindowHidden() {
+        if (this.editorKit.isNone()) {
+            return
+        }
         this.editorKit.getOrThrow().setValid(false)
     }
 
 
     // 计算当前文本编辑器内文本的行信息（行起始位置，value）
     func getLines() {
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         var array = text.split("\n")
         var count = 0
         this.lines.clear()
@@ -248,7 +269,11 @@ public class EditorKitController {
 
     // 用户输入完成后调用此方法，刷新组件
     func updateEditorSpanStyle(index!: Int32 = -1): Unit {
-        var lineRange = ArrayList<Int64>([0, this.text.toRuneArray().size])
+        if (this.editorKit.isNone()) {
+            return
+        }
+
+        var lineRange = (0, this.text.toRuneArray().size)
         if (index > -1) {
             lineRange = getLineInfo(this.text, index)
         }
@@ -256,7 +281,7 @@ public class EditorKitController {
     }
 
     // get the start and end position of lines need to be updated.
-    private func getLineInfo(text: String, index: Int32): ArrayList<Int64> {
+    private func getLineInfo(text: String, index: Int32): (Int64, Int64) {
         var id: Int32 = 0
         let runeArr = text.toRuneArray()
         var start = 0
@@ -276,11 +301,15 @@ public class EditorKitController {
 
             id = id + 1
         }
-        return ArrayList<Int64>([start, end])
+        return (start, end)
     }
 
     func updateAutoComplete(popup!:Bool = false, index!: Int32 = -1, suffix!: String = "", scrollY!: Float64 = 0.0): Unit {
-        var lineRange = ArrayList<Int64>([0, this.text.size])
+        if (this.editorKit.isNone()) {
+            return
+        }
+
+        var lineRange = (0, this.text.size)
         var lineNumber = 0
         if (index > -1) {
             lineRange = getLineInfo(this.text, index)
@@ -415,6 +444,10 @@ public class EditorKitController {
 
     // 获取全量文本
     func getFullText(spanResult!: Option<RichEditorTextSpanResult> = None) {
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         let spansValue = this.editorKit.getOrThrow().controller.getSpans()
         var curText = ""
         for(i in 0..spansValue.size) {
@@ -433,6 +466,10 @@ public class EditorKitController {
     }
 
     func findSuffix(){
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         // 通过SymbolsTokenizer获取suffix. insertOffset是字符数，string[a,b]中参数需要字节数
         var lineArrays = this.lines[getLineForIndex()].getValue().toRuneArray() //按字符拆分
 
@@ -472,6 +509,10 @@ public class EditorKitController {
     }
 
     func insertSuggestWord(item: String) {
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         let tempOffset = Int32(this.position) + 1
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: item,
@@ -506,6 +547,10 @@ public class EditorKitController {
 
     // 实现自动缩进功能
     func completeIndentation(insertOffset: Int32, insertValue: String) {
+        if (this.editorKit.isNone()) {
+            return
+        }
+
         var result = excuteIndentation(insertOffset, insertValue)
         var replacementValue = ""
         var newCursorPosition: Int32
@@ -591,6 +636,10 @@ public class EditorKitController {
 
     func manualPasteProcess(start: Int32, end: Int32, event: PasteEvent) {
         setPopWindowHidden()
+        if (this.editorKit.isNone()) {
+            return false
+        }
+
         event.preventDefault()
         let systemPasteboard: SystemPasteboard = getSystemPasteboard()
         let pasteData = systemPasteboard.getData()
@@ -620,6 +669,10 @@ public class EditorKitController {
     }
 
     func getCaretHeight(): (Float64, Float64) {
+        if (this.editorKit.isNone()) {
+            return (0.0, this.spanHeight)
+        }
+
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
         let curLine = getLineForIndex(pos: cursorOffset)
         let str = this.text[lines[curLine].getStart()..convertCharToByte(Int64(cursorOffset))]
