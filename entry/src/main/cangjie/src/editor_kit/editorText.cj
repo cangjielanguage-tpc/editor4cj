@@ -221,11 +221,11 @@ public class EditorKitController {
 
     // 计算单行文本高度
     private func calcTextHeight() {
-        let context: CJMeasureContext = CJMeasureContext(textContent: "hello", fontWeight: "regular",
+        let context: CJMeasureContext = CJMeasureContext(textContent: "hello",
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.spanHeight = Measure.MeasureTextSize(context: context).height
+        this.spanHeight = Measure.MeasureTextSize(context).height
     }
 
     // 获取行号宽度
@@ -239,21 +239,21 @@ public class EditorKitController {
         }
 
         for (i in 0..10) {
-            let context: CJMeasureContext = CJMeasureContext(textContent: i.toString(), fontWeight: "regular",
+            let context: CJMeasureContext = CJMeasureContext(textContent: i.toString(),
                                                             fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                             fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                             baselineOffset: 0.vp, letterSpacing: 0.vp)
-            let contextWidth = Measure.MeasureText(context: context)
+            let contextWidth = Measure.MeasureText(context)
             if (contextWidth > widestWidth) {
                 widestWidth = contextWidth
                 widestNumber = i
             }
         }
-        let widestNumberContext: CJMeasureContext = CJMeasureContext(textContent: widestNumber.toString() * digitCount, fontWeight: "regular",
+        let widestNumberContext: CJMeasureContext = CJMeasureContext(textContent: widestNumber.toString() * digitCount,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.textCompWidth = ceil(Measure.MeasureText(context: widestNumberContext) / 3.25)
+        this.textCompWidth = ceil(Measure.MeasureText(widestNumberContext) / 3.25)
     }
 
 
@@ -405,11 +405,11 @@ public class EditorKitController {
         if (str == "") {
             return (1, this.spanHeight / 3.25)
         }
-        let context: CJMeasureContext = CJMeasureContext(textContent: str, fontWeight: "regular",
+        let context: CJMeasureContext = CJMeasureContext(textContent: str,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: (this.width - getCompWidth() - this.padLen).vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        let contextHeight = Measure.MeasureTextSize(context: context).height
+        let contextHeight = Measure.MeasureTextSize(context).height
         let num = Int64(contextHeight / this.spanHeight)
         if (num == 0) {
             return (1, contextHeight / 3.25)
@@ -431,11 +431,11 @@ public class EditorKitController {
         if (str == "") {
             return 0.0
         }
-        let context: CJMeasureContext = CJMeasureContext(textContent: str, fontWeight: "regular",
+        let context: CJMeasureContext = CJMeasureContext(textContent: str,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        return Float64(Int64(Measure.MeasureText(context: context) / 3.25) % Int64(this.width - getCompWidth() - this.padLen))
+        return Float64(Int64(Measure.MeasureText(context) / 3.25) % Int64(this.width - getCompWidth() - this.padLen))
     }
 
     public func getText(): String {
@@ -458,8 +458,8 @@ public class EditorKitController {
             }
         }
         if (let Some(span) <- spanResult) {
-            if(span.value == "\n") {
-                curText = curText[0..Int64(span.spanPosition.spanRange[0])] + "\n" + curText[Int64(span.spanPosition.spanRange[0])..]
+            if(span.value == "\n" && Int64(span.spanPosition.spanRange[0]) < curText.size) {
+                curText = curText[0..convertCharToByte(Int64(span.spanPosition.spanRange[0]))] + "\n" + curText[convertCharToByte(Int64(span.spanPosition.spanRange[0]))..]
             }
         }
         this.text = curText
@@ -485,7 +485,7 @@ public class EditorKitController {
 
     private func findTokenStart(offset: Int64, lineChar: Array<Rune>): Int64 {
         var i = offset - convertByteToChar(this.lines[getLineForIndex()].getStart())
-        while (i >= 0 && !TOKEN.contains(lineChar[i].toString()) && lineChar[i].toString() != " ") {
+        while (i >= 0 && i < lineChar.size && !TOKEN.contains(lineChar[i].toString()) && lineChar[i].toString() != " ") {
             i--
         }
         i++
@@ -590,14 +590,14 @@ public class EditorKitController {
             newIndent = preLineIndentation
             newCursorPosition = insertOffset + Int32(preLineIndentation.size) + 1
             var lang = convertLanguage(this.language) == "Python" || convertLanguage(this.language) == "Python3"
-            if (!lang && start > 0 && "{" == runeArr[start-1].toString()) {
+            if (!lang && start > 0 && start <= runeArr.size && "{" == runeArr[start-1].toString()) {
                 newIndent += (" " * this.tabLen)
                 newCursorPosition = insertOffset + Int32(newIndent.size) + 1
             }
             if (!lang && start + 1 < runeArr.size && runeArr[start + 1].toString() == "}") {
                 newIndent += ("\n" + preLineIndentation)
             }
-            if (lang && start > 0 && ":" == runeArr[start-1].toString()) {
+            if (lang && start > 0 && start <= runeArr.size && ":" == runeArr[start-1].toString()) {
                 newIndent += (" " * this.tabLen)
                 newCursorPosition = insertOffset + Int32(newIndent.size) + 1
             }
@@ -643,7 +643,7 @@ public class EditorKitController {
         event.preventDefault()
         let systemPasteboard: SystemPasteboard = getSystemPasteboard()
         let pasteData = systemPasteboard.getData()
-        let count: Int64 = pasteData.getRecordCount();
+        let count: UIntNative  = pasteData.getRecordCount();
         var textAll: String = ""
         for (i in 0..count) {
             textAll += pasteData.getRecord(Int32(i)).toPlainText()
@@ -809,6 +809,7 @@ public class EditorKit {
                     })
                     .padding(top: 0.0, left: 3.0, right: 0.0, bottom: 0.0)
                     .width(subWidth - editorKitController.getCompWidth())
+                    .height(textCompHeight)
                     .onReady({ =>
                         editorKitController.initRichEditor()
                     })

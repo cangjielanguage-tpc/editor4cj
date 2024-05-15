@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\cangjie\\.ohos\\config\\default_Editor4cj_eXD_bHsnHE0Z6nx67-9nbqCiM8LOj8TjWrAQe0vorKM=.cer",
-          "storePassword": "0000001B1CF9148282D1BFCECC2598C65E743855AD5F471094E4BCD9A186B53B1976FBCE6A971DA7D21E55",
+          "certpath": "C:\\Users\\cangjie\\.ohos\\config\\default_MyApplication2_iolbOeF3tu8Z3vIsjCo6672sZTX23iu4i-nRseik3h8=.cer",
+          "storePassword": "0000001B0A30E4F5DA63440A4F1F62FADEE3B435FEB2981107BA7A2FDC5D0397B9BD3E10A11D24E9574364",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001BD4EE44C9A800158979C0A496B3D09A3F88095DCD42FCE999FB639806B5B1EBFDC9CE7E641FF96F",
-          "profile": "C:\\Users\\cangjie\\.ohos\\config\\default_Editor4cj_eXD_bHsnHE0Z6nx67-9nbqCiM8LOj8TjWrAQe0vorKM=.p7b",
+          "keyPassword": "0000001BD1A03494D912C8F7DA4E9919B85E4D5660DA0768556DE0532CB938380E9C9468C64B560349D3EC",
+          "profile": "C:\\Users\\cangjie\\.ohos\\config\\default_MyApplication2_iolbOeF3tu8Z3vIsjCo6672sZTX23iu4i-nRseik3h8=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\cangjie\\.ohos\\config\\default_Editor4cj_eXD_bHsnHE0Z6nx67-9nbqCiM8LOj8TjWrAQe0vorKM=.p12"
+          "storeFile": "C:\\Users\\cangjie\\.ohos\\config\\default_MyApplication2_iolbOeF3tu8Z3vIsjCo6672sZTX23iu4i-nRseik3h8=.p12"
         }
       }
     ],
@@ -19,7 +19,6 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "compileSdkVersion": "5.0.0(12)",
         "compatibleSdkVersion": "5.0.0(12)",
         "runtimeOS": "HarmonyOS",
       }
