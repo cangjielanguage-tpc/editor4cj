@@ -22,6 +22,10 @@ public class CProcessor <: LanguageProcessor {
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
 
+        if (endByte - startByte > 0 && nameStr == "\n") {
+            return
+        }
+
         var tsType = getCTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
@@ -29,7 +33,6 @@ public class CProcessor <: LanguageProcessor {
                                         tsType = CTOKEN.FUNCTION
                                     }
                                 }
-
             case None => "none"
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
@@ -38,18 +41,54 @@ public class CProcessor <: LanguageProcessor {
         printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
+    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        let nodeStart = node.getStartByte()
+        let nodeEnd = node.getEndByte()
+        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
+            return
+        }
+
+        if (!node.isMissing()) {
+            if (node.getNodeType().toString() == "comment") {
+                pushTokenList(source, node, parent)
+                return
+            }
+        }
+
+        var count: UInt32 = node.getChildCount()
+        if (count == 0) {
+            if (!node.hasError() && !node.isMissing()) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, start, end, node)
+        }
+    }
+
     public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
-        let parser = Parser()
-        let language = getLanguageFromStr("C")
-        parser.setLanguage(language)
-        let pContent = getProcessedContent(spansValue)
+        try {
+            let parser = Parser()
+            let language = getLanguageFromStr("C")
+            parser.setLanguage(language)
+            let pContent = getProcessedContent(spansValue)
 
-        let tree: Tree = parser.parseString(pContent)
-        let rootNode: Node = tree.getRootNode()
+            let tree: Tree = parser.parseString(pContent)
+            let rootNode: Node = tree.getRootNode()
 
-        this.tokenList.clear()
-        getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
-        tree.close()
-        parser.close()
+            this.tokenList.clear()
+            getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+            tree.close()
+            parser.close()
+        } catch (e: Exception) {
+            this.tokenList.clear()
+        }
     }
 }

@@ -4,6 +4,7 @@
 package language_base.processor
 
 import treesitter.*
+import language_base.common.*
 
 public abstract class LanguageProcessor {
 
@@ -15,10 +16,14 @@ public abstract class LanguageProcessor {
         }
 
         var count: UInt32 = node.getChildCount()
+        let nodeStart = node.getStartByte()
+        let nodeEnd = node.getEndByte()
+        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
+            return
+        }
+
         if (count == 0) {
-            let nodeStart = node.getStartByte()
-            let nodeEnd = node.getEndByte()
-            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+            if (!node.hasError() && !node.isMissing()) {
                 pushTokenList(source, node, parent)
             }
             return

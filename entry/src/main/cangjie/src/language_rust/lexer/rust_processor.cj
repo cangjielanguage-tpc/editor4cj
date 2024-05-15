@@ -1,0 +1,95 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package language_rust.lexer
+
+from std import collection.*
+import language_base.processor.*
+import language_base.common.*
+import language_base.model.*
+import treesitter.*
+
+public class RustProcessor <: LanguageProcessor {
+    private var tokenList = ArrayList<TokenInfo<RUSTTOKEN>>()
+
+    public func getTokenList() {
+        this.tokenList
+    }
+
+    public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
+        let nodeType = node.getNodeType().toString()
+        let startByte = UIntNative(node.getStartByte())
+        let endByte = UIntNative(node.getEndByte())
+        let nameStr = source[Int64(startByte)..Int64(endByte)]
+
+        if (endByte - startByte > 0 && nameStr == "\n") {
+            return
+        }
+
+        var tsType = getRustTokenFromStr(nodeType)
+        match(parent) {
+            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+                                    if (pNode.getNodeType().toString() == "function_item" && nodeType == "identifier") {
+                                        tsType = RUSTTOKEN.FUNCTION
+                                    }
+                                }
+
+            case None => "none"
+        }
+        let token = TokenInfo(startByte, endByte, nameStr, tsType)
+        this.tokenList.append(token)
+        let typeStr = printRustTOKEN(tsType)
+
+        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
+    }
+
+    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        let nodeStart = node.getStartByte()
+        let nodeEnd = node.getEndByte()
+        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
+            return
+        }
+
+        if (!node.hasError() && !node.isMissing()) {
+            if (node.getNodeType().toString() == "line_comment" || node.getNodeType().toString() == "block_comment" ||
+                node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "raw_string_literal") {
+                pushTokenList(source, node, parent)
+                return
+            }
+        }
+
+        var count: UInt32 = node.getChildCount()
+        if (count == 0) {
+            if (!node.hasError() && !node.isMissing()) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, start, end, node)
+        }
+    }
+
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
+        try {
+            let parser = Parser()
+            let language = getLanguageFromStr("Rust")
+            parser.setLanguage(language)
+            let pContent = getProcessedContent(spansValue)
+            let tree: Tree = parser.parseString(pContent)
+            let rootNode: Node = tree.getRootNode()
+            this.tokenList.clear()
+            getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+            tree.close()
+            parser.close()
+        } catch (e: Exception) {
+            this.tokenList.clear()
+        }
+    }
+}

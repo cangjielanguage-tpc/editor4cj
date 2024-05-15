@@ -19,6 +19,10 @@ public class JavaProcessor <: LanguageProcessor {
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
 
+        if (endByte - startByte > 0 && nameStr == "\n") {
+            return
+        }
+
         var tsType = getJavaTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
@@ -41,16 +45,22 @@ public class JavaProcessor <: LanguageProcessor {
             return
         }
 
-        if (node.getNodeType().toString() == "string_literal") {
-            pushTokenList(source, node, parent)
+        let nodeStart = node.getStartByte()
+        let nodeEnd = node.getEndByte()
+        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
             return
+        }
+
+        if (!node.hasError() && !node.isMissing()) {
+            if (node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "block_comment") {
+                pushTokenList(source, node, parent)
+                return
+            }
         }
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            let nodeStart = node.getStartByte()
-            let nodeEnd = node.getEndByte()
-            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+            if (!node.hasError() && !node.isMissing()) {
                 pushTokenList(source, node, parent)
             }
             return
@@ -63,15 +73,19 @@ public class JavaProcessor <: LanguageProcessor {
     }
 
     public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
-        let parser = Parser()
-        let language = getLanguageFromStr("Java")
-        parser.setLanguage(language)
-        let pContent = getProcessedContent(spansValue)
-        let tree: Tree = parser.parseString(pContent)
-        let rootNode: Node = tree.getRootNode()
-        this.tokenList.clear()
-        getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
-        tree.close()
-        parser.close()
+        try {
+            let parser = Parser()
+            let language = getLanguageFromStr("Java")
+            parser.setLanguage(language)
+            let pContent = getProcessedContent(spansValue)
+            let tree: Tree = parser.parseString(pContent)
+            let rootNode: Node = tree.getRootNode()
+            this.tokenList.clear()
+            getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+            tree.close()
+            parser.close()
+        } catch (e: Exception) {
+            this.tokenList.clear()
+        }
     }
 }

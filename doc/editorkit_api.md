@@ -9,50 +9,85 @@ editorKit包用于提供编辑器相关的 UI 组件，用于设置编辑器高�
 ##### 1.1.2.1 EditorKit
 
 ```
+public class EditorKitController {
+
+    /*
+     * editorKitController initialize
+     */
+    public EditorKitController(
+        private var width!: Float64,
+        private var height!: Float64,
+        private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
+        private var text!: String = "",
+        private var fontSize!: Int64 = 16,
+        private var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
+        private var tabLen!: Int64 = 4,
+        private var lineColor!: UInt32 = 0X808080,
+        private var lineBGColor!: UInt32 = 0xFAFAFA
+    ) {}
+    
+    /*
+     * set editorKit language and text
+     *
+     * @param { LANGUAGETYPE } language    editorKit language
+     * @param { String } text     editorKit text
+     */
+    public func setLanguageAndText(language: LANGUAGETYPE, text: String) {}
+    
+    /*
+     * set editorKit text
+     *
+     * @param { String } text     editorKit text
+     */
+    public func setText(text: String):Unit {}
+    
+    /*
+     * set editorKit tab
+     *
+     * @param { Int64 } tabLen    editorKit tab
+     */
+    public func setTabLen(tabLen: Int64): Unit {}
+    
+    /*
+     * set editorKit fontSize
+     *
+     * @param { Int64 } fontSize    editorKit font size
+     */
+    public func setFontSize(fontSize: Int64): Unit {}
+    
+    /*
+     * set editorKit theme
+     *
+     * @param { THEMENAMETYPE } themeName    editorKit theme
+     */
+    public func setThemeName(themeName: THEMENAMETYPE): Unit {}
+    
+    /*
+     * set editorKit width
+     *
+     * @param { Float64 } width   editorKit width
+     */
+    public func setWidth(width: Float64): Unit {}
+    
+    /*
+     * set editorKit height
+     *
+     * @param { Float64 } height    editorKit height
+     */
+    public func setHeight(height: Float64): Unit {}
+    
+    /*
+     * get editorKit text
+     *
+     * @return { String } 
+     */
+    public func getText(): String {}
+    
+}
 
 public class EditorKit {
     /*
-     * editorKit 编辑器高度，该参数无取值范围的限制，请用户根据实际应用需要设置合适的高度，推荐值300.0
-     */
-    @Link var subHeight: Float64
-  
-    /*
-     * editorKit 编辑器宽度，该参数无取值范围的限制，请用户根据实际应用需要设置合适的宽度，推荐值380.0
-     */
-    @Link var subWidth: Float64
-  
-    /*
-     * 当前文本编辑器内文本（全量文本，实时更新）
-     */
-    @Link var text: String
-
-    /*
-     * 创建字体变量，FONTSIEZETYPE类型，父组件提供的变量进行初始化。监控 fontSize 变化，触发组件刷新，当前范围：参考枚举类型 FONTSIEZETYPE
-     */
-    @Link @Watch[fontSizeUpdate] var fontSize: FONTSIEZETYPE
-
-    /*
-     * 创建主题变量(编辑器文本)，THEMENAMETYPE类型，父组件提供的变量进行初始化。监控 themeName 变化，触发组件刷新，当前范围：参考枚举类型 THEMENAMETYPE
-     */
-    @Link @Watch[themeNameUpdate] var themeName: THEMENAMETYPE
-
-    /*
-     * 创建语言变量，LANGUAGETYPE类型，当前范围：参考枚举类型 LANGUAGETYPE
-     */
-    @Link var language: LANGUAGETYPE
-
-    /*
-     * 创建模板变量，String类型，父组件提供的变量进行初始化。监控 language 变化，触发模板更新，组件刷新
-     */
-    @Link @Watch[templateUpdate] var template: String
-  
-    /*
-     * 创建自动缩进长度变量，TABLENTYPE类型，父组件提供的变量进行初始化。参考枚举类型 TABLENTYPE
-     */
-    @Link var tabLen: TABLENTYPE
-  
-    /*
-     * 渲染
+     * render
      */
     public func render() {
         ...
@@ -62,7 +97,7 @@ public class EditorKit {
 /*
  * 记录代码编辑器内文本信息（起始位置，具体内容）
  */
-public class Line {
+public class LineInfo {
     /*
      * 构造方法，初始化行起始位置
      */
@@ -75,6 +110,20 @@ public class Line {
      */
     public func setValue(value: String) {
         this.value = value
+    }
+    
+    /*
+     * 设置当前行在编辑器中真实占用行数
+     */
+    public func setLineNo(num: Int64) {
+        this.lineNo = num
+    }
+    
+    /*
+     * 设置当前行距离编辑器顶部距离
+     */
+    public func setHeight(num: Float64) {
+        this.height = num
     }
   
     /*
@@ -90,6 +139,21 @@ public class Line {
     public func getValue() {
         this.value
     }
+    
+    /*
+     * 获取当前行在编辑器中真实占用行数
+     */
+    public func getLineNo() {
+        this.lineNo
+    }
+    
+    /*
+     * 获取当前行距离编辑器顶部距离
+     */
+    public func getHeight() {
+        this.height
+    }
+    
 }
 ```
 
@@ -102,6 +166,15 @@ public enum LANGUAGETYPE {
     | GO
     | JAVA
     | KOTLIN
+    | SWIFT
+    | PYTHON
+    | PYTHON3
+    | RUST
+    | JAVASCRIPT
+    | TYPESCRIPT
+    | CSHARP
+    | CPP
+    | OTHERS
 }
 
 public func convertLanguage(language: LANGUAGETYPE): String {
@@ -111,37 +184,20 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.GO => "Go"
         case LANGUAGETYPE.JAVA => "Java"
         case LANGUAGETYPE.KOTLIN => "Kotlin"
+        case LANGUAGETYPE.SWIFT => "Swift"
+        case LANGUAGETYPE.PYTHON => "Python"
+        case LANGUAGETYPE.PYTHON3 => "Python3"
+        case LANGUAGETYPE.RUST => "Rust"
+        case LANGUAGETYPE.JAVASCRIPT => "JavaScript"
+        case LANGUAGETYPE.TYPESCRIPT => "TypeScript"
+        case LANGUAGETYPE.CSHARP => "C#"
+        case LANGUAGETYPE.CPP => "C++"
+        case LANGUAGETYPE.OTHERS => "Others"
     }
 }
 ```
 
-##### 1.1.2.3 枚举类型 FONTSIEZETYPE
-
-```
-public enum FONTSIEZETYPE {
-    | TWELVE
-    | THIRTEEN
-    | FOURTEEN
-    | FIVETEEN
-    | SIXTEEN
-    | EIGHTTEEN
-    | TWENTY
-}
-
-public func convertFontSize(fontsize: FONTSIEZETYPE): Int64 {
-    match(fontsize) {
-        case FONTSIEZETYPE.TWELVE => 12
-        case FONTSIEZETYPE.THIRTEEN => 13
-        case FONTSIEZETYPE.FOURTEEN => 14
-        case FONTSIEZETYPE.FIVETEEN =>  15
-        case FONTSIEZETYPE.SIXTEEN => 16
-        case FONTSIEZETYPE.EIGHTTEEN => 18
-        case FONTSIEZETYPE.TWENTY => 20
-    }
-}
-```
-
-##### 1.1.2.4 枚举类型 THEMENAMETYPE
+##### 1.1.2.3 枚举类型 THEMENAMETYPE
 
 ```
 public enum THEMENAMETYPE {
@@ -171,25 +227,43 @@ public func convertThemeName(themeName: THEMENAMETYPE): String {
 }
 ```
 
-##### 1.1.2.5 枚举类型 TABLENTYPE
+##### 1.1.2.4 WordsManager
 
 ```
-public enum TABLENTYPE {
-    | TWO
-    | FOUR
-    | EIGHT
-}
-
-public func convertTabLen(tabLen: TABLENTYPE): Int64 {
-    match(tabLen) {
-        case TABLENTYPE.TWO => 2
-        case TABLENTYPE.FOUR => 4
-        case TABLENTYPE.EIGHT => 8
-    }
+public class WordsManager {
+    /*
+     * 构造方法
+     */
+    public init()
+   
+    /*
+     * 获取符合用户输入前缀的补全项
+     * 
+     * 参数 String - 用户输入前缀
+     * 返回值 HashSet<String> - 符合用户输入前缀的补全项集合
+     */
+    public func getFilter(suffix:String) : HashSet<String>
+    
+    /*
+     * 更新lineMap中全文token信息
+     * 
+     * 参数 ArrayList<LineInfo> - 全文行信息
+     */
+    public func processAllLines(lines: ArrayList<LineInfo>)
+    
+    /*
+     * 更新lineMap中变更行token信息
+     * 
+     * 参数 Int64 - 变更行行号
+     * 参数 String - 变更行文本
+     */
+    public func processLine(lineNumber: Int64, lineText: String)
 }
 ```
 
 #### 1.1.3 示例
+
+##### 1.1.3.1 editorKit库实例
 
 以下是使用editorKit 库的一个实例，可以展示代码，以及更改属性（高度，宽度，字体大小，语言，模板，高亮主题）的一种方法。
 
@@ -205,46 +279,26 @@ from editorkit import editor_kit.editorKitUtils.*
 @Entry
 @Component
 class MyView {
+    var height: Float64 = 300.0
 
-    // 默认组件高度
-    @State var subHeight: Float64 = 300.0
-  
-    // 默认组件宽度
-    @State var subWidth: Float64 = 380.0
-  
-    // language 默认 C 语言
-    @State var language: LANGUAGETYPE = LANGUAGETYPE.C
+    var width: Float64 = 380.0
 
-    // fontSize 默认 16
-    @State var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
+    var language: LANGUAGETYPE = LANGUAGETYPE.C
 
-    // theme 默认 DARCULA
-    @State  var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+    var fontSize: Int64 = 16
 
-    // tabLen 默认 4
-    @State var tabLen: TABLENTYPE = TABLENTYPE.FOUR
+    var theme: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
-    // 当前文本编辑器内文本（全量文本，实时更新）
-    @State var text: String = ""
+    var tabLen: Int64 = 4
 
-    // 预制C语言模板，字符串格式
-    @State var template: String = """
+    var text: String = """
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
 
-    let tabLenArray = [TABLENTYPE.TWO, TABLENTYPE.FOUR, TABLENTYPE.EIGHT]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN]
-    let fontSizeArray = [FONTSIEZETYPE.TWELVE, FONTSIEZETYPE.THIRTEEN, FONTSIEZETYPE.FOURTEEN, FONTSIEZETYPE.FIVETEEN, FONTSIEZETYPE.SIXTEEN, FONTSIEZETYPE.EIGHTTEEN, FONTSIEZETYPE.TWENTY]
-    let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
-
-    /*
-     * 测试可以通过该方法更换不同语言对应的模板
-     */
     func getTemplate(language: LANGUAGETYPE): String {
         match (language) {
             case LANGUAGETYPE.C => return """
@@ -253,99 +307,163 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
             case LANGUAGETYPE.CANGJIE => return """
 class Solution {
     public func twoSum(nums: ArrayList<Int64>, target: Int64): ArrayList<Int64> {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.GO => return """
 func twoSum(nums []int, target int) []int {
 
-}
-"""
+}"""
             case LANGUAGETYPE.JAVA => return """
 class Solution {
     public int[] twoSum(int[] nums, int target) {
 
     }
-}
-"""
+}"""
             case LANGUAGETYPE.KOTLIN => return """
 class Solution {
     fun twoSum(nums: IntArray, target: Int): IntArray {
 
     }
-}
-"""
+}"""
+            case LANGUAGETYPE.SWIFT => return """
+class Solution {
+    func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
+
+    }
+}"""
+            case LANGUAGETYPE.PYTHON => return """
+class Solution(object):
+    def twoSum(self, nums, target):
+        \"\"\"
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        \"\"\""""
+            case LANGUAGETYPE.PYTHON3 => return """
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:"""
+            case LANGUAGETYPE.RUST => return """
+impl Solution {
+   pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+
+   }
+}"""
+            case LANGUAGETYPE.JAVASCRIPT => return """
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function(nums, target) {
+
+};"""
+            case LANGUAGETYPE.TYPESCRIPT => return """
+function twoSum(nums: number[], target: number): number[] {
+
+};"""
+            case LANGUAGETYPE.CSHARP => return """
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+
+    }
+}"""
+            case LANGUAGETYPE.CPP => return """
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+
+    }
+};"""
+             case LANGUAGETYPE.OTHERS => return """
+others
+others"""
         }
     }
 
-    /*
-     * 测试可以通过该方法更换语言
-     */
-    func setLanguage(languageValue: LANGUAGETYPE): Unit {
-        language = languageValue
-        template = getTemplate(languageValue)
-    }
-
-    /*
-     * 测试可以通过该方法更换字体
-     */
-    func setFontSize(fontSizeValue: FONTSIEZETYPE): Unit {
-        fontSize = fontSizeValue
-    }
-
-    /*
-     * 测试可以通过该方法更换主题
-     */
-    func setThemeName(themeNameValue: THEMENAMETYPE): Unit {
-        themeName = themeNameValue
-    }
-  
-    /*
-     * 测试可以通过该方法更换语言
-     */
-    func setTabLen(len: TABLENTYPE): Unit {
-        tabLen = len
-    }
-
+    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
+    let tabLenArray = [2, 4, 8]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
+    let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
+    let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
+    let textArray = ["text 1","thiewanfia\nfueiahgfa\nafhueiahfua", "china\nUK\nUS", "this is a luanma", "oh my god", "finish?"]
+    
     func render() {
         Column() {
-        	// 调用editorKit组件，并给属性赋初始值。
+        
             EditorKit(
-                language: language,
-                fontSize: fontSize,
-                themeName: themeName,
-                template: template,
-                tabLen: tabLen,
-                subHeight: subHeight,
-                subWidth: subWidth,
-                text: text,
+                editorKitController: editorKitController,
             )
-             Text(text)
-                .height(200.vp)
-                .borderWidth(1.vp)
 
-            // 测试切换语言接口 设置语言接口
+           Column(){
+               Text("高度")
+                   .fontSize(16)
+                   .backgroundColor(Color.GRAY)
+               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                       Button("300vp")
+                           .shape(ShapeType.Capsule)
+                           .stateEffect(true)
+                           .width(120)
+                           .height(40)
+                           .backgroundColor(0x317aff)
+                           .fontSize(16.fp)
+                           .onClick({ =>
+                               editorKitController.setHeight(300.0)
+                           })
+                        Button("600vp")
+                           .shape(ShapeType.Capsule)
+                           .stateEffect(true)
+                           .width(120)
+                           .height(40)
+                           .backgroundColor(0x317aff)
+                           .fontSize(16.fp)
+                           .onClick({ =>
+                               editorKitController.setHeight(600.0)
+                           })
+                }
+            }.borderWidth(2.vp)
+
+            //测试切换主题接口，设置主题接口
             Column(){
-                Text("切换语言")
+                Text("切换主题")
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
-                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-                    ForEach(languageArray, itemGeneratorFunc: {item: LANGUAGETYPE, idx: Int64 =>
-                        Button(convertLanguage(item))
+                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
+                        Button(convertTheme(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(120)
                             .height(40)
                             .backgroundColor(0x317aff)
+                            .fontSize(14.fp)
+                            .onClick({ =>
+                                editorKitController.setTheme(item)
+                            })
+                    })
+                }
+            }.borderWidth(2.vp)
+
+            // 测试切换语言接口 设置语言接口
+            Column(){
+                Text("切换文本")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    ForEach(textArray, itemGeneratorFunc: {item: String, idx: Int64 =>
+                        Button(idx.toString())
+                            .shape(ShapeType.Capsule)
+                            .stateEffect(true)
+                            .width(50)
+                            .height(40)
+                            .backgroundColor(0x317aff)
                             .fontSize(16.fp)
                             .onClick({evt =>
-                                setLanguage(item)
+                                editorKitController.setText(item)
                             })
                     })
                 }
@@ -357,8 +475,8 @@ class Solution {
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(fontSizeArray, itemGeneratorFunc: {item: FONTSIEZETYPE, idx: Int64 =>
-                        Button(convertFontSize(item).toString())
+                    ForEach(fontSizeArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
@@ -366,7 +484,7 @@ class Solution {
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                setFontSize(item)
+                                editorKitController.setFontSize(item)
                             })
                     })
                 }
@@ -378,43 +496,73 @@ class Solution {
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(tabLenArray, itemGeneratorFunc: {item: TABLENTYPE, idx: Int64 =>
-                        Button(convertTabLen(item).toString())
+                    ForEach(tabLenArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
+                        Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                setTabLen(item)
+                                editorKitController.setTabLen(item)
                             })
                     })
                 }
             }.borderWidth(2.vp)
 
-            //测试切换主题接口，设置主题接口
+            // 测试切换语言接口 设置语言接口
             Column(){
-                Text("切换主题")
+                Text("切换语言")
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
-                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
-                        Button(convertThemeName(item))
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    ForEach(languageArray, itemGeneratorFunc: {item: LANGUAGETYPE, idx: Int64 =>
+                        Button(convertLanguage(item))
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
+                            .width(90)
                             .height(40)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                setThemeName(item)
+                                editorKitController.setLanguageAndText(item, getTemplate(item))
                             })
                     })
                 }
             }.borderWidth(2.vp)
+
         }
     }
 }
 
+```
+
+##### 1.1.3.2 自动补全的token更新及补全项过滤
+
+```
+from editorkit import editor_kit.editorKitUtils.*
+from std import collection.*
+
+main() {
+	var spanValue: String = """
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}
+"""
+	var wordsManager = WordsManager()
+	var lineInfo = LineInfo(0)
+	lineInfo.setValue("int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}")
+	var lines = ArrayList<LineInfo>()
+	lines.append(lineInfo)
+	wordsManager.processAllLines(lines)
+	var suffix = "t"
+	var completeList: HashSet<String> = wordsManager.getFilter(suffix)
+	println("completeList size is ${completeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+completeList size is 2
 ```
 
 ### 1.2 editor_kit.widget包
@@ -449,9 +597,36 @@ public class SyntaxHighlightEditText {
 }
 ```
 
+##### 1.2.2.2 AutoCompletePlugin
+
+```
+public class AutoCompletePlugin {
+    /*
+     * 构造方法
+     */
+    public init()
+   
+    /*
+     * 自动补全分析，更新lineMap中存储的全文token，返回符合用户输入前缀的补全项
+     * 
+     * 参数 Bool - 控制是否进行补全项过滤
+     * 参数 String - 全文代码
+     * 参数 String - 用户设置的编程语言
+     * 参数 Int64 - 补全分析对应的行起始偏移量
+     * 参数 Int64 - 补全分析对应的行末尾偏移量
+     * 参数 String - 用户输入前缀
+     * 参数 ArrayList<LineInfo> - 全文行信息
+     * 参数 Int64 - 变更行行号
+     * 返回值 HashSet<String> - 符合用户输入前缀的补全项集合
+     */
+    public func autoComplete(valid: Bool, spanValue: String, languageName: String, lineStart: Int64, lineEnd: Int64,
+                             suffix: String, lines: ArrayList<LineInfo>, lineNumber: Int64): HashSet<String>
+}
+```
+
 #### 1.2.3 示例
 
-下面是代码高亮的用例，代码如下：
+##### 1.2.3.1 代码高亮解析及界面刷新
 
 ```
 from editorkit import editor_kit.widget.*
@@ -473,6 +648,33 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 	editor.syntaxHighlight(spanValue, languageName, themeName, fontSize.vp, controller, lineStart, lineEnd)
 	// 需要连接手机查看高亮效果
 }
+```
+
+##### 1.2.3.2 自动补全解析及获取补全项
+
+```
+from editorkit import editor_kit.widget.*
+from editorkit import editor_kit.editorKitUtils.*
+
+main() {
+	var spanValue: String = """
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}
+"""
+	var autoComplete = AutoCompletePlugin()
+	var lineInfo = LineInfo(0)
+	lineInfo.setValue("int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}")
+	var lines = ArrayList<LineInfo>()
+	lines.append(lineInfo)
+	var suffix = "t"
+	var completeList = autoComplete.autoComplete(true, spanValue, "C"), 0, spanValue.size, suffix, lines, 0)
+	println("completeList size is ${completeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+completeList size is 2
 ```
 
 ### 1.3 language_c.lexer包
@@ -1057,15 +1259,848 @@ class Solution {
  }
 ```
 
-### 1.8 treesitter包
+### 1.8 language_swift.lexer包
 
 #### 1.8.1 介绍
 
-language_cj.lexer提供仓颉代码解析库相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+language_swift.lexer提供swift语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
 
 #### 1.8.2 主要接口
 
-##### 1.8.2.1 Languages
+##### 1.8.2.1 SwiftStyler
+
+```
+public class SwiftStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行Swift语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.8.2.2 SwiftProcessor
+
+```
+public class SwiftProcessor <: LanguageProcessor {
+       /*
+        * 获取Swift代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<SWIFTTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<SWIFTTOKEN>>
+
+   /*
+    * 将node的swift语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的swift代码
+    * 参数 node - swift代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - swift代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行swift代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的swift代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.8.3 示例
+
+##### 1.8.3.1 swift语言代码词法解析及归类
+
+下面是swift语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_swift.lexer
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+class Solution {
+    func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
+
+    }
+}
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = SwiftStyler("Swift").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 25
+```
+
+##### 1.8.3.2 获得swift语言tokenlist列表
+
+下面是获得swift语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_swift.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+class Solution {
+    func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
+
+    }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	SwiftProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = SwiftProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.9 language_cpp.lexer包
+
+#### 1.9.1 介绍
+
+language_cpp.lexer提供cpp语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.9.2 主要接口
+
+##### 1.9.2.1 CppStyler
+
+```
+public class CppStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行Cpp语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.9.2.2 CppProcessor
+
+```
+public class CppProcessor <: LanguageProcessor {
+       /*
+        * 获取Cpp代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<CPPTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<CPPTOKEN>>
+
+   /*
+    * 将node的cpp语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的cpp代码
+    * 参数 node - cpp代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - cpp代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行cpp代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的cpp代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.9.3 示例
+
+##### 1.9.3.1 cpp语言代码词法解析及归类
+
+下面是cpp语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_cpp.lexer
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+
+    }
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = SwiftStyler("C++").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 24
+```
+
+##### 1.9.3.2 获得cpp语言tokenlist列表
+
+下面是获得cpp语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_cpp.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+class Solution {
+    func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
+
+    }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	cppProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = cppProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.10 language_csharp.lexer包
+
+#### 1.10.1 介绍
+
+language_csharp.lexer提供csharp语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.10.2 主要接口
+
+##### 1.10.2.1 CSharpStyler
+
+```
+public class CSharpStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行Csharp语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.10.2.2 CSharpProcessor
+
+```
+public class CSharpProcessor <: LanguageProcessor {
+       /*
+        * 获取CSharp代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<CPPTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<CSHARPTOKEN>>
+
+   /*
+    * 将node的csharp语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的cpp代码
+    * 参数 node - csharp代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - csharp代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行csharp代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的csharp代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.10.3 示例
+
+##### 1.10.3.1 csharp语言代码词法解析及归类
+
+下面是csharp语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_csharp.lexer
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+
+    }
+}
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = CSharpStyler("c#").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 24
+```
+
+##### 1.10.3.2 获得csharp语言tokenlist列表
+
+下面是获得csharp语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_csharp.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+
+    }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	CSharpProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = cppProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.11 language_python.lexer包
+
+#### 1.11.1 介绍
+
+language_python.lexer提供python、python3语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.11.2 主要接口
+
+##### 1.11.2.1 PythonStyler
+
+```
+public class PythonStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行Python语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.11.2.2 PythonProcessor
+
+```
+public class PythonProcessor <: LanguageProcessor {
+       /*
+        * 获取Python代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<PYTHONTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<PYTHONTOKEN>>
+
+   /*
+    * 将node的python语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的python代码
+    * 参数 node - python代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - python代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行python代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的python代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.11.3 示例
+
+##### 1.11.3.1 python语言代码词法解析及归类
+
+下面是python语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_python.lexer
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+class Solution(object):
+    def twoSum(self, nums, target):
+        \"\"\"
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        \"\"\"
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = PythonStyler("Python").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 42
+```
+
+##### 1.11.3.2 获得python语言tokenlist列表
+
+下面是获得python语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_python.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+
+    }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	PythonProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = pythonProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.12 language_rust.lexer包
+
+#### 1.12.1 介绍
+
+language_rust.lexer提供rust语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.12.2 主要接口
+
+##### 1.12.2.1RustStyler
+
+```
+public class RustStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行Rust语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.12.2.2 RustProcessor
+
+```
+public class RustProcessor <: LanguageProcessor {
+       /*
+        * 获取Rust代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<RUSTTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<RUSTTOKEN>>
+
+   /*
+    * 将node的rust语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的rust代码
+    * 参数 node - rust代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - rust代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行rust代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的rust代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.12.3 示例
+
+##### 1.12.3.1 rust语言代码词法解析及归类
+
+下面是rust语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_rust.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+impl Solution {
+   pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+
+   }
+}
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = RustStyler("Rust").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 26
+```
+
+##### 1.12.3.2 获得rust语言tokenlist列表
+
+下面是获得rust语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_rust.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+impl Solution {
+   pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
+
+   }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	RustProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = rustProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+
+
+### 1.13 language_javascript.lexer包
+
+#### 1.13.1 介绍
+
+language_javascript.lexer提供javascript语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.13.2 主要接口
+
+##### 1.13.2.1 JavascriptStyler
+
+```
+public class JavascriptStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行javascript语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.13.2.2JavascriptProcessor
+
+```
+public class JavascriptProcessor <: LanguageProcessor {
+       /*
+        * 获取javascript代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<JAVACRIPTTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<JAVACRIPTTOKEN>>
+
+   /*
+    * 将node的javascript语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的javascript代码
+    * 参数 node - javascript代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - javascript代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行javascript代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的javascript代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.13.3 示例
+
+##### 1.13.3.1 javascript语言代码词法解析及归类
+
+下面是javascript语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_javascript.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function(nums, target) {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = JavascriptStyler("JavaScript").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 35
+```
+
+##### 1.13.3.2 获得javascript语言tokenlist列表
+
+下面是获得javascript语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_javascript.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function(nums, target) {
+
+};
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	JavascriptProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = javascriptProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.14 language_typescript.lexer包
+
+#### 1.14.1 介绍
+
+language_typescript.lexer提供typescript语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.14.2 主要接口
+
+##### 1.14.2.1 JavascriptStyler
+
+```
+public class TypescriptStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行typescript语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 lineStart - 触发位置所在行的起始位置
+     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.14.2.2 TypescriptProcessor
+
+```
+public class TypescriptProcessor <: LanguageProcessor {
+       /*
+        * 获取typescript代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<TYPECRIPTTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<TYPECRIPTTOKEN>>
+
+   /*
+    * 将node的typescript语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的typescript代码
+    * 参数 node - typescript代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - typescript代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行typescript代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的typescript代码
+    * 参数 lineStart - 触发位置所在行的起始位置
+    * 参数 lineEnd - 触发位置所在行的结束位置
+    */
+	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+}
+```
+
+#### 1.14.3 示例
+
+##### 1.14.3.1 typescript语言代码词法解析及归类
+
+下面是typescript语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_typescript.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = TypescriptStyler("TypeScript").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+运行结果如下：
+
+```
+typeList size is 20
+```
+
+##### 1.14.3.2 获得typescript语言tokenlist列表
+
+下面是获得typescript语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_typescript.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	TypescriptProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = typescriptProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.15 treesitter包
+
+#### 1.15.1 介绍
+
+language_cj.lexer提供仓颉代码解析库相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.15.2 主要接口
+
+##### 1.15.2.1 Languages
 
 ```
 public class Languages {
@@ -1114,10 +2149,63 @@ public class Languages {
         unsafe { tree_sitter_go() }
     }
 
+   /*
+    * 获得指向Cpp语言的结构体指针
+    *
+    * 返回值: 指向Cpp语言的结构体指针类型
+    */
+    public static func Cpp(): CPointer<Unit> {
+        unsafe { tree_sitter_cpp() }
+    }
+
+   /*
+    * 获得指向CSharp语言的结构体指针
+    *
+    * 返回值: 指向CSharp语言的结构体指针类型
+    */
+    public static func CSharp(): CPointer<Unit> {
+        unsafe { tree_sitter_c_sharp() }
+    }
+
+   /*
+    * 获得指向Javascript语言的结构体指针
+    *
+    * 返回值: 指向Javascript语言的结构体指针类型
+    */
+    public static func Javascript(): CPointer<Unit> {
+        unsafe { tree_sitter_javascript() }
+    }
+
+   /*
+    * 获得指向Typescript语言的结构体指针
+    *
+    * 返回值: 指向Typescript语言的结构体指针类型
+    */
+    public static func Typescript(): CPointer<Unit> {
+        unsafe { tree_sitter_tsx() }
+    }
+
+   /*
+    * 获得指向Rust语言的结构体指针
+    *
+    * 返回值: 指向Rust语言的结构体指针类型
+    */
+    public static func Rust(): CPointer<Unit> {
+        unsafe { tree_sitter_rust() }
+    }
+
+   /*
+    * 获得指向Python语言的结构体指针
+    *
+    * 返回值: 指向Python语言的结构体指针类型
+    */
+    public static func Python(): CPointer<Unit> {
+        unsafe { tree_sitter_python() }
+    }
 }
 ```
 
-##### 1.8.2.2 Node
+##### 1.15.2.2 Node
 
 ```
 public class Node {
@@ -1215,7 +2303,7 @@ public class Node {
 }
 ```
 
-##### 1.8.2.3 Parser
+##### 1.15.2.3 Parser
 
 ```
 public class Parser {
@@ -1274,7 +2362,7 @@ public class Parser {
 }
 ```
 
-##### 1.8.2.4 Tree
+##### 1.15.2.4 Tree
 
 ```
 public class Tree {
@@ -1316,7 +2404,7 @@ public class Tree {
 }
 ```
 
-#### 1.8.3 示例
+#### 1.15.3 示例
 
 ```
 import treesitter.*
@@ -1332,3 +2420,8 @@ public func parseCode(content: String): Unit {
         parser.close()
 }
 ```
+
+
+
+
+

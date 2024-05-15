@@ -1,0 +1,361 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package language_csharp.lexer
+
+public enum CSHARPTOKEN {
+    | NUMBER_LITERAL
+
+    | ABSTRACT
+    | AS
+    | ASYNC
+    | AWAIT
+    | BASE
+    | BREAK
+    | CASE
+    | CATCH
+    | CHECKED
+    | CLASS
+    | CONST
+    | CONTINUE
+    | DECIMAL
+    | DEFAULT
+    | DELEGATE
+    | DO
+    | DYNAMIC
+    | ELSE
+    | ENUM
+    | EVENT
+    | EXPLICIT
+    | EXTERN
+    | FINALLY
+    | FIXED
+    | FOR
+    | FOREACH
+    | GOTO
+    | IF
+    | IMPLICIT
+    | IN
+    | INTERFACE
+    | INTERNAL
+    | IS
+    | LOCK
+    | NAMESPACE
+    | NEW
+    | OPERATOR
+    | OUT
+    | OVERRIDE
+    | PARAMS
+    | PRIVATE
+    | PROTECTED
+    | PUBLIC
+    | READONLY
+    | REF
+    | RETURN
+    | SEALED
+    | SIZEOF
+    | STACKALLOC
+    | STATIC
+    | STRUCT
+    | SWITCH
+    | THIS
+    | THROW
+    | TYPEOF
+    | UNCHECKED
+    | UNSAFE
+    | USING
+    | VAR
+    | VIRTUAL
+    | VOID
+    | VOLATILE
+    | WHILE
+    | ALIAS
+    | GLOBAL
+    | FIELD
+    | METHOD
+    | RELATIONAL_KEYWORD
+    | ACCESSOR_KEYWORD
+    | CALLING_CONVENTION
+    | PARAMETER_MODIFIER
+    | FROM
+    | JOIN
+    | ON
+    | EQUALS
+    | ASCENDING
+    | DEASCENDING
+    | GROUP
+    | BY
+    | INTO
+    | LET
+    | ORDERBY
+    | SELECT
+    | NAMEOF
+    | NOTNULL
+    | UNMANAGED
+    | WHEN
+    | YIELD
+    | WHERE
+    | RECORD
+    | TRY
+    | PARTIAL
+    | REQUIRED
+    | PROPERTY
+    | PARAM
+    | TYPE
+    | MANAGED
+    | DISCARD
+    | NULLABLE
+    | ASSEMBLY
+    | MODULE
+    | WITH
+    | HIDDEN
+
+    | NULL
+    | TRUE
+    | FALSE
+
+    | PREDEFINED_TYPE
+
+    | PLUS
+    | MINUSMINUS
+    | DIV
+    | PLUSPLUS
+    | MOD
+    | MULT
+    | MINUS
+    | PLUSEQ
+    | DIVEQ
+    | MODEQ
+    | MULTEQ
+    | MINUSEQ
+    | EQ
+    | AND
+    | LTLT
+    | TILDE
+    | OR
+    | GTGT
+    | XOR
+    | ANDEQ
+    | LTLTEQ
+    | OREQ
+    | GTGTEQ
+    | XOREQ
+    | EQEQ
+    | GT
+    | GTEQ
+    | NOTEQ
+    | LT
+    | LTEQ
+    | ANDAND
+    | NOT
+    | OROR
+    | LPAREN
+    | RPAREN
+    | LBRACE
+    | RBRACE
+    | LBRACK
+    | RBRACK
+    | SEMICOLON
+    | COMMA
+    | DOT
+    | QUEST
+    | COLON
+    | COLONCOLON
+    | QUESTQUEST
+    | ARROW
+    | DOTDOT
+    | DOUBLE_QUEST_EQUAL
+    | DOLLAR_QUOTED
+    | DOLLAR_AT_QUOTED
+    | AT_DOLLAR_QUOTED
+    | LBRACE_LBRACE
+
+    | PREPROCESSOR
+
+    | DOUBLE_QUOTED_STRING
+    | SINGLE_QUOTED_STRING
+
+    | COMMENT
+
+    | FUNCTION
+
+    | IDENTIFIER
+
+    | WHITESPACE
+
+    | BAD_CHARACTER
+}
+
+public func printCSharpTOKEN(cSharpToken: CSHARPTOKEN): String {
+    match (cSharpToken) {
+        case CSHARPTOKEN.NUMBER_LITERAL => "NUMBER_LITERAL"
+        case CSHARPTOKEN.ABSTRACT => "ABSTRACT"
+        case CSHARPTOKEN.AS => "AS"
+        case CSHARPTOKEN.ASYNC => "ASYNC"
+        case CSHARPTOKEN.AWAIT => "AWAIT"
+        case CSHARPTOKEN.BASE => "BASE"
+        case CSHARPTOKEN.BREAK => "BREAK"
+        case CSHARPTOKEN.CASE => "CASE"
+        case CSHARPTOKEN.CATCH => "CATCH"
+        case CSHARPTOKEN.CHECKED => "CHECKED"
+        case CSHARPTOKEN.CLASS => "CLASS"
+        case CSHARPTOKEN.CONST => "CONST"
+        case CSHARPTOKEN.CONTINUE => "CONTINUE"
+        case CSHARPTOKEN.DECIMAL => "DECIMAL"
+        case CSHARPTOKEN.DEFAULT => "DEFAULT"
+        case CSHARPTOKEN.DELEGATE => "DELEGATE"
+        case CSHARPTOKEN.DO => "DO"
+        case CSHARPTOKEN.DYNAMIC => "DYNAMIC"
+        case CSHARPTOKEN.ELSE => "ELSE"
+        case CSHARPTOKEN.ENUM => "ENUM"
+        case CSHARPTOKEN.EVENT => "EVENT"
+        case CSHARPTOKEN.EXPLICIT => "EXPLICIT"
+        case CSHARPTOKEN.EXTERN => "EXTERN"
+        case CSHARPTOKEN.FINALLY => "FINALLY"
+        case CSHARPTOKEN.FIXED => "FIXED"
+        case CSHARPTOKEN.FOR => "FOR"
+        case CSHARPTOKEN.FOREACH => "FOREACH"
+        case CSHARPTOKEN.GOTO => "GOTO"
+        case CSHARPTOKEN.IF => "IF"
+        case CSHARPTOKEN.IMPLICIT => "IMPLICIT"
+        case CSHARPTOKEN.IN => "IN"
+        case CSHARPTOKEN.INTERFACE => "INTERFACE"
+        case CSHARPTOKEN.INTERNAL => "INTERNAL"
+        case CSHARPTOKEN.IS => "IS"
+        case CSHARPTOKEN.LOCK => "LOCK"
+        case CSHARPTOKEN.NAMESPACE => "NAMESPACE"
+        case CSHARPTOKEN.NEW => "NEW"
+        case CSHARPTOKEN.OPERATOR => "OPERATOR"
+        case CSHARPTOKEN.OUT => "OUT"
+        case CSHARPTOKEN.OVERRIDE => "OVERRIDE"
+        case CSHARPTOKEN.PARAMS => "PARAMS"
+        case CSHARPTOKEN.PRIVATE => "PRIVATE"
+        case CSHARPTOKEN.PROTECTED => "PROTECTED"
+        case CSHARPTOKEN.PUBLIC => "PUBLIC"
+        case CSHARPTOKEN.READONLY => "READONLY"
+        case CSHARPTOKEN.REF => "REF"
+        case CSHARPTOKEN.RETURN => "RETURN"
+        case CSHARPTOKEN.SEALED => "SEALED"
+        case CSHARPTOKEN.SIZEOF => "SIZEOF"
+        case CSHARPTOKEN.STACKALLOC => "STACKALLOC"
+        case CSHARPTOKEN.STATIC => "STATIC"
+        case CSHARPTOKEN.STRUCT => "STRUCT"
+        case CSHARPTOKEN.SWITCH => "SWITCH"
+        case CSHARPTOKEN.THIS => "THIS"
+        case CSHARPTOKEN.THROW => "THROW"
+        case CSHARPTOKEN.TYPEOF => "TYPEOF"
+        case CSHARPTOKEN.UNCHECKED => "UNCHECKED"
+        case CSHARPTOKEN.UNSAFE => "UNSAFE"
+        case CSHARPTOKEN.USING => "USING"
+        case CSHARPTOKEN.VAR => "VAR"
+        case CSHARPTOKEN.VIRTUAL => "VIRTUAL"
+        case CSHARPTOKEN.VOID => "VOID"
+        case CSHARPTOKEN.VOLATILE => "VOLATILE"
+        case CSHARPTOKEN.WHILE => "WHILE"
+        case CSHARPTOKEN.ALIAS => "ALIAS"
+        case CSHARPTOKEN.GLOBAL => "GLOBAL"
+        case CSHARPTOKEN.FIELD => "FIELD"
+        case CSHARPTOKEN.METHOD => "METHOD"
+        case CSHARPTOKEN.RELATIONAL_KEYWORD => "RELATIONAL_KEYWORD"
+        case CSHARPTOKEN.ACCESSOR_KEYWORD => "ACCESSOR_KEYWORD"
+        case CSHARPTOKEN.CALLING_CONVENTION => "CALLING_CONVENTION"
+        case CSHARPTOKEN.PARAMETER_MODIFIER => "PARAMETER_MODIFIER"
+        case CSHARPTOKEN.FROM => "FROM"
+        case CSHARPTOKEN.JOIN => "JOIN"
+        case CSHARPTOKEN.ON => "ON"
+        case CSHARPTOKEN.EQUALS => "EQUALS"
+        case CSHARPTOKEN.ASCENDING => "ASCENDING"
+        case CSHARPTOKEN.DEASCENDING => "DEASCENDING"
+        case CSHARPTOKEN.GROUP => "GROUP"
+        case CSHARPTOKEN.BY => "BY"
+        case CSHARPTOKEN.INTO => "INTO"
+        case CSHARPTOKEN.LET => "LET"
+        case CSHARPTOKEN.ORDERBY => "ORDERBY"
+        case CSHARPTOKEN.SELECT => "SELECT"
+        case CSHARPTOKEN.NAMEOF => "NAMEOF"
+        case CSHARPTOKEN.NOTNULL => "NOTNULL"
+        case CSHARPTOKEN.UNMANAGED => "UNMANAGED"
+        case CSHARPTOKEN.WHEN => "WHEN"
+        case CSHARPTOKEN.YIELD => "YIELD"
+        case CSHARPTOKEN.WHERE => "WHERE"
+        case CSHARPTOKEN.RECORD => "RECORD"
+        case CSHARPTOKEN.TRY => "TRY"
+        case CSHARPTOKEN.PARTIAL => "PARTIAL"
+        case CSHARPTOKEN.REQUIRED => "REQUIRED"
+        case CSHARPTOKEN.PROPERTY => "PROPERTY"
+        case CSHARPTOKEN.PARAM => "PARAM"
+        case CSHARPTOKEN.TYPE => "TYPE"
+        case CSHARPTOKEN.MANAGED => "MANAGED"
+        case CSHARPTOKEN.DISCARD => "DISCARD"
+        case CSHARPTOKEN.NULLABLE => "NULLABLE"
+        case CSHARPTOKEN.ASSEMBLY => "ASSEMBLY"
+        case CSHARPTOKEN.MODULE => "MODULE"
+        case CSHARPTOKEN.WITH => "WITH"
+        case CSHARPTOKEN.HIDDEN => "HIDDEN"
+        case CSHARPTOKEN.NULL => "NULL"
+        case CSHARPTOKEN.TRUE => "TRUE"
+        case CSHARPTOKEN.FALSE => "FALSE"
+        case CSHARPTOKEN.PREDEFINED_TYPE => "PREDEFINED_TYPE"
+        case CSHARPTOKEN.PLUS => "PLUS"
+        case CSHARPTOKEN.MINUSMINUS => "MINUSMINUS"
+        case CSHARPTOKEN.DIV => "DIV"
+        case CSHARPTOKEN.PLUSPLUS => "PLUSPLUS"
+        case CSHARPTOKEN.MOD => "MOD"
+        case CSHARPTOKEN.MULT => "MULT"
+        case CSHARPTOKEN.MINUS => "MINUS"
+        case CSHARPTOKEN.PLUSEQ => "PLUSEQ"
+        case CSHARPTOKEN.DIVEQ => "DIVEQ"
+        case CSHARPTOKEN.MODEQ => "MODEQ"
+        case CSHARPTOKEN.MULTEQ => "MULTEQ"
+        case CSHARPTOKEN.MINUSEQ => "MINUSEQ"
+        case CSHARPTOKEN.EQ => "EQ"
+        case CSHARPTOKEN.AND => "AND"
+        case CSHARPTOKEN.LTLT => "LTLT"
+        case CSHARPTOKEN.TILDE => "TILDE"
+        case CSHARPTOKEN.OR => "OR"
+        case CSHARPTOKEN.GTGT => "GTGT"
+        case CSHARPTOKEN.XOR => "XOR"
+        case CSHARPTOKEN.ANDEQ => "ANDEQ"
+        case CSHARPTOKEN.LTLTEQ => "LTLTEQ"
+        case CSHARPTOKEN.OREQ => "OREQ"
+        case CSHARPTOKEN.GTGTEQ => "GTGTEQ"
+        case CSHARPTOKEN.XOREQ => "XOREQ"
+        case CSHARPTOKEN.EQEQ => "EQEQ"
+        case CSHARPTOKEN.GT => "GT"
+        case CSHARPTOKEN.GTEQ => "GTEQ"
+        case CSHARPTOKEN.NOTEQ => "NOTEQ"
+        case CSHARPTOKEN.LT => "LT"
+        case CSHARPTOKEN.LTEQ => "LTEQ"
+        case CSHARPTOKEN.ANDAND => "ANDAND"
+        case CSHARPTOKEN.NOT => "NOT"
+        case CSHARPTOKEN.OROR => "OROR"
+        case CSHARPTOKEN.LPAREN => "LPAREN"
+        case CSHARPTOKEN.RPAREN => "RPAREN"
+        case CSHARPTOKEN.LBRACE => "LBRACE"
+        case CSHARPTOKEN.RBRACE => "RBRACE"
+        case CSHARPTOKEN.LBRACK => "LBRACK"
+        case CSHARPTOKEN.RBRACK => "RBRACK"
+        case CSHARPTOKEN.SEMICOLON => "SEMICOLON"
+        case CSHARPTOKEN.COMMA => "COMMA"
+        case CSHARPTOKEN.DOT => "DOT"
+        case CSHARPTOKEN.QUEST => "QUEST"
+        case CSHARPTOKEN.COLON => "COLON"
+        case CSHARPTOKEN.COLONCOLON => "COLONCOLON"
+        case CSHARPTOKEN.QUESTQUEST => "QUESTQUEST"
+        case CSHARPTOKEN.ARROW => "ARROW"
+        case CSHARPTOKEN.DOTDOT => "DOTDOT"
+        case CSHARPTOKEN.DOUBLE_QUEST_EQUAL => "DOUBLE_QUEST_EQUAL"
+        case CSHARPTOKEN.DOLLAR_QUOTED => "DOLLAR_QUOTED"
+        case CSHARPTOKEN.DOLLAR_AT_QUOTED => "DOLLAR_AT_QUOTED"
+        case CSHARPTOKEN.AT_DOLLAR_QUOTED => "AT_DOLLAR_QUOTED"
+        case CSHARPTOKEN.LBRACE_LBRACE => "LBRACE_LBRACE"
+        case CSHARPTOKEN.PREPROCESSOR => "PREPROCESSOR"
+        case CSHARPTOKEN.DOUBLE_QUOTED_STRING => "DOUBLE_QUOTED_STRING"
+        case CSHARPTOKEN.SINGLE_QUOTED_STRING => "SINGLE_QUOTED_STRING"
+        case CSHARPTOKEN.COMMENT => "COMMENT"
+        case CSHARPTOKEN.FUNCTION => "FUNCTION"
+        case CSHARPTOKEN.IDENTIFIER => "IDENTIFIER"
+        case CSHARPTOKEN.WHITESPACE => "WHITESPACE"
+        case CSHARPTOKEN.BAD_CHARACTER => "BAD_CHARACTER"
+    }
+}

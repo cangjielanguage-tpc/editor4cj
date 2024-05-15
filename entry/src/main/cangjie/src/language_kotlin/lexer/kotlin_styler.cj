@@ -77,8 +77,7 @@ public class KotlinStyler <: LanguageStyler {
                      | KOTLINTOKEN.DOTDOT
                      | KOTLINTOKEN.DOLLAR
                      | KOTLINTOKEN.NOTEQUAL
-                     | KOTLINTOKEN.DOUBLENOT
-                     | KOTLINTOKEN.SHEBANG => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
+                     | KOTLINTOKEN.DOUBLENOT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)
                 case KOTLINTOKEN.ABSTRACT
                      | KOTLINTOKEN.ACTUAL
@@ -164,7 +163,8 @@ public class KotlinStyler <: LanguageStyler {
                 case KOTLINTOKEN.FUNCTION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.METHOD, tokenInfo.getStart(), tokenInfo.getEnd())
                                                                                           syntaxHighlightResults.append(syntaxHighlightResult)
                 case KOTLINTOKEN.LINE_COMMENT
-                     | KOTLINTOKEN.BLOCK_COMMENT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.COMMENT, tokenInfo.getStart(), tokenInfo.getEnd())
+                     | KOTLINTOKEN.BLOCK_COMMENT
+                     | KOTLINTOKEN.SHEBANG => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.COMMENT, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)
                 case KOTLINTOKEN.IDENTIFIER
                      | KOTLINTOKEN.SIMPLE_IDENTIFIER

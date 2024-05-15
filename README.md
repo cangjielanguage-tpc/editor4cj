@@ -1,14 +1,16 @@
 # 介绍
 
-**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、自动缩进(tabLen)、编辑器文本(text)的设置，进而实现代码高亮、滚动条等功能，当前只支持utf8编码。
+**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、自动缩进(tabLen)、编辑器文本(text)的设置，进而实现代码高亮、滚动条、行号显示、自动补全等功能，当前只支持utf8编码。
 
 注意：当前代码编辑器仅支持输入语法正确的场景进行关键字的高亮显色，如果输入的语法不正确，代码编辑器中的代码可能高亮显色异常。
 
 ## 特性
 
 * 支持代码编辑功能
-* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin语言
+* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift、Python、Python3、Rust、JavaScript、TypeScript、C#、C++语言
 * 支持代码滚动功能
+* 支持行号显示功能
+* 支持自动补全功能
 * 支持自动缩进功能
 * 支持语言切换、模板代码显示功能
 * 支持字体大小设置
@@ -24,30 +26,37 @@
 ## 源码目录
 
 ```
-├── README.md                        # 整体介绍
-├── build.py                         # editorkit编译产物打包脚本
-├── doc                              # 文档目录，包括设计文档，API接口文档等
-│   └── editkit_api.md               # API接口文档
+├── README.md                                # 整体介绍
+├── build.py                                 # editorkit编译产物打包脚本
+├── doc                                      # 文档目录，包括设计文档，API接口文档等
+│   └── editkit_api.md                       # API接口文档
 │   └─src
 │      └─main
-│          ├─cangjie                 # 源码目录
+│          ├─cangjie                         # 源码目录
 │          │  ├─src
-│          │  │  ├─editor_kit        # 支持多语言的代码编辑库，为开发者提供便携代码的界面
-│          │  │  ├─language_base     # 语言词法高亮基类
-│          │  │  ├─language_c        # C语言词法高亮归类
-│          │  │  ├─language_cj       # Cangjie语言词法高亮归类
-│          │  │  ├─language_go       # Go语言词法高亮归类
-│          │  │  ├─language_java     # Java语言词法高亮归类
-│          │  │  ├─language_kotlin   # Kotlin语言词法高亮归类
-│          │  │  └─treesitter        # 语言词法解析库封装
-│          │  │  └─index.cj          # 默认页面
-│          │  │  └─main_ability.cj   # 页面主入口
-│          │  │  └─ability_stage.cj  # ability实体
+│          │  │  ├─editor_kit                # 支持多语言的代码编辑库，为开发者提供便携代码的界面
+│          │  │  ├─language_base             # 语言词法高亮基类
+│          │  │  ├─language_c                # C语言词法高亮归类
+│          │  │  ├─language_cj               # Cangjie语言词法高亮归类
+│          │  │  ├─language_language_cpp     # C++语言词法高亮归类
+│          │  │  ├─language_csharp           # C#语言词法高亮归类
+│          │  │  ├─language_go               # Go语言词法高亮归类
+│          │  │  ├─language_java             # Java语言词法高亮归类
+│          │  │  ├─language_javascript       # Javascript语言词法高亮归类
+│          │  │  ├─language_kotlin           # Kotlin语言词法高亮归类
+│          │  │  ├─language_python           # Python语言词法高亮归类
+│          │  │  ├─language_rust             # Rust语言词法高亮归类
+│          │  │  ├─language_swift            # Swift语言词法高亮归类
+│          │  │  ├─language_typescript       # Typescript语言词法高亮归类
+│          │  │  └─treesitter                # 语言词法解析库封装
+│          │  │  └─index.cj                  # 默认页面
+│          │  │  └─main_ability.cj           # 页面主入口
+│          │  │  └─ability_stage.cj          # ability实体
 ```
 
 ## 接口说明
 
-主要类和函数接口说明详见 [API](https://open.codehub.huawei.com/innersource/CangjieLang/Cangjie-Community/Cangjie-EditorKit/files?ref=editkit&filePath=doc%2Feditorkit_api.md&isFile=true)
+主要类和函数接口说明详见 [API](https://gitee.com/HW-PLLab/editor4cj/blob/develop/doc/editorkit_api.md)
 
 # 使用说明
 
@@ -101,64 +110,57 @@ from std import collection.*
 from editorkit import editor_kit.*
 from editorkit import editor_kit.editorKitUtils.*
 
-@MainEntry
+@Entry
 @Component
 class MyView {
-    // 默认组件高度
-    @State var subHeight: Float64 = 300.0
-    // 默认组件宽度
-    @State var subWidth: Float64 = 380.0
-    // language 默认 C 语言
-    @State var language: LANGUAGETYPE = LANGUAGETYPE.C
-    // fontSize 默认 16fp
-    @State var fontSize: FONTSIEZETYPE = FONTSIEZETYPE.SIXTEEN
-    // tabLen 默认 4
-    @State var tabLen: TABLENTYPE = TABLENTYPE.FOUR
-    // theme 默认 DARCULA
-    @State  var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
-    // 当前文本编辑器内文本（全量文本，实时更新）
-    @State var text: String = ""
-    // 预制C语言模板，字符串格式
-    @State var template: String = """
+    var height: Float64 = 300.0
+
+    var width: Float64 = 380.0
+
+    var language: LANGUAGETYPE = LANGUAGETYPE.C
+
+    var fontSize: Int64 = 16
+
+    var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+
+    var tabLen: Int64 = 4
+
+    var text: String = """
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
-}
-"""
+}"""
+
+   var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
 
     func render() {
         Column() {
-        	// 调用editorKit组件，并给属性赋初始值。
             EditorKit(
-                language: language,
-                fontSize: fontSize,
-                themeName: themeName,
-                tabLen: tabLen,
-                template: template,
-                subHeight: subHeight,
-                subWidth: subWidth,
-                text: text,
+                editorKitController: editorKitController,
             )
         }
     }
 }
 ```
 
-上面代码中通过修改代码实现相关功能，修改代码如下：
+上面代码中通过设置变量实现相关功能，使用方法如下：
 
 ```julia
-EditorKit(
-    language: language,
-    fontSize: fontSize,
-    themeName: themeName,
-    tabLen: tabLen,
-    template: template,
-    subHeight: subHeight,
-    subWidth: subWidth,
-    text: text,
-)
+editorKitController.setWidth(width)
+editorKitController.setHeight(height)
+editorKitController.setLanguageAndText(language, text)
+editorKitController.setText(text)
+editorKitController.setFontSize(fontSize)
+editorKitController.setTabLen(tabLen)
+editorKitController.setThemeName(theme)
+```
+
+上面代码中通过使用方法获取 editorKit 中文本，使用方法如下：
+
+```julia
+editorKitController.getText()
 ```
 
 当前默认语言为C语言，字体大小为16，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新
