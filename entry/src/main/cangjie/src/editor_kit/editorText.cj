@@ -135,6 +135,7 @@ public class EditorKitController {
     public func setWidth(width: Float64): Unit {
         setPopWindowHidden()
         this.width = width
+        this.editorKit.getOrThrow().setWidth(this.width)
         getLines()
     }
 
