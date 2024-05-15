@@ -1,3 +1,5 @@
 .git/
 .gitee/
 .vscode/
+**/cj_res
+**/*.cj.macrocall
