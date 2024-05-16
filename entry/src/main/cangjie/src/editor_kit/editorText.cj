@@ -13,6 +13,7 @@ from std import time.*
 import editor_kit.widget.*
 import editor_kit.editorKitUtils.*
 import treesitter.*
+import editor_kit.utils.*
 
 public class EditorKitController {
 
@@ -22,10 +23,8 @@ public class EditorKitController {
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
         private var fontSize!: Int64 = 16,
-        private var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
-        private var tabLen!: Int64 = 4,
-        private var lineColor!: UInt32 = 0X808080,
-        private var lineBGColor!: UInt32 = 0xFAFAFA
+        private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
+        private var tabLen!: Int64 = 4
     ) {}
 
     private var TOKEN = "!@#$%^&*()_+-={}|[]:;'<>/<.? \r\n\t"
@@ -57,8 +56,7 @@ public class EditorKitController {
         this.editorKit = editorKit
         this.editorKit.getOrThrow().setHeight(this.height)
         this.editorKit.getOrThrow().setWidth(this.width)
-        this.editorKit.getOrThrow().setLineColor(this.lineColor)
-        this.editorKit.getOrThrow().setLineBGColor(this.lineBGColor)
+        this.editorKit.getOrThrow().setEditorKitColor(this.theme.backgroundColor, this.theme.gutterColor, this.theme.gutterTextColor, this.theme.gutterDividerColor)
     }
 
     func initRichEditor() {
@@ -125,7 +123,7 @@ public class EditorKitController {
     }
 
     // 设置主题
-    public func setTheme(theme: THEMENAMETYPE): Unit {
+    public func setTheme(theme: ColorScheme): Unit {
         setPopWindowHidden()
         this.theme = theme
         updateEditorSpanStyle()
@@ -278,7 +276,8 @@ public class EditorKitController {
         if (index > -1) {
             lineRange = getLineInfo(this.text, index)
         }
-        editor.syntaxHighlight(this.text, convertLanguage(this.language), convertTheme(this.theme), this.fontSize.vp, this.editorKit.getOrThrow().controller, (lineRange[0], lineRange[1]))
+        this.editorKit.getOrThrow().setEditorKitColor(this.theme.backgroundColor, this.theme.gutterColor, this.theme.gutterTextColor, this.theme.gutterDividerColor)
+        editor.syntaxHighlight(this.text, convertLanguage(this.language), this.theme, this.fontSize.vp, this.editorKit.getOrThrow().controller, (lineRange[0], lineRange[1]))
     }
 
     // get the start and end position of lines need to be updated.
@@ -520,7 +519,6 @@ public class EditorKitController {
             options: RichEditorTextSpanOptions(
                 offset: tempOffset - Int32(this.suffix.size),
                 style: RichEditorTextStyle(
-                    fontColor: Color(0X000000),
                     fontSize: this.fontSize.vp,
                 )
             )
@@ -570,7 +568,6 @@ public class EditorKitController {
             options: RichEditorTextSpanOptions(
                 offset: insertOffset + 1,
                 style: RichEditorTextStyle(
-                    fontColor: Color(0X000000),
                     fontSize: this.fontSize.vp,
                     ),
                 )
@@ -720,9 +717,10 @@ public class EditorKit {
 
     @State var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
 
-    @State var lineColor: UInt32 = 0X808080
-
-    @State var lineBGColor: UInt32 = 0XFAFAFA
+    @State var backgroundColor: Color = Color(0XFFFFFF)
+    @State var gutterColor: Color = Color(0x272823)
+    @State var gutterTextColor: Color = Color(0x5B5A4F)
+    @State var gutterDividerColor: Color = Color(0x5B5A4F)
 
     private var deleteoffset: Int32 = 0
     private var insertValue: String = ""
@@ -779,7 +777,7 @@ public class EditorKit {
                 Text("") {
                     ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Span("${idx + 1}\n")
-                            .fontColor(Color(lineColor))
+                            .fontColor(gutterTextColor)
                         ForEach(createArray(item-1), itemGeneratorFunc: {item1: Int64, idx1: Int64 =>
                             Span(" \n")
                         })
@@ -791,7 +789,7 @@ public class EditorKit {
                     .fontSize(editorKitController.getFontSize().vp)
                     .textAlign(TextAlign.End)
                     .align(Alignment.Top)
-                    .backgroundColor(lineBGColor)
+                    .backgroundColor(gutterColor)
                     .onTouch( {event =>
                         editorKitController.setPopWindowHidden()
                     })
@@ -799,8 +797,7 @@ public class EditorKit {
                     .height(textCompHeight)
                     .width(1.0)
                     .vertical(true)
-                    .color(Color.GRAY)
-                    .opacity(0)
+                    .color(gutterDividerColor)
                     .onTouch({ event =>
                         editorKitController.setPopWindowHidden()
                     })
@@ -811,6 +808,7 @@ public class EditorKit {
                     .padding(top: 0.0, left: 3.0, right: 0.0, bottom: 0.0)
                     .width(subWidth - editorKitController.getCompWidth())
                     .height(textCompHeight)
+                    .backgroundColor(backgroundColor)
                     .onReady({ =>
                         editorKitController.initRichEditor()
                     })
@@ -890,12 +888,11 @@ public class EditorKit {
         this.suffix = str
     }
 
-    func setLineColor(color: UInt32) {
-        this.lineColor = color
-    }
-
-    func setLineBGColor(color: UInt32) {
-        this.lineBGColor = color
+    func setEditorKitColor(backgroundColor: Color, gutterColor: Color, gutterTextColor: Color, gutterDividerColor: Color) {
+        this.backgroundColor = backgroundColor
+        this.gutterColor = gutterColor
+        this.gutterTextColor = gutterTextColor
+        this.gutterDividerColor = gutterDividerColor
     }
 
     private func inputComplete(value: RichEditorTextSpanResult) {

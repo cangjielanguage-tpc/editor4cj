@@ -26,23 +26,14 @@ import treesitter.*
 public class SyntaxHighlightEditText {
     private var languageName: String
     private var language: Language
-    private var themeName: String
-    private var editorTheme: EditorTheme
+    private var themeName: ColorScheme
     private var task: Future<Unit>
 
     public init() {
         this.languageName = "C"
         this.language = CLanguage(languageName)
-        this.themeName = "DARCULA"
-        this.editorTheme = EditorTheme(themeName)
+        this.themeName = DARCULA
         this.task = spawn { => }
-    }
-
-    private func onEditorThemeChanged(themeName: String) {
-        if (this.themeName != themeName) {
-            this.themeName = themeName
-            this.editorTheme = EditorTheme(themeName)
-        }
     }
 
     private func onLanguageChanged(languageName: String) {
@@ -79,7 +70,7 @@ public class SyntaxHighlightEditText {
             end: Int32(lineEnd),
             textStyle: RichEditorTextStyle(
                 fontSize: fontSize,
-                fontColor: Color(UInt32(0X000000)),
+                fontColor: themeName.textColor,
             )
         )
 
@@ -89,7 +80,7 @@ public class SyntaxHighlightEditText {
                 end: item.getEnd(),
                 textStyle: RichEditorTextStyle(
                     fontSize: fontSize,
-                    fontColor: Color(item.getColor()),
+                    fontColor: item.getColor(),
                 )
             )
         }
@@ -115,26 +106,26 @@ public class SyntaxHighlightEditText {
     private func processHighlightResults(spanValue: String, syntaxHighlightResults: ArrayList<SyntaxHighlightResult>): ArrayList<TokenColorInfo> {
     	var tokenColorArr = ArrayList<TokenColorInfo>()
         for(syntaxHighlightResult in syntaxHighlightResults) {
-            var textColor: Int32 = match(syntaxHighlightResult.tokenType) {
-                                        case TokenType.NUMBER => editorTheme.numberColor
-                                        case TokenType.OPERATOR => editorTheme.operatorColor
-                                        case TokenType.KEYWORD => editorTheme.keywordColor
-                                        case TokenType.TYPE => editorTheme.typeColor
-                                        case TokenType.LANG_CONST => editorTheme.langConstColor
-                                        case TokenType.PREPROCESSOR => editorTheme.preprocessorColor
-                                        case TokenType.VARIABLE => editorTheme.variableColor
-                                        case TokenType.METHOD => editorTheme.methodColor
-                                        case TokenType.STRING => editorTheme.stringColor
-                                        case TokenType.COMMENT => editorTheme.commentColor
-                                        case TokenType.TAG => editorTheme.tagColor
-                                        case TokenType.TAG_NAME => editorTheme.tagNameColor
-                                        case TokenType.ATTR_NAME => editorTheme.attrNameColor
-                                        case TokenType.ATTR_VALUE => editorTheme.attrValueColor
-                                        case TokenType.ENTITY_REF => editorTheme.entityRefColor
-                                        case TokenType.DEFAULT => 0X000000
+            var textColor: Color = match(syntaxHighlightResult.tokenType) {
+                                        case TokenType.NUMBER => themeName.numberColor
+                                        case TokenType.OPERATOR => themeName.operatorColor
+                                        case TokenType.KEYWORD => themeName.keywordColor
+                                        case TokenType.TYPE => themeName.typeColor
+                                        case TokenType.LANG_CONST => themeName.langConstColor
+                                        case TokenType.PREPROCESSOR => themeName.preprocessorColor
+                                        case TokenType.VARIABLE => themeName.variableColor
+                                        case TokenType.METHOD => themeName.methodColor
+                                        case TokenType.STRING => themeName.stringColor
+                                        case TokenType.COMMENT => themeName.commentColor
+                                        case TokenType.TAG => themeName.tagColor
+                                        case TokenType.TAG_NAME => themeName.tagNameColor
+                                        case TokenType.ATTR_NAME => themeName.attrNameColor
+                                        case TokenType.ATTR_VALUE => themeName.attrValueColor
+                                        case TokenType.ENTITY_REF => themeName.entityRefColor
+                                        case TokenType.DEFAULT => themeName.textColor
             }
-            if (textColor != 0X000000 && syntaxHighlightResult.end - syntaxHighlightResult.start > 0) {
-                tokenColorArr.append(TokenColorInfo(Int32(syntaxHighlightResult.start), Int32(syntaxHighlightResult.end), UInt32(textColor)))
+            if (textColor.toUInt32() != themeName.textColor.toUInt32() && syntaxHighlightResult.end - syntaxHighlightResult.start > 0) {
+                tokenColorArr.append(TokenColorInfo(Int32(syntaxHighlightResult.start), Int32(syntaxHighlightResult.end), textColor))
             }
 
         }
@@ -148,7 +139,7 @@ public class SyntaxHighlightEditText {
 
         var newColorArr = ArrayList<TokenColorInfo>()
         for (i in 0..tokenColorArr.size) {
-            if (i != 0 && tokenColorArr[i].getColor() == newColorArr[newColorArr.size - 1].getColor() && tokenColorArr[i].getStart() <= newColorArr[newColorArr.size - 1].getEnd()) {
+            if (i != 0 && tokenColorArr[i].getColor().toUInt32() == newColorArr[newColorArr.size - 1].getColor().toUInt32() && tokenColorArr[i].getStart() <= newColorArr[newColorArr.size - 1].getEnd()) {
                 newColorArr[newColorArr.size - 1].setEnd(tokenColorArr[i].getEnd())
             } else {
                 newColorArr.append(tokenColorArr[i])
@@ -158,7 +149,7 @@ public class SyntaxHighlightEditText {
         // Remove placeholders
         var removePlaceholders = ArrayList<TokenColorInfo>()
         for (i in 0..newColorArr.size) {
-            if (i != 0 && newColorArr[i].getColor() == removePlaceholders[removePlaceholders.size - 1].getColor() && isRemovePlaceholders(spanValue, removePlaceholders[removePlaceholders.size - 1].getEnd()+1, newColorArr[i].getStart())) {
+            if (i != 0 && newColorArr[i].getColor().toUInt32() == removePlaceholders[removePlaceholders.size - 1].getColor().toUInt32() && isRemovePlaceholders(spanValue, removePlaceholders[removePlaceholders.size - 1].getEnd()+1, newColorArr[i].getStart())) {
                 removePlaceholders[removePlaceholders.size - 1].setEnd(newColorArr[i].getEnd())
             } else {
                 removePlaceholders.append(newColorArr[i])
@@ -168,19 +159,19 @@ public class SyntaxHighlightEditText {
         removePlaceholders
     }
 
-    public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
+    public func syntaxHighlight(spanValue: String, languageName: String, themeName: ColorScheme, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
         this.task.cancel()
         if (languageName == "Others") {
             controller.updateSpanStyle(
                 textStyle: RichEditorTextStyle(
                     fontSize: fontSize,
-                    fontColor: Color(UInt32(0X000000)),
+                    fontColor: themeName.textColor,
                 )
             )
             return
         }
         this.onLanguageChanged(languageName)
-        this.onEditorThemeChanged(themeName)
+        this.themeName = themeName
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
 

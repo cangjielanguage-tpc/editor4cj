@@ -5,6 +5,7 @@ from ohos import state_macro_manage.*
 from std import collection.*
 import editor_kit.*
 import editor_kit.editorKitUtils.*
+import editor_kit.utils.*
 
 @Entry
 @Component
@@ -22,7 +23,78 @@ class MyView {
     var fontSize: Int64 = 16
 
     // theme 默认 DARCULA
-    var theme: THEMENAMETYPE = THEMENAMETYPE.DARCULA
+    var themeName = "DARCULA"
+    var theme: ColorScheme = DARCULA
+
+    var themeName3 = "MONOKAI"
+    var theme3: ColorScheme = MONOKAI
+
+    var themeName4 = "OBSIDIAN"
+    var theme4: ColorScheme = OBSIDIAN
+
+    var themeName5 = "LADIES_NIGHT"
+    var theme5: ColorScheme = LADIES_NIGHT
+
+    var themeName6 = "TOMORROW_NIGHT"
+    var theme6: ColorScheme = TOMORROW_NIGHT
+
+    var themeName7 = "VISUAL_STUDIO"
+    var theme7: ColorScheme = VISUAL_STUDIO
+
+    var themeName8 = "INTELLIJ_LIGHT"
+    var theme8: ColorScheme = INTELLIJ_LIGHT
+
+    var themeName9 = "SOLARIZED_LIGHT"
+    var theme9: ColorScheme = SOLARIZED_LIGHT
+
+    var themeName10 = "ECLIPSE"
+    var theme10: ColorScheme = ECLIPSE
+
+    var themeName2 = "new_MONOKAI"
+    var theme2: ColorScheme = ColorScheme(
+                                textColor : Color(0xF8F8F8),
+                                cursorColor : Color(0xBBBBBB),
+                                backgroundColor : Color(0x272823),
+                                gutterColor : Color(0x272823),
+                                gutterDividerColor : Color(0x5B5A4F),
+                                gutterCurrentLineNumberColor : Color(0xC8BBAC),
+                                gutterTextColor : Color(0x5B5A4F),
+                                selectedLineColor : Color(0x34352D),
+                                selectionColor : Color(0x666666),
+                                suggestionQueryColor : Color(0x7CE0F3),
+                                findResultBackgroundColor : Color(0x5F5E5A),
+                                delimiterBackgroundColor : Color(0x5F5E5A),
+                                numberColor : Color(0xBB8FF8),
+                                operatorColor : Color(0xF8F8F2),
+                                keywordColor : Color(0xEB347E),
+                                typeColor : Color(0x7FD0E4),
+                                langConstColor : Color(0xEB347E),
+                                preprocessorColor : Color(0xEB347E),
+                                variableColor : Color(0x7FD0E4),
+                                methodColor : Color(0xB6E951),
+                                stringColor : Color(0xEBE48C),
+                                commentColor : Color(0x89826D),
+                                tagColor : Color(0xF8F8F8),
+                                tagNameColor : Color(0xEB347E),
+                                attrNameColor : Color(0xB6E951),
+                                attrValueColor : Color(0xEBE48C),
+                                entityRefColor : Color(0xBB8FF8)
+                            )
+
+    var themeName11 = "CUSTOM"
+    var theme11: ColorScheme = DARCULA.copy().setBackgroundColor(Color(0xFF0000)).build()
+
+    var themeMap: HashMap<String, ColorScheme> = HashMap<String, ColorScheme>([(themeName, theme),
+        (themeName2, theme2),
+        (themeName3, theme3),
+        (themeName4, theme4),
+        (themeName5, theme5),
+        (themeName6, theme6),
+        (themeName7, theme7),
+        (themeName8, theme8),
+        (themeName9, theme9),
+        (themeName10, theme10),
+        (themeName11, theme11)])
 
     // tabLen 默认 4
     var tabLen: Int64 = 4
@@ -121,13 +193,13 @@ others"""
         }
     }
 
-    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
+    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text, theme: theme)
 
     // 测试用户输入不同语言，不同字体大小时候响应情况
     let tabLenArray = [2, 4, 8]
     let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
-    let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
+    let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5, themeName6, themeName7, themeName8, themeName9, themeName10]
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
 
     protected func onAppear() {
@@ -174,8 +246,8 @@ others"""
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
-                        Button(convertTheme(item))
+                    ForEach(themeNameArray, itemGeneratorFunc: {item: String, idx: Int64 =>
+                        Button(item)
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .height(40)
@@ -183,7 +255,10 @@ others"""
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                editorKitController.setTheme(item)
+                                let colorScheme = themeMap.get(item)
+                                if (let Some(color) <- colorScheme) {
+                                    editorKitController.setTheme(color)
+                                }
                             })
                     })
                 }

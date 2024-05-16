@@ -3,12 +3,14 @@
  */
 package language_base.model
 
+from ohos import base.*
+
 public class TokenColorInfo{
     private var start: Int32
     private var end: Int32
-    private let color: UInt32
+    private let color: Color
 
-    public init(start: Int32, end: Int32, color: UInt32) {
+    public init(start: Int32, end: Int32, color: Color) {
         this.start = start
         this.end = end
         this.color = color
@@ -29,7 +31,7 @@ public class TokenColorInfo{
         this.end
     }
 
-    public func getColor(): UInt32 {
+    public func getColor(): Color {
         this.color
     }
 }
