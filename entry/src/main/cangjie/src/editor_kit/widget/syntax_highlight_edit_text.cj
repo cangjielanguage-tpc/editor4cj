@@ -180,7 +180,7 @@ public class SyntaxHighlightEditText {
                 let highlightResults = language.getStyler().execute(spanValue, lineStart, lineEnd)
                 let processedResults = processHighlightResults(spanValue, highlightResults)
                 let curThread = Thread.currentThread
-                if (!curThread.hasPendingCancellation && processedResults.size > 0) {
+                if (!curThread.hasPendingCancellation && highlightResults.size > 0) {
                     launch {
                         if (!curThread.hasPendingCancellation) {
                             updateSyntaxHighlighting(controller, fontSize, processedResults, lineRange)
