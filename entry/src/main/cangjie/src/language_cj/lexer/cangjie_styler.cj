@@ -15,10 +15,10 @@ public class CJStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let cjProcessor = CangjieProcessor()
-        cjProcessor.execute(spansValue, lineStart, lineEnd)
+        cjProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
         var lexer = cjProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

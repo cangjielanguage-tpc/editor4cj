@@ -15,10 +15,10 @@ public class GoStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let goProcessor = GoProcessor()
-        goProcessor.execute(spansValue, lineStart, lineEnd)
+        goProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
         var lexer = goProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

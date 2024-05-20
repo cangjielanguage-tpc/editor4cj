@@ -15,10 +15,10 @@ public class JavaStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let javaProcessor = JavaProcessor()
-        javaProcessor.execute(spansValue, lineStart, lineEnd)
+        javaProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
         var lexer = javaProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

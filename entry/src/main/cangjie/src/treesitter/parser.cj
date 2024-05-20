@@ -23,6 +23,21 @@ public class Parser {
         cjTree
     }
 
+    public func parseStringWithOldtree(content: String, oldTree: Tree): Tree {
+        let sourceCode: CString = unsafe { LibC.mallocCString(content) }
+        let sourceLen: UInt32 = UInt32(sourceCode.size())
+        var length: UInt32 = 0
+        var pOldTree: CPointer<Unit> = oldTree.clone()
+        var oldRange: TSRange = TSRange()
+        var inputEdit: TSInputEdit = TSInputEdit(oldRange.start_byte, oldRange.end_byte, oldRange.end_byte, oldRange.start_point, oldRange.end_point, oldRange.end_point)
+        unsafe { ts_tree_edit(pOldTree, inout inputEdit) }
+        let tree = unsafe { ts_parser_parse_string(this.parser, pOldTree, sourceCode, sourceLen) }
+        let cjTree = Tree(tree)
+        unsafe { LibC.free(sourceCode) }
+        unsafe { LibC.free(pOldTree) }
+        cjTree
+    }
+
     public func close() {
         unsafe { ts_parser_delete(this.parser) }
     }

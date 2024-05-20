@@ -15,10 +15,10 @@ public class RustStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let RustProcessor = RustProcessor()
-        RustProcessor.execute(spansValue, lineStart, lineEnd)
+        RustProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
         var lexer = RustProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

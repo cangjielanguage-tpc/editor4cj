@@ -72,16 +72,22 @@ public class GoProcessor <: LanguageProcessor {
         }
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): Unit {
         try {
             let parser = Parser()
             let language = getLanguageFromStr("Go")
             parser.setLanguage(language)
             let pContent = getProcessedContent(spansValue)
-            let tree: Tree = parser.parseString(pContent)
+            var tree: Tree
+            if (oldTree.isNull()) {
+                tree = parser.parseString(pContent)
+            } else {
+                tree = parser.parseStringWithOldtree(pContent, oldTree)
+            }
             let rootNode: Node = tree.getRootNode()
             this.tokenList.clear()
             getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+            oldTree.setTree(tree.clone())
             tree.close()
             parser.close()
         } catch (e: Exception) {

@@ -15,10 +15,10 @@ public class SwiftStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let SwiftProcessor = SwiftProcessor()
-        SwiftProcessor.execute(spansValue, lineStart, lineEnd)
+        SwiftProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
         var lexer = SwiftProcessor.getTokenList()
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {

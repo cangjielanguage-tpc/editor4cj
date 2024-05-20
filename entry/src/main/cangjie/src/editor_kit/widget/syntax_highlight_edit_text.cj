@@ -16,6 +16,7 @@ import language_javascript.*
 import language_typescript.*
 import editor_kit.utils.*
 from std import collection.*
+from std import sync.*
 from std import time.*
 from std import core.Future
 from ohos import base.*
@@ -28,17 +29,26 @@ public class SyntaxHighlightEditText {
     private var language: Language
     private var themeName: ColorScheme
     private var task: Future<Unit>
+    private var tree: Tree
+    private var treeMutex: ReentrantMutex
 
     public init() {
         this.languageName = "C"
         this.language = CLanguage(languageName)
         this.themeName = DARCULA
         this.task = spawn { => }
+        this.tree = Tree()
+        this.treeMutex = ReentrantMutex()
     }
 
     private func onLanguageChanged(languageName: String) {
         if (this.languageName != languageName) {
             this.languageName = languageName
+            this.treeMutex.lock()
+            if (!this.tree.isNull()) {
+                this.tree.setTree(CPointer<Unit>())
+            }
+            this.treeMutex.unlock()
             this.language = match(languageName) {
                case "C" => CLanguage(languageName)
                case "Cangjie" => CJLanguage(languageName)
@@ -177,7 +187,9 @@ public class SyntaxHighlightEditText {
 
         let newThread = spawn { =>
             try {
-                let highlightResults = language.getStyler().execute(spanValue, lineStart, lineEnd)
+                this.treeMutex.lock()
+                let highlightResults = language.getStyler().execute(spanValue, this.tree, lineStart, lineEnd)
+                this.treeMutex.unlock()
                 let processedResults = processHighlightResults(spanValue, highlightResults)
                 let curThread = Thread.currentThread
                 if (!curThread.hasPendingCancellation && highlightResults.size > 0) {
@@ -192,5 +204,9 @@ public class SyntaxHighlightEditText {
             }
         }
         this.task = newThread
+    }
+
+    ~ init() {
+    	this.tree.close()
     }
 }

@@ -35,5 +35,5 @@ public abstract class LanguageProcessor {
         }
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): Unit
 }

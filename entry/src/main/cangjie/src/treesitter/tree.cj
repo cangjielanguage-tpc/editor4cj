@@ -4,9 +4,27 @@
 package treesitter
 
 public class Tree {
-    private let tree: CPointer<Unit>
+    private var tree: CPointer<Unit>
+
+    public init() {
+        this.tree = CPointer<Unit>()
+    }
 
     public init(tree: CPointer<Unit>) {
+        this.tree = tree
+    }
+
+    public func isNull() {
+        if (this.tree.isNull()) {
+            return true
+        }
+        return false
+    }
+
+    public func setTree(tree: CPointer<Unit>) {
+        if(!isNull()) {
+            unsafe { ts_tree_delete(this.tree) }
+        }
         this.tree = tree
     }
 
@@ -15,11 +33,17 @@ public class Tree {
         Node(node)
     }
 
-    public func close() {
-        unsafe { ts_tree_delete(this.tree) }
+    public func clone(): CPointer<Unit> {
+        unsafe { ts_tree_copy(this.tree) }
     }
 
     public func getTree() {
         tree
+    }
+
+    public func close() {
+        if(!isNull()) {
+            unsafe { ts_tree_delete(this.tree) }
+        }
     }
 }

@@ -15,10 +15,10 @@ public class KotlinStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let kotlinProcessor = KotlinProcessor()
-        kotlinProcessor.execute(spansValue, lineStart, lineEnd)
+        kotlinProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
         var lexer = kotlinProcessor.getTokenList()
 
         for (tokenInfo in lexer) {
