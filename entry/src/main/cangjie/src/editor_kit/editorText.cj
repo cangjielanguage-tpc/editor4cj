@@ -132,6 +132,9 @@ public class EditorKitController {
     // 设置宽度
     public func setWidth(width: Float64): Unit {
         setPopWindowHidden()
+        if (this.editorKit.isNone()) {
+            return
+        }
         this.width = width
         this.editorKit.getOrThrow().setWidth(this.width)
         getLines()
@@ -184,7 +187,7 @@ public class EditorKitController {
             this.lines.append(LineInfo(0))
             this.lines[0].setValue("")
             this.lines[0].setLineNo(1)
-            this.lines[0].setHeight(this.spanHeight / 3.25)
+            this.lines[0].setHeight(this.spanHeight)
             this.lineHeightArray.append(1)
             getHeight()
             this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
@@ -224,7 +227,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.spanHeight = Measure.MeasureTextSize(context).height
+        this.spanHeight = convertUnit(Measure.MeasureTextSize(context).height)
     }
 
     // 获取行号宽度
@@ -252,7 +255,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.textCompWidth = ceil(Measure.MeasureText(widestNumberContext) / 3.25)
+        this.textCompWidth = ceil(convertUnit(Measure.MeasureText(widestNumberContext)))
     }
 
 
@@ -390,9 +393,9 @@ public class EditorKitController {
             popX = this.width / 2.0
         }
         var popY = tempHeight
-        var popWindowHeight = (55.0 / 3.25 + 6.0) * Float64(this.suggestionList.size) + 8.0 * 2.0 - 6.0
-        if (popWindowHeight > 340.0/3.25) {
-            popWindowHeight = 340.0/3.25
+        var popWindowHeight = (convertUnit(55.0) + 6.0) * Float64(this.suggestionList.size) + 8.0 * 2.0 - 6.0
+        if (popWindowHeight > convertUnit(340.0)) {
+            popWindowHeight = convertUnit(340.0)
         }
         if ((popY + popWindowHeight) > this.height + scrollY) {
             popY = this.height + scrollY - popWindowHeight
@@ -403,19 +406,28 @@ public class EditorKitController {
     // 计算文本高度，占用行数
     private func calcTextSize(str: String): (Int64, Float64) {
         if (str == "") {
-            return (1, this.spanHeight / 3.25)
+            return (1, this.spanHeight)
         }
         let context: CJMeasureContext = CJMeasureContext(textContent: str,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: (this.width - getCompWidth() - this.padLen).vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        let contextHeight = Measure.MeasureTextSize(context).height
+        let contextHeight = convertUnit(Measure.MeasureTextSize(context).height)
         let num = Int64(contextHeight / this.spanHeight)
         if (num == 0) {
-            return (1, contextHeight / 3.25)
+            return (1, contextHeight)
         } else {
-            return (num, contextHeight / 3.25)
+            return (num, contextHeight)
         }
+    }
+
+    // 将 px 单位数值转换为 vp 为数值
+    private func convertUnit(val: Float64): Float64{
+        let value = px2vp(val.px)
+        if (let Some(len) <- value) {
+            return len.value
+        }
+        return 0.0
     }
 
     func getCompWidth(): Float64  {
@@ -435,7 +447,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        return Float64(Int64(Measure.MeasureText(context) / 3.25) % Int64(this.width - getCompWidth() - this.padLen))
+        return Float64(Int64(convertUnit(Measure.MeasureText(context))) % Int64(this.width - getCompWidth() - this.padLen))
     }
 
     public func getText(): String {
@@ -927,8 +939,8 @@ public class EditorKit {
             var caretHeight: Float64
             var spanHeight: Float64
             (caretHeight, spanHeight) = editorKitController.getCaretHeight()
-            if (caretHeight < scrollY + spanHeight / 3.25) {
-                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight / 3.25)
+            if (caretHeight < scrollY + spanHeight) {
+                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
             }
             return
         }
@@ -949,8 +961,8 @@ public class EditorKit {
         var caretHeight: Float64
         var spanHeight: Float64
         (caretHeight, spanHeight) = editorKitController.getCaretHeight()
-        if (caretHeight < scrollY + spanHeight / 3.25) {
-            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight / 3.25)
+        if (caretHeight < scrollY + spanHeight) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
         }
     }
 
