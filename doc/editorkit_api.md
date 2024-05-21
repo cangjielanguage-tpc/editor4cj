@@ -205,37 +205,7 @@ public func convertLanguage(language: LANGUAGETYPE): String {
 }
 ```
 
-##### 1.1.2.3 枚举类型 THEMENAMETYPE
-
-```
-public enum THEMENAMETYPE {
-    | DARCULA
-    | MONOKAI
-    | OBSIDIAN
-    | LADIES_NIGHT
-    | TOMORROW_NIGHT
-    | VISUAL_STUDIO
-    | INTELLIJ_LIGHT
-    | SOLARIZED_LIGHT
-    | ECLIPSE
-}
-
-public func convertThemeName(themeName: THEMENAMETYPE): String {
-    match(themeName) {
-        case THEMENAMETYPE.DARCULA => "DARCULA"
-        case THEMENAMETYPE.MONOKAI => "MONOKAI"
-        case THEMENAMETYPE.OBSIDIAN => "OBSIDIAN"
-        case THEMENAMETYPE.LADIES_NIGHT =>  "LADIES_NIGHT"
-        case THEMENAMETYPE.TOMORROW_NIGHT => "TOMORROW_NIGHT"
-        case THEMENAMETYPE.VISUAL_STUDIO => "VISUAL_STUDIO"
-        case THEMENAMETYPE.INTELLIJ_LIGHT => "INTELLIJ_LIGHT"
-        case THEMENAMETYPE.SOLARIZED_LIGHT => "SOLARIZED_LIGHT"
-        case THEMENAMETYPE.ECLIPSE => "ECLIPSE"
-    }
-}
-```
-
-##### 1.1.2.4 WordsManager
+##### 1.1.2.3 WordsManager
 
 ```
 public class WordsManager {
@@ -269,6 +239,309 @@ public class WordsManager {
 }
 ```
 
+##### 1.1.2.4 ColorScheme
+
+```
+public class ColorScheme {
+    /*
+     * 构造方法
+     */
+    public ColorScheme(
+        public let textColor!: Color,
+        public let cursorColor!: Color,
+        public let backgroundColor!: Color,
+        public let gutterColor!: Color,
+        public let gutterDividerColor!: Color,
+        public let gutterCurrentLineNumberColor!: Color,
+        public let gutterTextColor!: Color,
+        public let selectedLineColor!: Color,
+        public let selectionColor!: Color,
+        public let suggestionQueryColor!: Color,
+        public let findResultBackgroundColor!: Color,
+        public let delimiterBackgroundColor!: Color,
+        public let numberColor!: Color,
+        public let operatorColor!: Color,
+        public let keywordColor!: Color,
+        public let typeColor!: Color,
+        public let langConstColor!: Color,
+        public let preprocessorColor!: Color,
+        public let variableColor!: Color,
+        public let methodColor!: Color,
+        public let stringColor!: Color,
+        public let commentColor!: Color,
+        public let tagColor!: Color,
+        public let tagNameColor!: Color,
+        public let attrNameColor!: Color,
+        public let attrValueColor!: Color,
+        public let entityRefColor!: Color
+    )
+   
+    /*
+     * 获取该ColorScheme的ColorSchemeBuilder实例
+     * 
+     * 返回值 ColorSchemeBuilder - 该ColorScheme的ColorSchemeBuilder实例
+     */
+    public func copy(): ColorSchemeBuilder
+    
+}
+
+/*
+ * 提供9种主题模板
+ */
+public let DARCULA
+public let MONOKAI
+public let OBSIDIAN
+public let LADIES_NIGHT
+public let TOMORROW_NIGHT
+public let VISUAL_STUDIO
+public let INTELLIJ_LIGHT
+public let SOLARIZED_LIGHT
+public let ECLIPSE
+
+public class ColorSchemeBuilder {
+	/*
+     * 构造方法
+     */
+	public ColorSchemeBuilder(
+        private var _textColor: Color,
+        private var _cursorColor: Color,
+        private var _backgroundColor: Color,
+        private var _gutterColor: Color,
+        private var _gutterDividerColor: Color,
+        private var _gutterCurrentLineNumberColor: Color,
+        private var _gutterTextColor: Color,
+        private var _selectedLineColor: Color,
+        private var _selectionColor: Color,
+        private var _suggestionQueryColor: Color,
+        private var _findResultBackgroundColor: Color,
+        private var _delimiterBackgroundColor: Color,
+        private var _numberColor: Color,
+        private var _operatorColor: Color,
+        private var _keywordColor: Color,
+        private var _typeColor: Color,
+        private var _langConstColor: Color,
+        private var _preprocessorColor: Color,
+        private var _variableColor: Color,
+        private var _methodColor: Color,
+        private var _stringColor: Color,
+        private var _commentColor: Color,
+        private var _tagColor: Color,
+        private var _tagNameColor: Color,
+        private var _attrNameColor: Color,
+        private var _attrValueColor: Color,
+        private var _entityRefColor: Color
+    )
+    
+    /*
+     * 构造方法
+     */
+    public init(colorScheme: ColorScheme)
+    
+    /*
+     * 获取默认主题DARCULA的ColorSchemeBuilder实例
+     *
+     * 返回值：ColorSchemeBuilder - 默认主题DARCULA的ColorSchemeBuilder实例
+     */
+    public static func default(): ColorSchemeBuilder
+    
+    /*
+     * 获取该ColorSchemeBuilder的ColorScheme实例
+     *
+     * 返回值：ColorScheme - 该ColorSchemeBuilder的ColorScheme实例
+     */
+    public func build(): ColorScheme
+    
+    /*
+     * 自定义TextColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setTextColor(color: Color): This
+
+    /*
+     * 自定义CursorColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setCursorColor(color: Color): This
+    
+	/*
+     * 自定义BackgroundColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setBackgroundColor(color: Color): This
+    
+    /*
+     * 自定义GutterColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setGutterColor(color: Color): This
+    
+    /*
+     * 自定义GutterDividerColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setGutterDividerColor(color: Color): This
+    
+    /*
+     * 自定义GutterCurrentLineNumberColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setGutterCurrentLineNumberColor(color: Color): This
+    
+    /*
+     * 自定义GutterTextColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setGutterTextColor(color: Color): This
+    
+    /*
+     * 自定义SelectedLineColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setSelectedLineColor(color: Color): This
+    
+    /*
+     * 自定义SelectionColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setSelectionColor(color: Color): This
+    
+    /*
+     * 自定义SuggestionQueryColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setSuggestionQueryColor(color: Color): This
+    
+    /*
+     * 自定义FindResultBackgroundColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setFindResultBackgroundColor(color: Color): This
+    
+    /*
+     * 自定义DelimiterBackgroundColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setDelimiterBackgroundColor(color: Color): This
+    
+    /*
+     * 自定义NumberColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setNumberColor(color: Color): This
+    
+    /*
+     * 自定义OperatorColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setOperatorColor(color: Color): This
+    
+    /*
+     * 自定义KeywordColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setKeywordColor(color: Color): This
+    
+    /*
+     * 自定义TypeColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setTypeColor(color: Color): This
+    
+    /*
+     * 自定义LangConstColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setLangConstColor(color: Color): This
+    
+    /*
+     * 自定义PreprocessorColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setPreprocessorColor(color: Color): This
+    
+    /*
+     * 自定义VariableColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setVariableColor(color: Color): This
+    
+    /*
+     * 自定义MethodColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setMethodColor(color: Color): This
+    
+    /*
+     * 自定义StringColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setStringColor(color: Color): This
+    
+    /*
+     * 自定义CommentColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setCommentColor(color: Color): This
+    
+    /*
+     * 自定义TagColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setTagColor(color: Color): This
+    
+    /*
+     * 自定义TagNameColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setTagNameColor(color: Color): This
+    
+    /*
+     * 自定义AttrNameColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setAttrNameColor(color: Color): This
+    
+    /*
+     * 自定义AttrValueColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setAttrValueColor(color: Color): This
+    
+    /*
+     * 自定义EntityRefColor值
+     *
+     * 返回值：ColorSchemeBuilder - ColorSchemeBuilder实例
+     */
+    public func setEntityRefColor(color: Color): This
+}
+```
+
 #### 1.1.3 示例
 
 ##### 1.1.3.1 editorKit库实例
@@ -295,9 +568,50 @@ class MyView {
 
     var fontSize: Int64 = 16
 
-    var theme: THEMENAMETYPE = THEMENAMETYPE.DARCULA
-
     var tabLen: Int64 = 4
+    
+    var themeName = "DARCULA"
+    var theme: ColorScheme = DARCULA
+    
+    var themeName2 = "new_MONOKAI"
+    var theme2: ColorScheme = ColorScheme(
+                                textColor : Color(0xF8F8F8),
+                                cursorColor : Color(0xBBBBBB),
+                                backgroundColor : Color(0x272823),
+                                gutterColor : Color(0x272823),
+                                gutterDividerColor : Color(0x5B5A4F),
+                                gutterCurrentLineNumberColor : Color(0xC8BBAC),
+                                gutterTextColor : Color(0x5B5A4F),
+                                selectedLineColor : Color(0x34352D),
+                                selectionColor : Color(0x666666),
+                                suggestionQueryColor : Color(0x7CE0F3),
+                                findResultBackgroundColor : Color(0x5F5E5A),
+                                delimiterBackgroundColor : Color(0x5F5E5A),
+                                numberColor : Color(0xBB8FF8),
+                                operatorColor : Color(0xF8F8F2),
+                                keywordColor : Color(0xEB347E),
+                                typeColor : Color(0x7FD0E4),
+                                langConstColor : Color(0xEB347E),
+                                preprocessorColor : Color(0xEB347E),
+                                variableColor : Color(0x7FD0E4),
+                                methodColor : Color(0xB6E951),
+                                stringColor : Color(0xEBE48C),
+                                commentColor : Color(0x89826D),
+                                tagColor : Color(0xF8F8F8),
+                                tagNameColor : Color(0xEB347E),
+                                attrNameColor : Color(0xB6E951),
+                                attrValueColor : Color(0xEBE48C),
+                                entityRefColor : Color(0xBB8FF8)
+                            )
+
+    var themeName3 = "OBSIDIAN"
+    var theme4: ColorScheme = OBSIDIAN
+
+    var themeName4 = "LADIES_NIGHT"
+    var theme5: ColorScheme = LADIES_NIGHT
+    
+    var themeName5 = "CUSTOM"
+    var theme11: ColorScheme = DARCULA.copy().setBackgroundColor(Color(0xFF0000)).build()
 
     var text: String = """
 /**
@@ -393,19 +707,39 @@ others"""
         }
     }
 
-    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
+    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text, theme: theme)
     let tabLenArray = [2, 4, 8]
     let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
-    let themeNameArray = [THEMENAMETYPE.DARCULA, THEMENAMETYPE.MONOKAI, THEMENAMETYPE.OBSIDIAN, THEMENAMETYPE.LADIES_NIGHT, THEMENAMETYPE.TOMORROW_NIGHT, THEMENAMETYPE.VISUAL_STUDIO, THEMENAMETYPE.INTELLIJ_LIGHT, THEMENAMETYPE.SOLARIZED_LIGHT, THEMENAMETYPE.ECLIPSE]
-    let textArray = ["text 1","thiewanfia\nfueiahgfa\nafhueiahfua", "china\nUK\nUS", "this is a luanma", "oh my god", "finish?"]
+    let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5]
+    let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
     
     func render() {
         Column() {
-        
+            // 调用editorKit组件，并给属性赋初始值。
             EditorKit(
                 editorKitController: editorKitController,
             )
+
+            Column(){
+                Text("光标位置插入文本")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    ForEach(externalKeyboardText, itemGeneratorFunc: {item: String, idx: Int64 =>
+                        Button(item)
+                            .shape(ShapeType.Capsule)
+                            .stateEffect(true)
+                            .height(25)
+                            .width(55)
+                            .backgroundColor(0x317aff)
+                            .fontSize(14.fp)
+                            .onClick({ =>
+                                editorKitController.insertTextOnCursor(item, offset: 1)
+                            })
+                    })
+                }
+            }.borderWidth(2.vp)
 
            Column(){
                Text("高度")
@@ -416,7 +750,7 @@ others"""
                            .shape(ShapeType.Capsule)
                            .stateEffect(true)
                            .width(120)
-                           .height(40)
+                           .height(25)
                            .backgroundColor(0x317aff)
                            .fontSize(16.fp)
                            .onClick({ =>
@@ -426,7 +760,7 @@ others"""
                            .shape(ShapeType.Capsule)
                            .stateEffect(true)
                            .width(120)
-                           .height(40)
+                           .height(25)
                            .backgroundColor(0x317aff)
                            .fontSize(16.fp)
                            .onClick({ =>
@@ -441,16 +775,19 @@ others"""
                     .fontSize(16)
                     .backgroundColor(Color.GRAY)
                 Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
-                    ForEach(themeNameArray, itemGeneratorFunc: {item: THEMENAMETYPE, idx: Int64 =>
-                        Button(convertTheme(item))
+                    ForEach(themeNameArray, itemGeneratorFunc: {item: String, idx: Int64 =>
+                        Button(item)
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .width(120)
-                            .height(40)
+                            .height(25)
+                            .width(110)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
-                                editorKitController.setTheme(item)
+                                let colorScheme = themeMap.get(item)
+                                if (let Some(color) <- colorScheme) {
+                                    editorKitController.setTheme(color)
+                                }
                             })
                     })
                 }
@@ -467,10 +804,10 @@ others"""
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
-                            .fontSize(16.fp)
-                            .onClick({evt =>
+                            .fontSize(14.fp)
+                            .onClick({ =>
                                 editorKitController.setText(item)
                             })
                     })
@@ -488,7 +825,7 @@ others"""
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
@@ -497,7 +834,7 @@ others"""
                     })
                 }
             }.borderWidth(2.vp)
-        
+
             //测试切换缩进长度，设置tab接口
             Column(){
                 Text("切换缩进长度")
@@ -508,7 +845,7 @@ others"""
                         Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
@@ -529,16 +866,15 @@ others"""
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(90)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
-                            .fontSize(14.fp)
-                            .onClick({ =>
+                            .fontSize(16.fp)
+                            .onClick({evt =>
                                 editorKitController.setLanguageAndText(item, getTemplate(item))
                             })
                     })
                 }
             }.borderWidth(2.vp)
-
         }
     }
 }
@@ -595,13 +931,12 @@ public class SyntaxHighlightEditText {
      * 
      * 参数 String - 代码上下文
      * 参数 String - 编程语言名称
-     * 参数 String - 高亮主题名称
+     * 参数 ColorScheme - 高亮主题
      * 参数 Length - 需要设置的字体
      * 参数 RichEditorController - 提供颜色更新的UI组件
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 lineRange - 触发位置所在行的起始、结束位置
      */
-    public func syntaxHighlight(spanValue: String, languageName: String, themeName: String, fontSize: Length, controller: RichEditorController, lineStart: Int64, lineEnd: Int64)
+    public func syntaxHighlight(spanValue: String, languageName: String, themeName: ColorScheme, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64))
 }
 ```
 
@@ -638,6 +973,7 @@ public class AutoCompletePlugin {
 
 ```
 from editorkit import editor_kit.widget.*
+from editorkit import editor_kit.utils.*
 from editorkit import treesitter.*
 
 main() {
@@ -651,7 +987,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 	var lineStart = 0
 	var lineEnd = codeTemplate.size
 	var languageName: String = "C"
-	var themeName: String = "DARCULA"
+	var themeName: ColorScheme = DARCULA
 	var fontSize: Int64 = 16
 	editor.syntaxHighlight(spanValue, languageName, themeName, fontSize.vp, controller, lineStart, lineEnd)
 	// 需要连接手机查看高亮效果
