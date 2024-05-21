@@ -201,6 +201,7 @@ others"""
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5, themeName6, themeName7, themeName8, themeName9, themeName10]
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
+    let externalKeyboardText = ["{}",".", "#", "+", "<>", "%", "()", "?", "[]", "-", "*", "/"]
 
     protected func onAppear() {
     }
@@ -212,6 +213,26 @@ others"""
                 editorKitController: editorKitController,
             )
 
+            Column(){
+                Text("光标位置插入文本")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    ForEach(externalKeyboardText, itemGeneratorFunc: {item: String, idx: Int64 =>
+                        Button(item)
+                            .shape(ShapeType.Capsule)
+                            .stateEffect(true)
+                            .height(25)
+                            .width(55)
+                            .backgroundColor(0x317aff)
+                            .fontSize(14.fp)
+                            .onClick({ =>
+                                editorKitController.insertTextOnCursor(item, offset: 1)
+                            })
+                    })
+                }
+            }.borderWidth(2.vp)
+
            Column(){
                Text("高度")
                    .fontSize(16)
@@ -221,7 +242,7 @@ others"""
                            .shape(ShapeType.Capsule)
                            .stateEffect(true)
                            .width(120)
-                           .height(40)
+                           .height(25)
                            .backgroundColor(0x317aff)
                            .fontSize(16.fp)
                            .onClick({ =>
@@ -231,7 +252,7 @@ others"""
                            .shape(ShapeType.Capsule)
                            .stateEffect(true)
                            .width(120)
-                           .height(40)
+                           .height(25)
                            .backgroundColor(0x317aff)
                            .fontSize(16.fp)
                            .onClick({ =>
@@ -250,7 +271,7 @@ others"""
                         Button(item)
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .height(40)
+                            .height(25)
                             .width(110)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
@@ -275,7 +296,7 @@ others"""
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
@@ -296,7 +317,7 @@ others"""
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(50)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
@@ -316,7 +337,7 @@ others"""
                         Button(item.toString())
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
                             .onClick({ =>
@@ -337,7 +358,7 @@ others"""
                             .shape(ShapeType.Capsule)
                             .stateEffect(true)
                             .width(90)
-                            .height(40)
+                            .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(16.fp)
                             .onClick({evt =>

@@ -97,7 +97,7 @@ from editorkit import editor_kit.*
 
 ### editorKit库UI交互
 
-用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、缩进长度(tabLen)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、编辑器内代码（text，根据用户的编辑实时改变）的设置，进而实现代码高亮、滚动条等功能。
+用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(theme)、缩进长度(tabLen)、文本(text)、代码编辑器高度(height)、代码编辑器宽度(width)、光标位置文本插入（text）的设置，进而实现代码高亮、滚动条等功能。
 
 定义示例代码如下：
 
@@ -152,6 +152,7 @@ editorKitController.setWidth(width)
 editorKitController.setHeight(height)
 editorKitController.setLanguageAndText(language, text)
 editorKitController.setText(text)
+editorKitController.insertTextOnCursor(text, offset)
 editorKitController.setFontSize(fontSize)
 editorKitController.setTabLen(tabLen)
 editorKitController.setThemeName(theme)

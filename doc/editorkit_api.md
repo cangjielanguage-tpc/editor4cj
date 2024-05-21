@@ -20,7 +20,7 @@ public class EditorKitController {
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
         private var fontSize!: Int64 = 16,
-        private var theme!: THEMENAMETYPE = THEMENAMETYPE.DARCULA,
+        private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
         private var tabLen!: Int64 = 4,
         private var lineColor!: UInt32 = 0X808080,
         private var lineBGColor!: UInt32 = 0xFAFAFA
@@ -41,6 +41,14 @@ public class EditorKitController {
      */
     public func setText(text: String):Unit {}
     
+     /*
+     * insert text on cursor offset
+     *
+     * @param { String } str    text
+     * @param { Option<Int64> } offset   光标相对插入位置的移动距离（向后），默认光标出现在插入结束的位置
+     */
+    public func insertTextOnCursor(str: String, offset!: Option<Int64> = None): Unit {}
+    
     /*
      * set editorKit tab
      *
@@ -58,9 +66,9 @@ public class EditorKitController {
     /*
      * set editorKit theme
      *
-     * @param { THEMENAMETYPE } themeName    editorKit theme
+     * @param { ColorScheme } theme    editorKit theme
      */
-    public func setThemeName(themeName: THEMENAMETYPE): Unit {}
+    public func setTheme(theme: ColorScheme): Unit {}
     
     /*
      * set editorKit width

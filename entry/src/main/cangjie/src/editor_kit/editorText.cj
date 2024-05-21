@@ -108,6 +108,29 @@ public class EditorKitController {
         updateDisplay()
     }
 
+    // 光标位置插入文本
+    public func insertTextOnCursor(str: String, offset!: Option<Int64> = None): Unit {
+        setPopWindowHidden()
+        if (this.editorKit.isNone()) {
+            return
+        }
+        let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: str,
+            options: RichEditorTextSpanOptions(
+                offset: Int32(cursorOffset),
+                style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
+                )
+            )
+        )
+        getFullText()
+        if (let Some(v) <- offset) {
+            this.editorKit.getOrThrow().controller.setCaretOffset(cursorOffset + v)
+        }
+        updateDisplay()
+    }
+
     // 设置缩进长度
     public func setTabLen(tabLen: Int64): Unit {
         setPopWindowHidden()
