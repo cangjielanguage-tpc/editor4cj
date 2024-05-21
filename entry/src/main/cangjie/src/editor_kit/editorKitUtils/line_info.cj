@@ -10,7 +10,7 @@ public class LineInfo {
     private var height: Float64 = 0.0
 
     /*
-     * 构造方法，初始化行起始位置
+     * 构造方法，初始化行起始位置(char start)
      */
     public init(start: Int64) {
         this.start = start

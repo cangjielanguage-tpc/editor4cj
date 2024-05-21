@@ -224,10 +224,10 @@ public class EditorKitController {
             this.lines.append(LineInfo(count))
             if (array.size == i + 1 ) {
                 this.lines[i].setValue(array[i])
-                count += array[i].size
+                count += array[i].toRuneArray().size
             } else {
                 this.lines[i].setValue(array[i] + "\n")
-                count += (array[i].size + 1)
+                count += (array[i].toRuneArray().size + 1)
             }
             let res = calcTextSize(array[i])
             this.lines[i].setLineNo(res[0])
@@ -356,9 +356,9 @@ public class EditorKitController {
     private func getLineForIndex(pos!: Int64 = -1): Int64 {
         var index = 0
         if (pos != -1) {
-            index = convertCharToByte(pos)
+            index = pos
         } else {
-            index = convertCharToByte(this.position)
+            index = this.position
         }
         var first = 0
         var last = this.lineCount - 1
@@ -403,7 +403,7 @@ public class EditorKitController {
     // 计算自动补全框出现位置信息
     private func calcPopPosition(scrollY: Float64): (Float64, Float64) {
         let curLine = getLineForIndex()
-        let str = this.text[this.lines[curLine].getStart()..convertCharToByte(this.position)]
+        let str = this.text[convertCharToByte(this.lines[curLine].getStart())..convertCharToByte(this.position)]
         let ans = calcTextSize(str)
         var tempHeight = 0.0
         if (curLine > 0) {
@@ -511,7 +511,7 @@ public class EditorKitController {
         var suffixStart = 0
         var charList = ArrayList<Char>()
         suffixStart = findTokenStart(this.position, lineArrays)
-        for(i in suffixStart..=(this.position - convertByteToChar(this.lines[getLineForIndex()].getStart()))) {
+        for(i in suffixStart..=(this.position - this.lines[getLineForIndex()].getStart())) {
             charList.append(lineArrays[i])
         }
         this.suffix = String(charList)
@@ -519,7 +519,7 @@ public class EditorKitController {
     }
 
     private func findTokenStart(offset: Int64, lineChar: Array<Rune>): Int64 {
-        var i = offset - convertByteToChar(this.lines[getLineForIndex()].getStart())
+        var i = offset - this.lines[getLineForIndex()].getStart()
         while (i >= 0 && i < lineChar.size && !TOKEN.contains(lineChar[i].toString()) && lineChar[i].toString() != " ") {
             i--
         }
@@ -647,7 +647,7 @@ public class EditorKitController {
     //获取当前用户输入的行上一行的缩进值
     private func getIndentationForLine(line: Int64): String {
         var realLine = getLine(line)
-        var start = convertByteToChar(realLine.getStart())
+        var start = realLine.getStart()
         var i = start
         let runeArr = this.text.toRuneArray()
         while (i < runeArr.size) {
@@ -708,7 +708,7 @@ public class EditorKitController {
 
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
         let curLine = getLineForIndex(pos: cursorOffset)
-        let str = this.text[lines[curLine].getStart()..convertCharToByte(Int64(cursorOffset))]
+        let str = this.text[convertCharToByte(lines[curLine].getStart())..convertCharToByte(Int64(cursorOffset))]
         let ans = calcTextSize(str)
         var caretHeight = 0.0
         if (curLine > 0) {
