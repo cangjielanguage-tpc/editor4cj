@@ -3,13 +3,14 @@
 
 [dependencies]
   cj_res_entry = {path = "./cj_res", version = "1.0.0"}
+  editorkit = {path = "../../../../editorkit/src/main/cangjie", version = "1.0.0"}
 
 [package]
   cjc-version = "0.48.2"
   compile-option = ""
   description = "CangjieUI Application"
   link-option = ""
-  name = "editorkit"
+  name = "ohos_app_cangjie_entry"
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""
@@ -24,35 +25,6 @@ package-option = {}
 [target.x86_64-unknown-windows-gnu.bin-dependencies]
   path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}"]
   package-option = {}
-
-[ffi]
-  [ffi.c]
-    [ffi.c.c_parser]
-      path = "../../../../library"
-    [ffi.c.cj_parser]
-      path = "../../../../library"
-    [ffi.c.tree_sitter]
-      path = "../../../../library"
-    [ffi.c.java_parser]
-      path = "../../../../library"
-    [ffi.c.go_parser]
-      path = "../../../../library"
-    [ffi.c.kotlin_parser]
-      path = "../../../../library"
-    [ffi.c.swift_parser]
-      path = "../../../../library"
-    [ffi.c.cpp_parser]
-      path = "../../../../library"
-    [ffi.c.csharp_parser]
-      path = "../../../../library"
-    [ffi.c.javascript_parser]
-      path = "../../../../library"
-    [ffi.c.python_parser]
-      path = "../../../../library"
-    [ffi.c.rust_parser]
-      path = "../../../../library"
-    [ffi.c.typescript_parser]
-      path = "../../../../library"
 
 [profile]
   build = {incremental = true, lto = ""}

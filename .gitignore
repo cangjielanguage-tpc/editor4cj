@@ -3,3 +3,10 @@
 .vscode/
 **/cj_res
 **/*.cj.macrocall
+
+.clang-format
+.hvigor/
+.idea/
+**/cjpm.lock
+oh_modules/
+

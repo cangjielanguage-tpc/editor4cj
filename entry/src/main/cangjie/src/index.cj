@@ -3,9 +3,9 @@ from ohos import component.*
 from ohos import state_manage.*
 from ohos import state_macro_manage.*
 from std import collection.*
-import editor_kit.*
-import editor_kit.editorKitUtils.*
-import editor_kit.utils.*
+from editorkit import editor_kit.*
+from editorkit import editor_kit.editorKitUtils.*
+from editorkit import editor_kit.utils.*
 
 @Entry
 @Component
