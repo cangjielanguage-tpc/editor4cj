@@ -9,4 +9,4 @@
 .idea/
 **/cjpm.lock
 oh_modules/
-
+BuildProfile.ets

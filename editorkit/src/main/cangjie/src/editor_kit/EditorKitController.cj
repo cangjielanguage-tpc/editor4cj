@@ -66,13 +66,12 @@ public class EditorKitController {
     // 设置语言和文本内容
     public func setLanguageAndText(language: LANGUAGETYPE, text: String) {
         setPopWindowHidden()
-        if (this.editorKit.isNone()) {
-            return
-        }
-
         this.language = language
         this.text = text
         this.runeArray = this.text.toRuneArray()
+        if (this.editorKit.isNone()) {
+            return
+        }
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
@@ -89,11 +88,11 @@ public class EditorKitController {
     // 设置文本内容
     public func setText(text: String):Unit {
         setPopWindowHidden()
+        this.text = text
+        this.runeArray = this.text.toRuneArray()
         if (this.editorKit.isNone()) {
             return
         }
-        this.text = text
-        this.runeArray = this.text.toRuneArray()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,

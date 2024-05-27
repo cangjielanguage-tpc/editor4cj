@@ -173,9 +173,9 @@ public class EditorKit {
                             }
                             myTimer.cancel()
                         }
-                        timer = Timer(start: 50 * Duration.millisecond, task: { =>
+                        timer = Timer.once(50 * Duration.millisecond) {
                             deleteComplete()
-                        })
+                        }
                     })
                     .onPaste({ event: PasteEvent =>
                         editorKitController.manualPasteProcess(start, end, event)
