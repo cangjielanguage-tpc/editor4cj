@@ -37,13 +37,13 @@ public class AutoCompletePlugin {
         }
     }
 
-    public func autoComplete(valid: Bool, spanValue: String, languageName: String, lineStart: Int64, lineEnd: Int64,
+    public func autoComplete(valid: Bool, runeArray: Array<Char>, languageName: String, lineStart: Int64, lineEnd: Int64,
                              suffix: String, lines: ArrayList<LineInfo>, lineNumber: Int64): HashSet<String> {
         this.onLanguageChanged(languageName)
         var completeLists = HashSet<String>()
 
         // 全量或增量更新lineMap
-        if(lineEnd- lineStart == spanValue.size) {
+        if(lineEnd- lineStart == runeArray.size) {
             provider.processAllLines(lines)
         } else {
             provider.processLine(lineNumber, lines[lineNumber].getValue())

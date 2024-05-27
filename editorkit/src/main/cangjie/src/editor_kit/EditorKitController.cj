@@ -38,6 +38,7 @@ public class EditorKitController {
     private var lineCount = 0
     private var lines: ArrayList<LineInfo> = ArrayList<LineInfo>()
     private var suffix = ""
+    private var runeArray: Array<Char> = Array<Char>()
 
     // 绑定 editorKit
     func bindEditorKit(editorKit: EditorKit) {
@@ -55,9 +56,11 @@ public class EditorKitController {
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
         )
+        this.runeArray = this.text.toRuneArray()
+        calcTextHeight()
+        getTextCompWidth()
+        this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         updateDisplay()
-        this.editorKit.getOrThrow().setValid(this.valid)
-        this.editorKit.getOrThrow().setSuggestionList(this.suggestionList)
     }
 
     // 设置语言和文本内容
@@ -69,6 +72,7 @@ public class EditorKitController {
 
         this.language = language
         this.text = text
+        this.runeArray = this.text.toRuneArray()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
@@ -89,6 +93,7 @@ public class EditorKitController {
             return
         }
         this.text = text
+        this.runeArray = this.text.toRuneArray()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
@@ -129,6 +134,9 @@ public class EditorKitController {
     public func setFontSize(fontSize: Int64): Unit {
         setPopWindowHidden()
         this.fontSize = fontSize
+        calcTextHeight()
+        getTextCompWidth()
+        this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         getLines()
         updateEditorSpanStyle()
     }
@@ -191,10 +199,8 @@ public class EditorKitController {
         var count = 0
         this.lines.clear()
         this.lineHeightArray.clear()
-        calcTextHeight()
         if (array.size == 0) {
             this.lineCount = 1
-            getTextCompWidth()
             this.lines.append(LineInfo(0))
             this.lines[0].setValue("")
             this.lines[0].setLineNo(1)
@@ -202,12 +208,10 @@ public class EditorKitController {
             this.lineHeightArray.append(1)
             getHeight()
             this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
-            this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
             this.editorKit.getOrThrow().setlineHeightArray(this.lineHeightArray)
             return
         }
         this.lineCount = array.size
-        getTextCompWidth()
         for (i in 0..array.size) {
             this.lines.append(LineInfo(count))
             if (array.size == i + 1 ) {
@@ -228,7 +232,6 @@ public class EditorKitController {
         }
         getHeight()
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
-        this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         this.editorKit.getOrThrow().setlineHeightArray(this.lineHeightArray)
     }
 
@@ -286,22 +289,21 @@ public class EditorKitController {
             return
         }
 
-        var lineRange = (0, this.text.toRuneArray().size)
+        var lineRange = (0, this.runeArray.size)
         if (index > -1) {
-            lineRange = getLineInfo(this.text, index)
+            lineRange = getLineInfo(index)
         }
         this.editorKit.getOrThrow().setEditorKitColor(this.theme.backgroundColor, this.theme.gutterColor, this.theme.gutterTextColor, this.theme.gutterDividerColor)
         editor.syntaxHighlight(this.text, convertLanguage(this.language), this.theme, this.fontSize.vp, this.editorKit.getOrThrow().controller, (lineRange[0], lineRange[1]))
     }
 
     // get the start and end position of lines need to be updated.
-    private func getLineInfo(text: String, index: Int32): (Int64, Int64) {
+    private func getLineInfo(index: Int32): (Int64, Int64) {
         var id: Int32 = 0
-        let runeArr = text.toRuneArray()
         var start = 0
-        var end = runeArr.size
+        var end = this.runeArray.size
 
-        for (rune in runeArr) {
+        for (rune in this.runeArray) {
             if (id < index) {
                 if (rune == '\n') {
                     start = Int64(id) + 1
@@ -323,14 +325,14 @@ public class EditorKitController {
             return
         }
 
-        var lineRange = (0, this.text.size)
+        var lineRange = (0, this.runeArray.size)
         var lineNumber = 0
         if (index > -1) {
-            lineRange = getLineInfo(this.text, index)
+            lineRange = getLineInfo(index)
             lineNumber = getLineForIndex()
         }
 
-        let completeLists: HashSet<String> = autoComplete.autoComplete(popup, this.text, convertLanguage(this.language), lineRange[0], lineRange[1], this.suffix, this.lines, lineNumber)
+        let completeLists: HashSet<String> = autoComplete.autoComplete(popup, this.runeArray, convertLanguage(this.language), lineRange[0], lineRange[1], this.suffix, this.lines, lineNumber)
         if (completeLists.size > 0) {
             this.suggestionList = ObservedArrayList<String>(completeLists.toArray())
             this.editorKit.getOrThrow().setPopPosition(calcPopPosition(scrollY))
@@ -367,9 +369,8 @@ public class EditorKitController {
     private func convertCharToByte(charIndex: Int64): Int64 {
         var idx: Int64 = 0   // char index
         var index: Int64 = 0    // byte index
-        let runeArr = this.text.toRuneArray()   // char array
 
-        for (rune in runeArr) {
+        for (rune in this.runeArray) {
             if (idx == charIndex) {
                 return index
             }
@@ -391,7 +392,7 @@ public class EditorKitController {
     // 计算自动补全框出现位置信息
     private func calcPopPosition(scrollY: Float64): (Float64, Float64) {
         let curLine = getLineForIndex()
-        let str = this.text[convertCharToByte(this.lines[curLine].getStart())..convertCharToByte(this.position)]
+        let str = convertArrayToString(this.runeArray[this.lines[curLine].getStart()..this.position])
         let ans = calcTextSize(str)
         var tempHeight = 0.0
         if (curLine > 0) {
@@ -462,7 +463,7 @@ public class EditorKitController {
     }
 
     public func getText(): String {
-        return text
+        return this.text
     }
 
     // 获取全量文本
@@ -486,6 +487,7 @@ public class EditorKitController {
             }
         }
         this.text = curText
+        this.runeArray = this.text.toRuneArray()
     }
 
     func findSuffix(){
@@ -519,16 +521,15 @@ public class EditorKitController {
     private func convertByteToChar(byteIndex: Int64): Int64 {
         var idx: Int64 = 0   // char index
         var index: Int64 = 0    // byte index
-        let runeArr = this.text.toRuneArray()   // char array
 
-        for (rune in runeArr) {
+        for (rune in this.runeArray) {
             if (index == byteIndex) {
                 return idx
             }
             index += rune.toString().size
             idx = idx + 1
         }
-        return runeArr.size
+        return this.runeArray.size
     }
 
     func insertSuggestWord(item: String) {
@@ -603,7 +604,7 @@ public class EditorKitController {
     // 生成新的插入文本以及鼠标位置
     private func excuteIndentation(insertOffset: Int32, insertValue: String): (String, Int32) {
         var start = Int64(insertOffset)
-        let runeArr = this.text.toRuneArray()
+        let runeArr = this.runeArray
         var newIndent: String = ""
         var newCursorPosition = insertOffset
         if (insertValue == "\n") {
@@ -637,7 +638,7 @@ public class EditorKitController {
         var realLine = getLine(line)
         var start = realLine.getStart()
         var i = start
-        let runeArr = this.text.toRuneArray()
+        let runeArr = this.runeArray
         while (i < runeArr.size) {
             if (runeArr[i].toString() != " " || runeArr[i].toString() == "\n") {
                 break
@@ -696,7 +697,7 @@ public class EditorKitController {
 
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
         let curLine = getLineForIndex(pos: cursorOffset)
-        let str = this.text[convertCharToByte(lines[curLine].getStart())..convertCharToByte(Int64(cursorOffset))]
+        let str = convertArrayToString(this.runeArray[lines[curLine].getStart()..Int64(cursorOffset)])
         let ans = calcTextSize(str)
         var caretHeight = 0.0
         if (curLine > 0) {
@@ -707,5 +708,13 @@ public class EditorKitController {
         return (caretHeight, this.spanHeight)
     }
 
+    // Array<Char> -> string
+    private func convertArrayToString(arr: Array<Char>): String {
+        var str = ""
+        for (val in arr) {
+            str += val.toString()
+        }
+        return str
+    }
 
 }

@@ -9,6 +9,7 @@ from ohos import state_manage.*
 from ohos import state_macro_manage.*
 from std import collection.*
 from std import math.*
+from std import sync.*
 from std import time.*
 import editor_kit.widget.*
 import editor_kit.editorKitUtils.*
@@ -54,11 +55,12 @@ public class EditorKit {
     private var insertOffset: Int32 = 0
     private var start: Int32 = 0
     private var end: Int32 = 0
-    private var originTime: Duration = DateTime.now().toUnixTimeStamp()
     private var suffix = ""
     private var scrollY: Float64 = 0.0
     private var popX = 0.0
     private var popY = 0.0
+    private var timer: Option<Timer> = None
+    private var deleteLength: Int32 = 0
 
     // 获取长度是 num，元素为 0 的数组
     private func createArray(num: Int64) {
@@ -156,10 +158,24 @@ public class EditorKit {
                     .aboutToDelete({ value: RichEditorDeleteValue =>
                         editorKitController.setPopWindowHidden()
                         deleteoffset = value.offset
+                        deleteLength = value.length
                         return true
                     })
                     .onDeleteComplete({  =>
-                        deleteComplete()
+                        if (let Some(myTimer) <- timer) {
+                            editorKitController.getFullText()
+                            editorKitController.getLines()
+                            var caretHeight: Float64
+                            var spanHeight: Float64
+                            (caretHeight, spanHeight) = editorKitController.getCaretHeight()
+                            if (caretHeight < scrollY + spanHeight) {
+                                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
+                            }
+                            myTimer.cancel()
+                        }
+                        timer = Timer(start: 50 * Duration.millisecond, task: { =>
+                            deleteComplete()
+                        })
                     })
                     .onPaste({ event: PasteEvent =>
                         editorKitController.manualPasteProcess(start, end, event)
@@ -246,21 +262,6 @@ public class EditorKit {
     }
 
     private func deleteComplete() {
-        var newTime = DateTime.now().toUnixTimeStamp()
-        if (newTime-originTime < 50 * Duration.millisecond) {
-            originTime = newTime
-            editorKitController.getFullText()
-            editorKitController.getLines()
-            var caretHeight: Float64
-            var spanHeight: Float64
-            (caretHeight, spanHeight) = editorKitController.getCaretHeight()
-            if (caretHeight < scrollY + spanHeight) {
-                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
-            }
-            return
-        }
-        originTime = newTime
-
         editorKitController.getFullText()
         editorKitController.getLines()
         editorKitController.updateEditorSpanStyle(index: deleteoffset)
