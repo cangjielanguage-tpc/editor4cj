@@ -11,6 +11,7 @@ import treesitter.*
 
 public class PythonProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PYTHONTOKEN>>()
+    private let leafNodeTypes = ["string", "comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -28,7 +29,8 @@ public class PythonProcessor <: LanguageProcessor {
 
         var tsType = getPythonTokenFromStr(nodeType, nameStr)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
                                     if(pNode.getNodeType().toString() == "function_definition" && nodeType == "identifier") {
                                        tsType = PYTHONTOKEN.FUNCTION
                                     } else if(pNode.getNodeType().toString() == "type" && nodeType == "identifier") {
@@ -40,9 +42,7 @@ public class PythonProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printPythonTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -56,8 +56,9 @@ public class PythonProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -65,7 +66,8 @@ public class PythonProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

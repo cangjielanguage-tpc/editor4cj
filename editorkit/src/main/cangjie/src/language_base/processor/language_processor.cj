@@ -23,7 +23,8 @@ public abstract class LanguageProcessor {
         }
 
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

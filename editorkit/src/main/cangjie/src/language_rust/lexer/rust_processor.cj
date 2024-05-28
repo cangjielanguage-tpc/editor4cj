@@ -11,6 +11,7 @@ import treesitter.*
 
 public class RustProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUSTTOKEN>>()
+    private let leafNodeTypes = ["line_comment", "block_comment", "string_literal", "raw_string_literal"]
 
     public func getTokenList() {
         this.tokenList
@@ -28,7 +29,8 @@ public class RustProcessor <: LanguageProcessor {
 
         var tsType = getRustTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "function_item" && nodeType == "identifier") {
                                         tsType = RUSTTOKEN.FUNCTION
                                     }
@@ -38,9 +40,7 @@ public class RustProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printRustTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -54,9 +54,9 @@ public class RustProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "line_comment" || node.getNodeType().toString() == "block_comment" ||
-                node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "raw_string_literal") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -64,7 +64,8 @@ public class RustProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

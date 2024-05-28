@@ -3,7 +3,7 @@
  */
 package language_cj.lexer
 
-func getCJTokenFromStr(str: String, name: String): CJTOKEN {
+func getCJTokenFromStr(str: String): CJTOKEN {
     let cjTypeStr: String = str
     var token: CJTOKEN = match (cjTypeStr) {
         case "integerLiteral" => CJTOKEN.INT_LITERAL

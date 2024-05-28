@@ -8,6 +8,7 @@ import treesitter.*
 
 public class KotlinProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<KOTLINTOKEN>>()
+    private let leafNodeTypes = ["character_literal", "shebang_line", "multiline_comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -25,7 +26,8 @@ public class KotlinProcessor <: LanguageProcessor {
 
         var tsType = getKotlinTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
                                         tsType = KOTLINTOKEN.FUNCTION
                                     } else if(pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
@@ -37,9 +39,7 @@ public class KotlinProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printKotlinTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -53,9 +53,9 @@ public class KotlinProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
-                node.getNodeType().toString() == "multiline_comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -63,7 +63,8 @@ public class KotlinProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

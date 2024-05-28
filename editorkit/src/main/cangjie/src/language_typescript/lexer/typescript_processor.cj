@@ -11,6 +11,8 @@ import treesitter.*
 
 public class TypescriptProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<TYPESCRIPTTOKEN>>()
+    private let leafNodeTypes = ["string", "predefined_type", "comment"]
+    private let parentTypes = ["call_expression", "function_declaration"]
 
     public func getTokenList() {
         this.tokenList
@@ -28,9 +30,9 @@ public class TypescriptProcessor <: LanguageProcessor {
 
         var tsType = getTypescriptTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "call_expression" && nodeType == "identifier" ||
-                                        pNode.getNodeType().toString() == "function_declaration" && nodeType == "identifier") {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                    if (parentTypes.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = TYPESCRIPTTOKEN.FUNCTION
                                     }
                                 }
@@ -39,9 +41,7 @@ public class TypescriptProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printTypescriptTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -55,9 +55,9 @@ public class TypescriptProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "predefined_type" ||
-                node.getNodeType().toString() == "comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -65,7 +65,8 @@ public class TypescriptProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing() && nodeStart >= start && nodeEnd <= end) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

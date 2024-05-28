@@ -8,6 +8,7 @@ import treesitter.*
 
 public class GoProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<GOTOKEN>>()
+    private let leafNodeTypes = ["interpreted_string_literal", "comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -24,9 +25,11 @@ public class GoProcessor <: LanguageProcessor {
         }
 
         var tsType = getGoTokenFromStr(nodeType)
+
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType.toString() == "identifier") {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "identifier") {
                                         tsType = GOTOKEN.FUNCTION
                                     }
                                 }
@@ -35,9 +38,7 @@ public class GoProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printGoTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -51,8 +52,9 @@ public class GoProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "interpreted_string_literal" || node.getNodeType().toString() == "comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -60,7 +62,8 @@ public class GoProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

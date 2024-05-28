@@ -8,6 +8,7 @@ import treesitter.*
 
 public class JavaProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<JAVATOKEN>>()
+    private let leafNodeTypes = ["string_literal", "block_comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -25,8 +26,9 @@ public class JavaProcessor <: LanguageProcessor {
 
         var tsType = getJavaTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "method_declaration" && nodeType.toString() == "identifier") {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                    if (pNode.getNodeType().toString() == "method_declaration" && nodeType == "identifier") {
                                         tsType = JAVATOKEN.FUNCTION
                                     }
                                 }
@@ -35,9 +37,7 @@ public class JavaProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printJavaTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -51,8 +51,9 @@ public class JavaProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "block_comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -60,7 +61,8 @@ public class JavaProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

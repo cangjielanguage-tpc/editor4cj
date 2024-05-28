@@ -11,6 +11,7 @@ import treesitter.*
 
 public class JavascriptProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<JAVASCRIPTTOKEN>>()
+    private let leafNodeTypes = ["string", "regex", "comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -28,7 +29,8 @@ public class JavascriptProcessor <: LanguageProcessor {
 
         var tsType = getJavascriptTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "identifier") {
                                         tsType = JAVASCRIPTTOKEN.FUNCTION
                                     }
@@ -38,9 +40,7 @@ public class JavascriptProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printJavascriptTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -54,9 +54,9 @@ public class JavascriptProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string" || node.getNodeType().toString() == "regex" ||
-                node.getNodeType().toString() == "comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -64,7 +64,8 @@ public class JavascriptProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

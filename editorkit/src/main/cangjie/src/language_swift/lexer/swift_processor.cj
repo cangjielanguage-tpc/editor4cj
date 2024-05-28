@@ -11,6 +11,7 @@ import treesitter.*
 
 public class SwiftProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<SWIFTTOKEN>>()
+    private let leafNodeTypes = ["line_string_literal", "shebang_line", "comment", "multiline_comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -28,7 +29,8 @@ public class SwiftProcessor <: LanguageProcessor {
 
         var tsType = getSwiftTokenFromStr(nodeType, nameStr)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
                                         tsType = SWIFTTOKEN.FUNCTION
                                     } else if (pNode.getNodeType().toString() == "raw_str_interpolation" && nodeType == ")") {
@@ -42,9 +44,7 @@ public class SwiftProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printSwiftTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -58,9 +58,9 @@ public class SwiftProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "line_string_literal" || node.getNodeType().toString() == "shebang_line" ||
-                node.getNodeType().toString() == "comment" || node.getNodeType().toString() == "multiline_comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -68,7 +68,8 @@ public class SwiftProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

@@ -11,6 +11,7 @@ import treesitter.*
 
 public class CSharpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CSHARPTOKEN>>()
+    private let leafNodeTypes = ["string_literal", "character_literal", "comment"]
 
     public func getTokenList() {
         this.tokenList
@@ -28,15 +29,16 @@ public class CSharpProcessor <: LanguageProcessor {
 
         var tsType = getCSharpTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "if_directive" && nodeType == "if" ||
-                                        pNode.getNodeType().toString() == "else_directive" && nodeType == "else" ||
-                                        pNode.getNodeType().toString() == "elif_directive" && nodeType == "elif") {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                    let isIfProcessor: Bool = pNode.getNodeType().toString() == "if_directive" && nodeType == "if"
+                                    let isElseProcessor: Bool = pNode.getNodeType().toString() == "else_directive" && nodeType == "else"
+                                    let isElifProcessor: Bool = pNode.getNodeType().toString() == "elif_directive" && nodeType == "elif"
+                                    if (isIfProcessor || isElseProcessor || isElifProcessor) {
                                         tsType = CSHARPTOKEN.PREPROCESSOR
                                     } else if (pNode.getNodeType().toString() == "local_function_statement" && nodeType == "identifier") {
                                         tsType = CSHARPTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "array_type" && nodeType == "identifier" ||
-                                               pNode.getNodeType().toString() == "variable_declaration" && nodeType == "identifier") {
+                                    } else if (["array_type", "variable_declaration"].contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CSHARPTOKEN.PREDEFINED_TYPE
                                     }
                                 }
@@ -45,9 +47,7 @@ public class CSharpProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printCSharpTOKEN(tsType)
 
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -61,9 +61,9 @@ public class CSharpProcessor <: LanguageProcessor {
             return
         }
 
-        if (!node.hasError() && !node.isMissing()) {
-            if (node.getNodeType().toString() == "string_literal" || node.getNodeType().toString() == "character_literal" ||
-                node.getNodeType().toString() == "comment") {
+        let nodeIsMissing: Bool = node.isMissing()
+        if (!node.hasError() && !nodeIsMissing) {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -71,7 +71,8 @@ public class CSharpProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

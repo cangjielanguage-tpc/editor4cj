@@ -28,8 +28,9 @@ public class CProcessor <: LanguageProcessor {
 
         var tsType = getCTokenFromStr(nodeType, nameStr)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "function_declarator" && nodeType.toString() == "identifier") {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                    if (pNode.getNodeType().toString() == "function_declarator" && nodeType == "identifier") {
                                         tsType = CTOKEN.FUNCTION
                                     }
                                 }
@@ -37,8 +38,7 @@ public class CProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printCTOKEN(tsType)
-        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
+
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -61,7 +61,8 @@ public class CProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return

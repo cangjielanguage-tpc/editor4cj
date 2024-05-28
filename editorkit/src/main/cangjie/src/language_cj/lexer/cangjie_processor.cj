@@ -11,6 +11,8 @@ import treesitter.*
 
 public class CangjieProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CJTOKEN>>()
+    private let leafNodeTypes = ["character_literal", "shebang_line", "lineStringLiteral", "multiLineStringLiteral", "stringLiteral", "comment"]
+    private let parentTypes = ["macroExpression", "functionDefinition"]
 
     public func getTokenList() {
         this.tokenList
@@ -26,11 +28,11 @@ public class CangjieProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getCJTokenFromStr(nodeType, nameStr)
+        var tsType = getCJTokenFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => if (!pNode.hasError() && !pNode.isMissing()) {
-                                    if (pNode.getNodeType().toString() == "macroExpression" && nodeType.toString() == "identifier" ||
-                                        pNode.getNodeType().toString() == "functionDefinition" && nodeType.toString() == "identifier") {
+            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
+                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                    if (parentTypes.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CJTOKEN.FUNCTION
                                     }
                                 }
@@ -39,8 +41,7 @@ public class CangjieProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        let typeStr = printCJTOKEN(tsType)
-        printTokenUnitInfo(nodeType.toString(), typeStr, startByte, endByte, nameStr)
+
     }
 
     public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
@@ -55,9 +56,7 @@ public class CangjieProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (node.getNodeType().toString() == "character_literal" || node.getNodeType().toString() == "shebang_line" ||
-                node.getNodeType().toString() == "lineStringLiteral" || node.getNodeType().toString() == "multiLineStringLiteral" ||
-                node.getNodeType().toString() == "stringLiteral" || node.getNodeType().toString() == "comment") {
+            if (leafNodeTypes.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }
@@ -65,7 +64,8 @@ public class CangjieProcessor <: LanguageProcessor {
 
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
-            if (!node.hasError() && !node.isMissing()) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
                 pushTokenList(source, node, parent)
             }
             return
