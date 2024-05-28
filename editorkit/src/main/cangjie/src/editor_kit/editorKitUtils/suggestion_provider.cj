@@ -1,19 +1,12 @@
-/**
- * Created on 2024/4/22
- */
-package language_rust
+package editor_kit.editorKitUtils
 
-import language_base.provider.*
-import editor_kit.editorKitUtils.*
 from std import collection.*
 
-public class RustProvider <: SuggestionProvider {
+public class SuggestionProvider {
     private var wordsManager: WordsManager
-    private var languageName: String
 
-    public init(languageName: String) {
+    public init() {
         this.wordsManager = WordsManager()
-        this.languageName = languageName
     }
 
     public func getFilter(suffix:String): HashSet<String> {
