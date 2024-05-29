@@ -135,6 +135,9 @@ public class EditorKitController {
         this.fontSize = fontSize
         calcTextHeight()
         getTextCompWidth()
+        if (this.editorKit.isNone()) {
+            return
+        }
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         getLines()
         updateEditorSpanStyle()
@@ -150,10 +153,10 @@ public class EditorKitController {
     // 设置宽度
     public func setWidth(width: Float64): Unit {
         setPopWindowHidden()
+        this.width = width
         if (this.editorKit.isNone()) {
             return
         }
-        this.width = width
         this.editorKit.getOrThrow().setWidth(this.width)
         getLines()
     }
@@ -161,11 +164,10 @@ public class EditorKitController {
     // 设置高度
     public func setHeight(height: Float64): Unit {
         setPopWindowHidden()
+        this.height = height
         if (this.editorKit.isNone()) {
             return
         }
-
-        this.height = height
         getHeight()
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
