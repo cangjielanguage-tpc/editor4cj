@@ -56,11 +56,14 @@ public class EditorKit {
     private var start: Int32 = 0
     private var end: Int32 = 0
     private var suffix = ""
-    private var scrollY: Float64 = 0.0
+    var scrollY: Float64 = 0.0
     private var popX = 0.0
     private var popY = 0.0
-    private var timer: Option<Timer> = None
+    private let deleteTimer = Box<?Timer>(Option<Timer>.None)
     private var deleteLength: Int32 = 0
+    private let scrollTimer = Box<?Timer>(Option<Timer>.None)
+    private let pasteTimer = Box<?Timer>(Option<Timer>.None)
+    var scrollOffset: Float64 = 0.0
 
     // 获取长度是 num，元素为 0 的数组
     private func createArray(num: Int64) {
@@ -162,23 +165,22 @@ public class EditorKit {
                         return true
                     })
                     .onDeleteComplete({  =>
-                        if (let Some(myTimer) <- timer) {
-                            editorKitController.getFullText()
-                            editorKitController.getLines()
-                            var caretHeight: Float64
-                            var spanHeight: Float64
-                            (caretHeight, spanHeight) = editorKitController.getCaretHeight()
-                            if (caretHeight < scrollY + spanHeight) {
-                                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
-                            }
-                            myTimer.cancel()
+                        if (let Some(curTimer) <- deleteTimer.value) {
+                            curTimer.cancel()
                         }
-                        timer = Timer.once(50 * Duration.millisecond) {
+                        deleteTimer.value = Timer.once(350 * Duration.millisecond) {
                             deleteComplete()
+                            deleteTimer.value = None
                         }
                     })
                     .onPaste({ event: PasteEvent =>
-                        editorKitController.manualPasteProcess(start, end, event)
+                        if (let Some(myTimer) <- pasteTimer.value) {
+                            myTimer.cancel()
+                        }
+                        pasteTimer.value = Timer.once(200 * Duration.millisecond) {
+                            paste()
+                            pasteTimer.value = None
+                        }
                 })
             }
 
@@ -190,6 +192,30 @@ public class EditorKit {
         .onScroll({ offset =>
             editorKitController.setPopWindowHidden()
             scrollY = scroller.currentOffset().yOffset
+
+            // Record the vertical slide offset in which the scroller slides, if offset.yOffset is greater than 0, it will slide down
+            // otherwise, it will slide up.
+            // If offset.yOffset is greater than or equal to 0, the color display area is [scrollY-this.height, scrollY+3*this.height] (<- 1, -> 3)
+            // If offset.yOffset is less than 0, the color display area is [scrollY-2*this.height, scrollY+2*this.height] (<- 3, -> 1)
+            // this.height is the screen height, scrollY is current screen top position
+            if (offset.yOffset != 0.0) {
+                this.scrollOffset = offset.yOffset
+            }
+
+            // Add stabilization to the scroller, swipe more than half of the current screen to trigger the updateEditorSpanStyle function
+            if(let Some(curTimer) <- scrollTimer.value) {
+                curTimer.cancel()
+            }
+
+            scrollTimer.value = Timer.once(50 * Duration.millisecond) {
+                if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0) {
+                    editorKitController.isUpdate = true
+                    editorKitController.updateEditorSpanStyle()
+                    editorKitController.tempScrollY = scrollY
+                    editorKitController.isUpdate = false
+                }
+                scrollTimer.value = None
+            }
         })
     }
 
@@ -231,6 +257,10 @@ public class EditorKit {
         this.suffix = str
     }
 
+    func setScrollTop() {
+        this.scroller.scrollTo(xOffset: 0.px, yOffset: 0.px)
+    }
+
     func setEditorKitColor(backgroundColor: Color, gutterColor: Color, gutterTextColor: Color, gutterDividerColor: Color) {
         this.backgroundColor = backgroundColor
         this.gutterColor = gutterColor
@@ -238,14 +268,16 @@ public class EditorKit {
         this.gutterDividerColor = gutterDividerColor
     }
 
+     private func paste() {
+        editorKitController.getFullText()
+        editorKitController.updateDisplay()
+    }
+
     private func inputComplete(value: RichEditorTextSpanResult) {
         editorKitController.getFullText(spanResult: value)
-        editorKitController.getLines()
+        editorKitController.getLines(idx: Int64(insertOffset))
         editorKitController.setPosition(insertOffset)
         editorKitController.setTempIndex(insertOffset)
-        if (insertValue == "\n") {
-            editorKitController.completeIndentation(insertOffset, insertValue)
-        }
 
         if (value.value != "\n") {
             editorKitController.updateEditorSpanStyle(index: insertOffset)
@@ -263,7 +295,7 @@ public class EditorKit {
 
     private func deleteComplete() {
         editorKitController.getFullText()
-        editorKitController.getLines()
+        editorKitController.getLines(idx: Int64(deleteoffset + 1 - deleteLength))
         editorKitController.updateEditorSpanStyle(index: deleteoffset)
 
         editorKitController.setPosition(deleteoffset - 1)

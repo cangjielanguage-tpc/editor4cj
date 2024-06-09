@@ -1,6 +1,7 @@
 package editor_kit.widget
 
 import language_base.model.*
+import language_base.common.*
 import language_base.*
 import language_c.*
 import language_cj.*
@@ -31,6 +32,9 @@ public class SyntaxHighlightEditText {
     private var task: Future<Unit>
     private var tree: Tree
     private var treeMutex: ReentrantMutex
+    // Tokenlist recording when sliding the screen, bufferMutex is to protect the bufferTokenlist
+    private var bufferTokenlist: ArrayList<SyntaxHighlightResult>
+    private let bufferMutex: ReentrantMutex
 
     public init() {
         this.languageName = "C"
@@ -39,6 +43,8 @@ public class SyntaxHighlightEditText {
         this.task = spawn { => }
         this.tree = Tree()
         this.treeMutex = ReentrantMutex()
+        this.bufferTokenlist = ArrayList<SyntaxHighlightResult>()
+        this.bufferMutex = ReentrantMutex()
     }
 
     private func onLanguageChanged(languageName: String) {
@@ -49,6 +55,9 @@ public class SyntaxHighlightEditText {
                 this.tree.setTree(CPointer<Unit>())
             }
             this.treeMutex.unlock()
+            this.bufferMutex.lock()
+            this.bufferTokenlist.clear()
+            this.bufferMutex.unlock()
             this.language = match(languageName) {
                case "C" => CLanguage(languageName)
                case "Cangjie" => CJLanguage(languageName)
@@ -68,21 +77,32 @@ public class SyntaxHighlightEditText {
         }
     }
 
-    private func updateSyntaxHighlighting(controller: RichEditorController, fontSize: Length, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64)) {
+    private func updateSyntaxHighlighting(controller: RichEditorController, spanValue: String, fontSize: Length, processedHighlightResults: ArrayList<TokenColorInfo>, lineRange: (Int64, Int64), isUpdate: Bool) {
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
         if (lineEnd - lineStart <= 0) {
             return
         }
 
-        controller.updateSpanStyle(
-            start: Int32(lineStart),
-            end: Int32(lineEnd),
-            textStyle: RichEditorTextStyle(
-                fontSize: fontSize,
-                fontColor: themeName.textColor,
+        if (isUpdate) {
+            controller.updateSpanStyle(
+                start: 0,
+                end: Int32(spanValue.toRuneArray().size),
+                textStyle: RichEditorTextStyle(
+                    fontSize: fontSize,
+                    fontColor: themeName.textColor,
+                )
             )
-        )
+        } else {
+            controller.updateSpanStyle(
+                start: Int32(lineStart),
+                end: Int32(lineEnd),
+                textStyle: RichEditorTextStyle(
+                    fontSize: fontSize,
+                    fontColor: themeName.textColor,
+                )
+            )
+        }
 
         for (item in processedHighlightResults) {
             controller.updateSpanStyle(
@@ -113,6 +133,23 @@ public class SyntaxHighlightEditText {
         return true
     }
 
+    // Get tokenlists of intersections with [start, end].
+    private func getIntersectionTokenlist(curBufferTokenlist: ArrayList<SyntaxHighlightResult>, start: Int64, end: Int64): ArrayList<SyntaxHighlightResult> {
+        var intersectionTokenlist = ArrayList<SyntaxHighlightResult>()
+        if (curBufferTokenlist.isEmpty()) {
+            return intersectionTokenlist
+        }
+        var intersectionId = 0
+        while (intersectionId < curBufferTokenlist.size) {
+            if (isIntersection(UInt32(start), UInt32(end), UInt32(curBufferTokenlist[intersectionId].start), UInt32(curBufferTokenlist[intersectionId].end))) {
+                intersectionTokenlist.append(curBufferTokenlist[intersectionId])
+            }
+            intersectionId = intersectionId + 1
+        }
+        intersectionTokenlist
+    }
+
+    // Merge the same tokens
     private func processHighlightResults(spanValue: String, syntaxHighlightResults: ArrayList<SyntaxHighlightResult>): ArrayList<TokenColorInfo> {
     	var tokenColorArr = ArrayList<TokenColorInfo>()
         for(syntaxHighlightResult in syntaxHighlightResults) {
@@ -169,33 +206,53 @@ public class SyntaxHighlightEditText {
         removePlaceholders
     }
 
-    public func syntaxHighlight(spanValue: String, languageName: String, themeName: ColorScheme, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64)) {
+    public func syntaxHighlight(spanValue: String, languageName: String, themeName: ColorScheme, fontSize: Length, controller: RichEditorController, lineRange: (Int64, Int64), isUpdate!: Bool = false) {
         this.task.cancel()
         if (languageName == "Others") {
-            controller.updateSpanStyle(
-                textStyle: RichEditorTextStyle(
-                    fontSize: fontSize,
-                    fontColor: themeName.textColor,
+            launch {
+                controller.updateSpanStyle(
+                    textStyle: RichEditorTextStyle(
+                        fontSize: fontSize,
+                        fontColor: themeName.textColor,
+                    )
                 )
-            )
+            }
             return
         }
         this.onLanguageChanged(languageName)
         this.themeName = themeName
         let lineStart = lineRange[0]
         let lineEnd = lineRange[1]
+        let curText = spanValue.clone()
 
         let newThread = spawn { =>
             try {
-                this.treeMutex.lock()
-                let highlightResults = language.getStyler().execute(spanValue, this.tree, lineStart, lineEnd)
-                this.treeMutex.unlock()
-                let processedResults = processHighlightResults(spanValue, highlightResults)
+                // If isUpdate is true, curBufferTokenlist is existing bufferTokenlist
+                // else, curBufferTokenlist is a new tokenlist that has been fully parsed by tree-sitter
+                // highlightResults is tokenlist that intersect with the highlighted area
+                // processedResults is the tokenlist after the merge
+                var curBufferTokenlist: ArrayList<SyntaxHighlightResult>
+                if (isUpdate) {
+                    this.bufferMutex.lock()
+                    curBufferTokenlist = this.bufferTokenlist.clone()
+                    this.bufferMutex.unlock()
+                } else {
+                    this.treeMutex.lock()
+                    curBufferTokenlist = language.getStyler().execute(curText, this.tree)
+                    this.treeMutex.unlock()
+
+                    this.bufferMutex.lock()
+                    this.bufferTokenlist.clear()
+                    this.bufferTokenlist = curBufferTokenlist
+                    this.bufferMutex.unlock()
+                }
+                let highlightResults = getIntersectionTokenlist(curBufferTokenlist, lineStart, lineEnd)
+                let processedResults = processHighlightResults(curText, highlightResults)
                 let curThread = Thread.currentThread
-                if (!curThread.hasPendingCancellation && highlightResults.size > 0) {
+                if (!curThread.hasPendingCancellation && lineEnd - lineStart > 0) {
                     launch {
                         if (!curThread.hasPendingCancellation) {
-                            updateSyntaxHighlighting(controller, fontSize, processedResults, lineRange)
+                            updateSyntaxHighlighting(controller, curText, fontSize, processedResults, lineRange, isUpdate)
                         }
                     }
                 }

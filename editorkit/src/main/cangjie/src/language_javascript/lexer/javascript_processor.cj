@@ -43,14 +43,8 @@ public class JavascriptProcessor <: LanguageProcessor {
 
     }
 
-    public override func getTokenInfoList(source: String, node: Node, start: UInt32, end: UInt32, parent: Option<Node>): Unit {
+    public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
         if (node.isNull()) {
-            return
-        }
-
-        let nodeStart = node.getStartByte()
-        let nodeEnd = node.getEndByte()
-        if (!isIntersection(start, end, nodeStart, nodeEnd)) {
             return
         }
 
@@ -73,11 +67,11 @@ public class JavascriptProcessor <: LanguageProcessor {
 
         for (i in 0..count) {
             var child: Node = node.getChild(i)
-            getTokenInfoList(source, child, start, end, node)
+            getTokenInfoList(source, child, node)
         }
     }
 
-    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): Unit {
+    public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
             let parser = Parser()
             let language = getLanguageFromStr("Javascript")
@@ -91,7 +85,7 @@ public class JavascriptProcessor <: LanguageProcessor {
             }
             let rootNode: Node = tree.getRootNode()
             this.tokenList.clear()
-            getTokenInfoList(pContent, rootNode, UInt32(lineStart), UInt32(lineEnd), Option<Node>.None)
+            getTokenInfoList(pContent, rootNode, Option<Node>.None)
             oldTree.setTree(tree.clone())
             tree.close()
             parser.close()

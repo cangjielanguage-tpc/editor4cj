@@ -15,10 +15,10 @@ public class PythonStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let PythonProcessor = PythonProcessor()
-        PythonProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
+        PythonProcessor.execute(spansValue, oldTree)
         var lexer = PythonProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

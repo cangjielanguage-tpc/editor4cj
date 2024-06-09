@@ -28,7 +28,7 @@ public class EditorKitController {
     private var textCompHeight = 0.0
     private var valid: Bool = false
     private var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
-    private var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
+    private var lineHeightArray: ArrayList<Int64> = ArrayList<Int64>()
 
     private var spanHeight = 0.0
     private let padLen = 3.0
@@ -39,6 +39,10 @@ public class EditorKitController {
     private var lines: ArrayList<LineInfo> = ArrayList<LineInfo>()
     private var suffix = ""
     private var runeArray: Array<Char> = Array<Char>()
+
+    // 是否滑动
+    var isUpdate = false
+    var tempScrollY = 0.0
 
     // 绑定 editorKit
     func bindEditorKit(editorKit: EditorKit) {
@@ -53,13 +57,20 @@ public class EditorKitController {
             return
         }
 
+        this.isUpdate = false
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
+            options: RichEditorTextSpanOptions(
+                style: RichEditorTextStyle(
+                    fontColor: theme.textColor,
+                )
+            )
         )
         this.runeArray = this.text.toRuneArray()
         calcTextHeight()
         getTextCompWidth()
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
+        updateBGColor()
         updateDisplay()
     }
 
@@ -72,15 +83,23 @@ public class EditorKitController {
         if (this.editorKit.isNone()) {
             return
         }
+        this.editorKit.getOrThrow().scrollOffset = 0.0
+        this.editorKit.getOrThrow().scrollY = 0.0
+        this.editorKit.getOrThrow().setScrollTop()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
+            options: RichEditorTextSpanOptions(
+                style: RichEditorTextStyle(
+                    fontColor: theme.textColor,
+                )
+            )
         )
         updateDisplay()
     }
 
-    private func updateDisplay() {
-        getLines()
+    func updateDisplay(idx!: Int64 = -1) {
+        getLines(idx: idx)
         updateEditorSpanStyle()
         updateAutoComplete()
     }
@@ -120,7 +139,7 @@ public class EditorKitController {
         if (let Some(v) <- offset) {
             this.editorKit.getOrThrow().controller.setCaretOffset(cursorOffset + v)
         }
-        updateDisplay()
+        updateDisplay(idx: cursorOffset)
     }
 
     // 设置缩进长度
@@ -140,13 +159,16 @@ public class EditorKitController {
         }
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         getLines()
+        this.isUpdate = true
         updateEditorSpanStyle()
+        this.isUpdate = false
     }
 
     // 设置主题
     public func setTheme(theme: ColorScheme): Unit {
         setPopWindowHidden()
         this.theme = theme
+        updateBGColor()
         updateEditorSpanStyle()
     }
 
@@ -191,30 +213,33 @@ public class EditorKitController {
 
 
     // 计算当前文本编辑器内文本的行信息（行起始位置，value）
-    func getLines() {
+    func getLines(idx!: Int64  = -1) {
         if (this.editorKit.isNone()) {
             return
         }
 
         var array = text.split("\n")
-        var count = 0
-        this.lines.clear()
-        this.lineHeightArray.clear()
         if (array.size == 0) {
-            this.lineCount = 1
-            this.lines.append(LineInfo(0))
-            this.lines[0].setValue("")
-            this.lines[0].setLineNo(1)
-            this.lines[0].setHeight(this.spanHeight)
-            this.lineHeightArray.append(1)
-            getHeight()
-            this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
-            this.editorKit.getOrThrow().setlineHeightArray(this.lineHeightArray)
+            setEmptyLine()
             return
         }
+        var count = 0
+        var curLine = 0
+        if (idx != -1) {
+            curLine = getLineForIndex(pos: idx)
+            count = this.lines[curLine].getStart()
+            this.lines = this.lines[0..curLine]
+            this.lineHeightArray = this.lineHeightArray[0..curLine]
+        } else {
+            this.lines.clear()
+            this.lineHeightArray.clear()
+        }
         this.lineCount = array.size
-        for (i in 0..array.size) {
+        for (i in curLine..array.size) {
             this.lines.append(LineInfo(count))
+            if (i >= this.lines.size) {
+                return
+            }
             if (array.size == i + 1 ) {
                 this.lines[i].setValue(array[i])
                 count += array[i].toRuneArray().size
@@ -233,7 +258,21 @@ public class EditorKitController {
         }
         getHeight()
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
-        this.editorKit.getOrThrow().setlineHeightArray(this.lineHeightArray)
+        this.editorKit.getOrThrow().setlineHeightArray(ObservedArrayList<Int64>(this.lineHeightArray))
+    }
+
+    private func setEmptyLine() {
+        this.lines.clear()
+        this.lineHeightArray.clear()
+        this.lineCount = 1
+        this.lines.append(LineInfo(0))
+        this.lines[0].setValue("")
+        this.lines[0].setLineNo(1)
+        this.lines[0].setHeight(this.spanHeight)
+        this.lineHeightArray.append(1)
+        getHeight()
+        this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
+        this.editorKit.getOrThrow().setlineHeightArray(ObservedArrayList<Int64>(this.lineHeightArray))
     }
 
     // 计算单行文本高度
@@ -270,7 +309,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.textCompWidth = ceil(convertUnit(Measure.MeasureText(widestNumberContext)))
+        this.textCompWidth = ceil(convertUnit(Measure.MeasureText(widestNumberContext))) + 3.0
     }
 
 
@@ -284,18 +323,35 @@ public class EditorKitController {
         }
     }
 
+    private func updateBGColor(): Unit {
+        if (this.editorKit.isNone()) {
+            return
+        }
+        this.editorKit.getOrThrow().setEditorKitColor(this.theme.backgroundColor, this.theme.gutterColor, this.theme.gutterTextColor, this.theme.gutterDividerColor)
+    }
+
     // 用户输入完成后调用此方法，刷新组件
     func updateEditorSpanStyle(index!: Int32 = -1): Unit {
         if (this.editorKit.isNone()) {
             return
         }
-
-        var lineRange = (0, this.runeArray.size)
-        if (index > -1) {
-            lineRange = getLineInfo(index)
+        var top: Int64
+        var bottom: Int64
+        if (this.editorKit.getOrThrow().scrollOffset >= 0.0) {
+            top = getTopVisible(1.0)
+            bottom= getBottomVisible(3.0)
+        } else {
+            top = getTopVisible(2.0)
+            bottom= getBottomVisible(2.0)
         }
-        this.editorKit.getOrThrow().setEditorKitColor(this.theme.backgroundColor, this.theme.gutterColor, this.theme.gutterTextColor, this.theme.gutterDividerColor)
-        editor.syntaxHighlight(this.text, convertLanguage(this.language), this.theme, this.fontSize.vp, this.editorKit.getOrThrow().controller, (lineRange[0], lineRange[1]))
+
+        var visible = (0, 0)
+        if (bottom == this.lineCount - 1 ) {
+            visible = (lines[top].getStart(), this.runeArray.size)
+        } else {
+            visible = (lines[top].getStart(), lines[bottom+1].getStart())
+        }
+        editor.syntaxHighlight(this.text, convertLanguage(language), this.theme, this.fontSize.vp, this.editorKit.getOrThrow().controller, (visible[0], visible[1]), isUpdate: isUpdate)
     }
 
     // get the start and end position of lines need to be updated.
@@ -352,7 +408,7 @@ public class EditorKitController {
             index = this.position
         }
         var first = 0
-        var last = this.lineCount - 1
+        var last = this.lines.size - 1
         while (first < last) {
             var mid = (first + last) / 2
             if (index < getIndexForIndex(mid)) {
@@ -363,7 +419,12 @@ public class EditorKitController {
                 first = mid + 1
             }
         }
-        return this.lineCount - 1
+        if (this.lines.size - 1 >= 0) {
+            return this.lines.size - 1
+        } else {
+            return 0
+        }
+
     }
 
     // 字符转换字节方法
@@ -383,7 +444,7 @@ public class EditorKitController {
 
     // 获取当前用户输入数据的行号起始位置
     private func getIndexForIndex(line: Int64): Int64 {
-        if (line >= this.lineCount) {
+        if (line >= this.lines.size || line < 0) {
             return -1
         } else {
             return this.lines[line].getStart()
@@ -482,11 +543,6 @@ public class EditorKitController {
                 case IMAGE => ()
             }
         }
-        if (let Some(span) <- spanResult) {
-            if(span.value == "\n" && Int64(span.spanPosition.spanRange[0]) < curText.size) {
-                curText = curText[0..convertCharToByte(Int64(span.spanPosition.spanRange[0]))] + "\n" + curText[convertCharToByte(Int64(span.spanPosition.spanRange[0]))..]
-            }
-        }
         this.text = curText
         this.runeArray = this.text.toRuneArray()
     }
@@ -553,7 +609,7 @@ public class EditorKitController {
             end: tempOffset + Int32(item.size)
         )
         getFullText()
-        getLines()
+        getLines(idx: Int64(tempOffset) - this.suffix.toRuneArray().size)
         updateEditorSpanStyle(index: this.tempIndex)
         updateAutoComplete(index: this.tempIndex)
         this.editorKit.getOrThrow().controller.setCaretOffset(Int64(tempOffset) + item.size - this.suffix.size)
@@ -599,7 +655,7 @@ public class EditorKitController {
         )
         this.editorKit.getOrThrow().controller.setCaretOffset(Int64(newCursorPosition))
         getFullText()
-        getLines()
+        getLines(idx: Int64(insertOffset))
     }
 
     // 生成新的插入文本以及鼠标位置
@@ -657,40 +713,6 @@ public class EditorKitController {
         return LineInfo(0)
     }
 
-    func manualPasteProcess(start: Int32, end: Int32, event: PasteEvent) {
-        setPopWindowHidden()
-        if (this.editorKit.isNone()) {
-            return false
-        }
-
-        event.preventDefault()
-        let systemPasteboard: SystemPasteboard = getSystemPasteboard()
-        let pasteData = systemPasteboard.getData()
-        let count: UIntNative  = pasteData.getRecordCount();
-        var textAll: String = ""
-        for (i in 0..count) {
-            textAll += pasteData.getRecord(Int32(i)).toPlainText()
-        }
-
-        let copy_start = start
-        this.editorKit.getOrThrow().controller.deleteSpans(
-          start: start,
-          end: end
-        )
-
-        this.editorKit.getOrThrow().controller.addTextSpan(
-            value: textAll,
-            options: RichEditorTextSpanOptions(
-                offset: copy_start,
-            )
-
-        )
-
-        getFullText()
-        updateDisplay()
-        this.editorKit.getOrThrow().controller.setCaretOffset(Int64(copy_start))
-    }
-
     func getCaretHeight(): (Float64, Float64) {
         if (this.editorKit.isNone()) {
             return (0.0, this.spanHeight)
@@ -716,6 +738,50 @@ public class EditorKitController {
             str += val.toString()
         }
         return str
+    }
+
+    // 获取当前位置行号
+    private func getLineForVertical(vertical: Float64): Int64 {
+        var high = lineCount - 1
+        var low = 0
+        while (low <= high) {
+            var mid = (high + low) / 2
+            if (lines[mid].getHeight() <= vertical) {
+                low = mid + 1
+            } else {
+                high = mid - 1
+            }
+        }
+        return low
+    }
+
+    // 获取屏幕显示的最上方的行号
+    private func getTopVisible(ratio: Float64): Int64 {
+        var topHeight = this.editorKit.getOrThrow().scrollY - ratio * this.height
+        if (topHeight < 0.0) {
+            topHeight = 0.0
+        }
+        var line = getLineForVertical(topHeight) - 1
+        if (line < 0) {
+            return 0
+        } else if (line >= lineCount){
+            return lineCount - 1
+        } else {
+            return line
+        }
+
+    }
+
+    // 获取屏幕显示的最下方的行号
+    private func getBottomVisible(ratio: Float64): Int64 {
+        var line = getLineForVertical(this.editorKit.getOrThrow().scrollY + ratio * this.height)
+        if (line < 0) {
+            return 0
+        } else if (line >= this.lineCount){
+            return this.lineCount - 1
+        } else {
+            return line
+        }
     }
 
 }

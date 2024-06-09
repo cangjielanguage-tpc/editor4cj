@@ -14,10 +14,10 @@ public class CStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let cProcessor = CProcessor()
-        cProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
+        cProcessor.execute(spansValue, oldTree)
         var lexer = cProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

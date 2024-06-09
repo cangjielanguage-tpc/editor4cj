@@ -15,10 +15,10 @@ public class CppStyler <: LanguageStyler {
         this.languageName = languageName
     }
 
-    public func execute(spansValue: String, oldTree: Tree, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> {
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let CppProcessor = CppProcessor()
-        CppProcessor.execute(spansValue, oldTree, lineStart, lineEnd)
+        CppProcessor.execute(spansValue, oldTree)
         var lexer = CppProcessor.getTokenList()
 
         for (tokenInfo in lexer) {
