@@ -91,6 +91,7 @@ public class EditorKitController {
             value: this.text,
             options: RichEditorTextSpanOptions(
                 style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
                     fontColor: theme.textColor,
                 )
             )
