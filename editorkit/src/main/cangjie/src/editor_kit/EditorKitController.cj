@@ -720,16 +720,9 @@ public class EditorKitController {
         }
 
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
-        let curLine = getLineForIndex(pos: cursorOffset)
-        let str = convertArrayToString(this.runeArray[lines[curLine].getStart()..Int64(cursorOffset)])
+        let str = convertArrayToString(this.runeArray[0..cursorOffset])
         let ans = calcTextSize(str)
-        var caretHeight = 0.0
-        if (curLine > 0) {
-            caretHeight = ans[1] + this.lines[curLine-1].getHeight()
-        } else {
-            caretHeight = ans[1]
-        }
-        return (caretHeight, this.spanHeight)
+        return (ans[1], this.spanHeight)
     }
 
     // Array<Char> -> string

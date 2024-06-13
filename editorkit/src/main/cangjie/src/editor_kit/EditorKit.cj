@@ -63,6 +63,7 @@ public class EditorKit {
     private var deleteLength: Int32 = 0
     private let scrollTimer = Box<?Timer>(Option<Timer>.None)
     private let pasteTimer = Box<?Timer>(Option<Timer>.None)
+    private var isDelete = false
     var scrollOffset: Float64 = 0.0
 
     // 获取长度是 num，元素为 0 的数组
@@ -165,9 +166,17 @@ public class EditorKit {
                         return true
                     })
                     .onDeleteComplete({  =>
+                        isDelete = true
                         if (let Some(curTimer) <- deleteTimer.value) {
+                            var caretHeight: Float64
+                            var spanHeight: Float64
+                            (caretHeight, spanHeight) = editorKitController.getCaretHeight()
+                            if (caretHeight < scrollY + spanHeight) {
+                                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
+                            }
                             curTimer.cancel()
                         }
+
                         deleteTimer.value = Timer.once(350 * Duration.millisecond) {
                             spawn(Main) {
                                 deleteComplete()
@@ -213,7 +222,8 @@ public class EditorKit {
 
             scrollTimer.value = Timer.once(50 * Duration.millisecond) {
                 spawn(Main) {
-                    if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0) {
+                    if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0 && !isDelete) {
+
                         editorKitController.isUpdate = true
                         editorKitController.updateEditorSpanStyle()
                         editorKitController.tempScrollY = scrollY
@@ -300,6 +310,7 @@ public class EditorKit {
     }
 
     private func deleteComplete() {
+        isDelete = false
         editorKitController.getFullText()
         editorKitController.getLines(idx: Int64(deleteoffset + 1 - deleteLength))
         editorKitController.updateEditorSpanStyle(index: deleteoffset)
