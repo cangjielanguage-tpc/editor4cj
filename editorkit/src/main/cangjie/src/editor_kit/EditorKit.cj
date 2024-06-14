@@ -169,8 +169,10 @@ public class EditorKit {
                             curTimer.cancel()
                         }
                         deleteTimer.value = Timer.once(350 * Duration.millisecond) {
-                            deleteComplete()
-                            deleteTimer.value = None
+                            spawn(Main) {
+                                deleteComplete()
+                                deleteTimer.value = None
+                            }
                         }
                     })
                     .onPaste({ event: PasteEvent =>
@@ -178,8 +180,10 @@ public class EditorKit {
                             myTimer.cancel()
                         }
                         pasteTimer.value = Timer.once(200 * Duration.millisecond) {
-                            paste()
-                            pasteTimer.value = None
+                            spawn(Main) {
+                                paste()
+                                pasteTimer.value = None
+                            }
                         }
                 })
             }
@@ -208,13 +212,15 @@ public class EditorKit {
             }
 
             scrollTimer.value = Timer.once(50 * Duration.millisecond) {
-                if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0) {
-                    editorKitController.isUpdate = true
-                    editorKitController.updateEditorSpanStyle()
-                    editorKitController.tempScrollY = scrollY
-                    editorKitController.isUpdate = false
+                spawn(Main) {
+                    if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0) {
+                        editorKitController.isUpdate = true
+                        editorKitController.updateEditorSpanStyle()
+                        editorKitController.tempScrollY = scrollY
+                        editorKitController.isUpdate = false
+                    }
+                    scrollTimer.value = None
                 }
-                scrollTimer.value = None
             }
         })
     }
