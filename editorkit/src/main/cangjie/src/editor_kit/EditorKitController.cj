@@ -529,6 +529,37 @@ public class EditorKitController {
         return this.text
     }
 
+    // tmp function for HDC, it will be deleted
+    func getEscapeText(insertOffsetHDC: Int64): Unit {
+        var curText = StringBuilder()
+        if (insertOffsetHDC < this.runeArray.size) {
+            curText.append(this.runeArray[0..insertOffsetHDC])
+            curText.append("\n")
+            curText.append(this.runeArray[insertOffsetHDC..])
+        } else {
+            curText.append(this.text)
+            curText.append("\n")
+        }
+
+        setPopWindowHidden()
+        this.text = curText.toString()
+        this.runeArray = this.text.toRuneArray()
+        if (this.editorKit.isNone()) {
+            return
+        }
+        this.editorKit.getOrThrow().controller.deleteSpans()
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: this.text,
+            options: RichEditorTextSpanOptions(
+                style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
+                    fontColor: theme.textColor,
+                )
+            )
+        )
+        this.editorKit.getOrThrow().controller.setCaretOffset(insertOffsetHDC)
+    }
+
     // 获取全量文本
     func getFullText(spanResult!: Option<RichEditorTextSpanResult> = None) {
         if (this.editorKit.isNone()) {

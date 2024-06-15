@@ -290,14 +290,16 @@ public class EditorKit {
     }
 
     private func inputComplete(value: RichEditorTextSpanResult) {
-        editorKitController.getFullText(spanResult: value)
+        if (insertValue == "\n") {
+            editorKitController.getEscapeText(Int64(insertOffset))
+        } else {
+            editorKitController.getFullText(spanResult: value)
+        }
         editorKitController.getLines(idx: Int64(insertOffset))
         editorKitController.setPosition(insertOffset)
         editorKitController.setTempIndex(insertOffset)
 
-        if (value.value != "\n") {
-            editorKitController.updateEditorSpanStyle(index: insertOffset)
-        }
+        editorKitController.updateEditorSpanStyle(index: insertOffset)
 
         editorKitController.findSuffix()
         if (suffix != "") {
