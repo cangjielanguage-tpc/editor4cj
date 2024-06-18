@@ -39,6 +39,7 @@ public class EditorKitController {
     private var lines: ArrayList<LineInfo> = ArrayList<LineInfo>()
     private var suffix = ""
     private var runeArray: Array<Char> = Array<Char>()
+    private let timer = Box<?Timer>(Option<Timer>.None)
 
     // 是否滑动
     var isUpdate = false
@@ -153,6 +154,14 @@ public class EditorKitController {
     public func setFontSize(fontSize: Int64): Unit {
         setPopWindowHidden()
         this.fontSize = fontSize
+        this.editorKit.getOrThrow().controller.updateSpanStyle(
+            start: 0,
+            end: Int32(this.runeArray.size),
+            textStyle: RichEditorTextStyle(
+                fontSize: this.fontSize.vp,
+                fontColor: theme.textColor,
+            )
+        )
         calcTextHeight()
         getTextCompWidth()
         if (this.editorKit.isNone()) {
@@ -161,6 +170,14 @@ public class EditorKitController {
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         getLines()
         this.isUpdate = true
+        timer.value = Timer.once(150 * Duration.millisecond) {
+            spawn(Main) {
+                this.editorKit.getOrThrow().flushScrollY()
+                updateEditorSpanStyle()
+                timer.value = None
+                this.isUpdate = false
+            }
+        }
         updateEditorSpanStyle()
         this.isUpdate = false
     }

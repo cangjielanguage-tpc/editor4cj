@@ -64,6 +64,7 @@ public class EditorKit {
     private let scrollTimer = Box<?Timer>(Option<Timer>.None)
     private let pasteTimer = Box<?Timer>(Option<Timer>.None)
     private var isDelete = false
+    private var isPaste = false
     var scrollOffset: Float64 = 0.0
 
     // 获取长度是 num，元素为 0 的数组
@@ -184,12 +185,14 @@ public class EditorKit {
                         }
                     })
                     .onPaste({ event: PasteEvent =>
+                        isPaste = true
                         if (let Some(myTimer) <- pasteTimer.value) {
                             myTimer.cancel()
                         }
                         pasteTimer.value = Timer.once(200 * Duration.millisecond) {
                             spawn(Main) {
                                 paste()
+                                isPaste = false
                                 pasteTimer.value = None
                             }
                         }
@@ -277,6 +280,10 @@ public class EditorKit {
         this.scroller.scrollTo(xOffset: 0.px, yOffset: 0.px)
     }
 
+    func flushScrollY() {
+        scrollY = scroller.currentOffset().yOffset
+    }
+
     func setEditorKitColor(backgroundColor: Color, gutterColor: Color, gutterTextColor: Color, gutterDividerColor: Color) {
         this.backgroundColor = backgroundColor
         this.gutterColor = gutterColor
@@ -302,8 +309,11 @@ public class EditorKit {
         editorKitController.updateEditorSpanStyle(index: insertOffset)
 
         editorKitController.findSuffix()
-        if (suffix != "") {
+        if (suffix != "" && !isPaste) {
             editorKitController.updateAutoComplete(popup: true, index: insertOffset, suffix: suffix, scrollY: scrollY)
+        }
+        if (isPaste) {
+            editorKitController.updateAutoComplete()
         }
         let caretHeight = editorKitController.getCaretHeight()[0]
         if (caretHeight > subHeight + scrollY) {
@@ -321,10 +331,12 @@ public class EditorKit {
         editorKitController.setTempIndex(deleteoffset)
         editorKitController.findSuffix()
 
-        if (suffix != "") {
+        if (suffix != "" && !isPaste) {
             editorKitController.updateAutoComplete(popup: true, index: deleteoffset, suffix: suffix, scrollY: scrollY)
         }
-
+        if (isPaste) {
+            editorKitController.updateAutoComplete()
+        }
         var caretHeight: Float64
         var spanHeight: Float64
         (caretHeight, spanHeight) = editorKitController.getCaretHeight()
