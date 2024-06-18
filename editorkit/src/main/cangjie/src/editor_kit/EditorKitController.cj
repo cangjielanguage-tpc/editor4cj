@@ -178,8 +178,6 @@ public class EditorKitController {
                 this.isUpdate = false
             }
         }
-        updateEditorSpanStyle()
-        this.isUpdate = false
     }
 
     // 设置主题
