@@ -140,8 +140,7 @@ public class EditorKit {
                     })
                     .padding(top: 0.0, left: 3.0, right: 0.0, bottom: 0.0)
                     .width(subWidth - editorKitController.getCompWidth())
-                    .height(textCompHeight)
-                    .backgroundColor(backgroundColor)
+                    .layoutWeight(1)
                     .onReady({ =>
                         editorKitController.initRichEditor()
                     })
@@ -196,6 +195,7 @@ public class EditorKit {
                         }
                 })
             }
+            .backgroundColor(backgroundColor)
 
         }
         .scrollable(ScrollDirection.Vertical)
