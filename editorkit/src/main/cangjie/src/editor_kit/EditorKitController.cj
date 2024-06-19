@@ -154,6 +154,11 @@ public class EditorKitController {
     public func setFontSize(fontSize: Int64): Unit {
         setPopWindowHidden()
         this.fontSize = fontSize
+        calcTextHeight()
+        getTextCompWidth()
+        if (this.editorKit.isNone()) {
+            return
+        }
         this.editorKit.getOrThrow().controller.updateSpanStyle(
             start: 0,
             end: Int32(this.runeArray.size),
@@ -162,11 +167,6 @@ public class EditorKitController {
                 fontColor: theme.textColor,
             )
         )
-        calcTextHeight()
-        getTextCompWidth()
-        if (this.editorKit.isNone()) {
-            return
-        }
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         getLines()
         this.isUpdate = true
