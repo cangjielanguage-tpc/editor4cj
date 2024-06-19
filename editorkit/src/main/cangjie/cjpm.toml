@@ -21,10 +21,6 @@
   path-option = ["${AARCH64_LIBS}", "${AARCH64_MACRO_LIBS}"]
 package-option = {}
 
-[target.x86_64-unknown-windows-gnu.bin-dependencies]
-  path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}"]
-  package-option = {}
-
 [profile]
   build = {incremental = true, lto = ""}
   customized-option = {debug = "-g -Woff all", release = "--fast-math -O2 -Woff all"}
