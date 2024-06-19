@@ -168,12 +168,6 @@ public class EditorKit {
                     .onDeleteComplete({  =>
                         isDelete = true
                         if (let Some(curTimer) <- deleteTimer.value) {
-                            var caretHeight: Float64
-                            var spanHeight: Float64
-                            (caretHeight, spanHeight) = editorKitController.getCaretHeight()
-                            if (caretHeight < scrollY + spanHeight) {
-                                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
-                            }
                             curTimer.cancel()
                         }
 
