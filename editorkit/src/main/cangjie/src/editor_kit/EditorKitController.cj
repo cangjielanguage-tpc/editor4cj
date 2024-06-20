@@ -224,7 +224,8 @@ public class EditorKitController {
         if (this.editorKit.isNone()) {
             return
         }
-        this.editorKit.getOrThrow().setValid(false)
+        this.suggestionList = ObservedArrayList<String>()
+        this.editorKit.getOrThrow().setAutoCompleteInfo(false, this.suggestionList)
     }
 
 
@@ -408,10 +409,9 @@ public class EditorKitController {
         let completeLists: HashSet<String> = autoComplete.autoComplete(popup, this.runeArray, convertLanguage(this.language), lineRange[0], lineRange[1], this.suffix, this.lines, lineNumber)
         if (completeLists.size > 0) {
             this.suggestionList = ObservedArrayList<String>(completeLists.toArray())
-            this.editorKit.getOrThrow().setPopPosition(calcPopPosition(scrollY))
+            let positionInfo: (Float64, Float64) = calcPopPosition(scrollY)
             this.valid = true
-            this.editorKit.getOrThrow().setValid(this.valid)
-            this.editorKit.getOrThrow().setSuggestionList(this.suggestionList)
+            this.editorKit.getOrThrow().setAutoCompleteInfo(this.valid, this.suggestionList, pos: positionInfo)
         }
     }
 
@@ -478,7 +478,7 @@ public class EditorKitController {
         } else {
             tempHeight = ans[1]
         }
-        var popX = calcWidth(str) + getCompWidth() + padLen + 5.0
+        var popX = calcWidth(str) + getCompWidth() + padLen + 10.0
         if (popX > this.width / 2.0 - getCompWidth()) {
             popX = this.width / 2.0
         }

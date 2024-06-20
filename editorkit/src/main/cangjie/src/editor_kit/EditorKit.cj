@@ -57,8 +57,8 @@ public class EditorKit {
     private var end: Int32 = 0
     private var suffix = ""
     var scrollY: Float64 = 0.0
-    private var popX = 0.0
-    private var popY = 0.0
+    @State var popX = 0.0
+    @State var popY = 0.0
     private let deleteTimer = Box<?Timer>(Option<Timer>.None)
     private var deleteLength: Int32 = 0
     private let scrollTimer = Box<?Timer>(Option<Timer>.None)
@@ -248,22 +248,16 @@ public class EditorKit {
         textCompWidth = w + 3.0
     }
 
-    func setValid(v: Bool) {
+    func setAutoCompleteInfo(v: Bool, arr: ObservedArrayList<String>, pos!: (Float64, Float64) = (0.0, 0.0)) {
         valid = v
-    }
-
-    func setSuggestionList(arr: ObservedArrayList<String>) {
         suggestionList.clear()
         suggestionList = arr
+        popX = pos[0]
+        popY = pos[1]
     }
 
     func setlineHeightArray(arr: ObservedArrayList<Int64>) {
         lineHeightArray = arr
-    }
-
-    func setPopPosition(pos: (Float64, Float64)) {
-        popX = pos[0]
-        popY = pos[1]
     }
 
     func setSuffix(str: String) {
@@ -309,9 +303,11 @@ public class EditorKit {
         if (isPaste) {
             editorKitController.updateAutoComplete()
         }
-        let caretHeight = editorKitController.getCaretHeight()[0]
-        if (caretHeight > subHeight + scrollY) {
-            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - subHeight)
+        var caretHeight: Float64
+        var spanHeight: Float64
+        (caretHeight, spanHeight) = editorKitController.getCaretHeight()
+        if (caretHeight > subHeight + scrollY - spanHeight) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - subHeight + spanHeight)
         }
     }
 
