@@ -1,10 +1,11 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+/**
+ * Created on 2024/4/18
+ */
+package editorkit.editor_kit.editorKitUtils
 
-package editor_kit.editorKitUtils
-
-from std import collection.*
-from std import regex.*
-from ohos import base.*
+import std.collection.*
+import std.regex.*
+import ohos.base.*
 
 public class WordsManager {
     // 可以单独字符[a-zA-Z0-9_]，若有连字符-，必须在[a-zA-Z0-9_]内容中间

@@ -1,31 +1,29 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+package editorkit.editor_kit.widget
 
-package editor_kit.widget
-
-import language_base.model.*
-import language_base.common.*
-import language_base.*
-import language_c.*
-import language_cj.*
-import language_go.*
-import language_java.*
-import language_kotlin.*
-import language_swift.*
-import language_python.*
-import language_rust.*
-import language_cpp.*
-import language_csharp.*
-import language_javascript.*
-import language_typescript.*
-import editor_kit.utils.*
-from std import collection.*
-from std import sync.*
-from std import time.*
-from std import core.Future
-from ohos import base.*
-from ohos import component.*
-from ohos import concurrency.*
-import treesitter.*
+import editorkit.language_base.model.*
+import editorkit.language_base.common.*
+import editorkit.language_base.*
+import editorkit.language_c.*
+import editorkit.language_cj.*
+import editorkit.language_go.*
+import editorkit.language_java.*
+import editorkit.language_kotlin.*
+import editorkit.language_swift.*
+import editorkit.language_python.*
+import editorkit.language_rust.*
+import editorkit.language_cpp.*
+import editorkit.language_csharp.*
+import editorkit.language_javascript.*
+import editorkit.language_typescript.*
+import editorkit.editor_kit.utils.*
+import std.collection.*
+import std.sync.*
+import std.time.*
+import std.core.Future
+import ohos.base.*
+import ohos.component.*
+import ohos.concurrency.*
+import editorkit.treesitter.*
 
 public class SyntaxHighlightEditText {
     private var languageName: String
@@ -125,7 +123,7 @@ public class SyntaxHighlightEditText {
 
         var runeArr = spanValue.toRuneArray()
         for (i in Int64(start)..Int64(end)) {
-            if (runeArr[i] == ' ' || runeArr[i] == '\n') {
+            if (runeArr[i].toString() == ' ' || runeArr[i].toString() == '\n') {
                 continue
             } else {
                 return false
@@ -265,7 +263,7 @@ public class SyntaxHighlightEditText {
         this.task = newThread
     }
 
-    ~ init() {
+    ~init() {
     	this.tree.close()
     }
 }

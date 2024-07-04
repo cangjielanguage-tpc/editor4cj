@@ -1,14 +1,12 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+package editorkit.language_kotlin.lexer
 
-package language_kotlin.lexer
-
-from std import collection.*
-import language_base.model.*
-import language_base.styler.*
-import language_base.processor.*
-import treesitter.*
-from ohos import base.*
-from ohos import component.*
+import ohos.base.*
+import ohos.component.*
+import std.collection.*
+import editorkit.language_base.model.*
+import editorkit.language_base.styler.*
+import editorkit.language_base.processor.*
+import editorkit.treesitter.*
 
 public class KotlinStyler <: LanguageStyler {
     private var languageName: String

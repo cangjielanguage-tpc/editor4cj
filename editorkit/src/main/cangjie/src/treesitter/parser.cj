@@ -1,7 +1,7 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
-
-
-package treesitter
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package editorkit.treesitter
 
 public class Parser {
     private let parser: CPointer<Unit>

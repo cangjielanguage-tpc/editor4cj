@@ -1,6 +1,7 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
-
-package language_c.lexer
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package editorkit.language_c.lexer
 
 public enum CTOKEN {
     // Number literals include long, int, float, and double.

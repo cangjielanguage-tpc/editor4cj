@@ -1,6 +1,4 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
-
-package editor_kit.editorKitUtils
+package editorkit.editor_kit.editorKitUtils
 
 /*
  * 记录代码编辑器内文本信息（起始位置，具体内容）

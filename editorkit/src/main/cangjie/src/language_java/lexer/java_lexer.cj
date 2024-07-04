@@ -1,6 +1,4 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
-
-package language_java.lexer
+package editorkit.language_java.lexer
 
 func getJavaTokenFromStr(str: String): JAVATOKEN {
     let javaTypeStr: String = str

@@ -1,7 +1,7 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
-
-
-package language_typescript.lexer
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
+ */
+package editorkit.language_typescript.lexer
 
 func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
     let typescriptTypeStr: String = str
