@@ -1,4 +1,4 @@
-package editor_kit.editorKitUtils
+package editorkit.editor_kit.editorKitUtils
 
 public enum LANGUAGETYPE {
     | C

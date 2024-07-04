@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_cj.lexer
+package editorkit.language_cj.lexer
 
 public enum CJTOKEN {
     // Number literals

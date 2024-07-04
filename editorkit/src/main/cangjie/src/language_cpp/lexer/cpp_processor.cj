@@ -1,13 +1,13 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_cpp.lexer
+package editorkit.language_cpp.lexer
 
-from std import collection.*
-import language_base.processor.*
-import language_base.common.*
-import language_base.model.*
-import treesitter.*
+import std.collection.*
+import editorkit.language_base.processor.*
+import editorkit.language_base.common.*
+import editorkit.language_base.model.*
+import editorkit.treesitter.*
 
 public class CppProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CPPTOKEN>>()

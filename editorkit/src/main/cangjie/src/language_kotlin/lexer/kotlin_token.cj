@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_kotlin.lexer
+package editorkit.language_kotlin.lexer
 
 public enum KOTLINTOKEN {
     // Number literals

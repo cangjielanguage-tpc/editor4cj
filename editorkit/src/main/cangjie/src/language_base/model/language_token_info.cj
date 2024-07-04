@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_base.model
+package editorkit.language_base.model
 
 public struct TokenInfo<T> {
     private let start: UIntNative

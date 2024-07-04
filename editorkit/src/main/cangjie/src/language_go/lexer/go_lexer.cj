@@ -1,4 +1,4 @@
-package language_go.lexer
+package editorkit.language_go.lexer
 
 func getGoTokenFromStr(str: String): GOTOKEN {
     let goTypeStr: String = str

@@ -1,4 +1,4 @@
-package language_java.lexer
+package editorkit.language_java.lexer
 
 func getJavaTokenFromStr(str: String): JAVATOKEN {
     let javaTypeStr: String = str

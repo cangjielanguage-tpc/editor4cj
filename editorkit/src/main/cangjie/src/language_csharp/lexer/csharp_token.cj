@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_csharp.lexer
+package editorkit.language_csharp.lexer
 
 public enum CSHARPTOKEN {
     | NUMBER_LITERAL

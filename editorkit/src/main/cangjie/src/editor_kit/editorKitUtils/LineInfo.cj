@@ -1,4 +1,4 @@
-package editor_kit.editorKitUtils
+package editorkit.editor_kit.editorKitUtils
 
 /*
  * 记录代码编辑器内文本信息（起始位置，具体内容）

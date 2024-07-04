@@ -1,20 +1,13 @@
-package editor_kit
+package editorkit.editor_kit
 
-from ohos import base.*
-from ohos import concurrency.*
-from ohos import component.*
-from ohos import measure.*
-from ohos import pasteboard.*
-from ohos import state_manage.*
-from ohos import state_macro_manage.*
-from std import collection.*
-from std import math.*
-from std import sync.*
-from std import time.*
-import editor_kit.widget.*
-import editor_kit.editorKitUtils.*
-import treesitter.*
-import editor_kit.utils.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import std.collection.*
+import std.math.*
+import std.sync.*
+import std.time.*
 
 @Component
 public class EditorKit {
@@ -219,7 +212,7 @@ public class EditorKit {
 
             scrollTimer.value = Timer.once(50 * Duration.millisecond) {
                 spawn(Main) {
-                    if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0 && !isDelete) {
+                    if (abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0 && !isDelete) {
 
                         editorKitController.isUpdate = true
                         editorKitController.updateEditorSpanStyle()
@@ -285,16 +278,14 @@ public class EditorKit {
     }
 
     private func inputComplete(value: RichEditorTextSpanResult) {
-        if (insertValue == "\n") {
-            editorKitController.getEscapeText(Int64(insertOffset))
-        } else {
-            editorKitController.getFullText(spanResult: value)
-        }
+        editorKitController.getFullText(spanResult: value)
         editorKitController.getLines(idx: Int64(insertOffset))
         editorKitController.setPosition(insertOffset)
         editorKitController.setTempIndex(insertOffset)
 
-        editorKitController.updateEditorSpanStyle(index: insertOffset)
+        if (value.value != "\n") {
+            editorKitController.updateEditorSpanStyle(index: insertOffset)
+        }
 
         editorKitController.findSuffix()
         if (suffix != "" && !isPaste) {

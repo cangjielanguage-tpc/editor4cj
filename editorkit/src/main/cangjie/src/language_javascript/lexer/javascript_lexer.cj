@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_javascript.lexer
+package editorkit.language_javascript.lexer
 
 func getJavascriptTokenFromStr(str: String): JAVASCRIPTTOKEN {
     let javascriptTypeStr: String = str

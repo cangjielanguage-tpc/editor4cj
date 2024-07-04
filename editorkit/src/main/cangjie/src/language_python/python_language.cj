@@ -1,8 +1,8 @@
-package language_python
+package editorkit.language_python
 
-import language_base.*
-import language_base.styler.*
-import language_python.lexer.*
+import editorkit.language_base.*
+import editorkit.language_base.styler.*
+import editorkit.language_python.lexer.*
 
 public class PythonLanguage <: Language {
     private var languageName: String

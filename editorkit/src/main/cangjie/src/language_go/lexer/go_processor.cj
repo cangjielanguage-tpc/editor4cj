@@ -1,10 +1,10 @@
-package language_go.lexer
+package editorkit.language_go.lexer
 
-from std import collection.*
-import language_base.processor.*
-import language_base.common.*
-import language_base.model.*
-import treesitter.*
+import std.collection.*
+import editorkit.language_base.processor.*
+import editorkit.language_base.common.*
+import editorkit.language_base.model.*
+import editorkit.treesitter.*
 
 public class GoProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<GOTOKEN>>()

@@ -1,12 +1,12 @@
-package language_javascript.lexer
+package editorkit.language_javascript.lexer
 
-from std import collection.*
-import language_base.model.*
-import language_base.styler.*
-import language_base.processor.*
-import treesitter.*
-from ohos import base.*
-from ohos import component.*
+import ohos.base.*
+import ohos.component.*
+import std.collection.*
+import editorkit.language_base.model.*
+import editorkit.language_base.styler.*
+import editorkit.language_base.processor.*
+import editorkit.treesitter.*
 
 public class JavascriptStyler <: LanguageStyler {
     private var languageName: String

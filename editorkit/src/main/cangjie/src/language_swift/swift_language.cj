@@ -1,8 +1,8 @@
-package language_swift
+package editorkit.language_swift
 
-import language_base.*
-import language_base.styler.*
-import language_swift.lexer.*
+import editorkit.language_base.*
+import editorkit.language_base.styler.*
+import editorkit.language_swift.lexer.*
 
 public class SwiftLanguage <: Language {
     private var languageName: String

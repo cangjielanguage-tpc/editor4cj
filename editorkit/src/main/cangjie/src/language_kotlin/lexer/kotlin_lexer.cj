@@ -1,4 +1,4 @@
-package language_kotlin.lexer
+package editorkit.language_kotlin.lexer
 
 func getKotlinTokenFromStr(str: String): KOTLINTOKEN {
     let ktTypeStr: String = str

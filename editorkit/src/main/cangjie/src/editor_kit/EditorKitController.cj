@@ -1,7 +1,20 @@
 /**
  * Created on 2024/5/23
  */
-package editor_kit
+package editorkit.editor_kit
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import std.collection.*
+import std.math.*
+import std.sync.*
+import std.time.*
+import ohos.measure.*
+import editorkit.editor_kit.widget.*
+import editorkit.editor_kit.editorKitUtils.*
+import editorkit.editor_kit.utils.*
 
 public class EditorKitController {
 
@@ -38,7 +51,7 @@ public class EditorKitController {
     private var lineCount = 0
     private var lines: ArrayList<LineInfo> = ArrayList<LineInfo>()
     private var suffix = ""
-    private var runeArray: Array<Char> = Array<Char>()
+    private var runeArray: Array<Rune> = Array<Rune>()
     private let timer = Box<?Timer>(Option<Timer>.None)
 
     // 是否滑动
@@ -379,11 +392,11 @@ public class EditorKitController {
 
         for (rune in this.runeArray) {
             if (id < index) {
-                if (rune == '\n') {
+                if (rune.toString() == '\n') {
                     start = Int64(id) + 1
                 }
             } else if (id >= index) {
-                if (rune == '\n') {
+                if (rune.toString() == '\n') {
                     end = Int64(id)
                     break
                 }
@@ -603,7 +616,7 @@ public class EditorKitController {
         var lineArrays = this.lines[getLineForIndex()].getValue().toRuneArray() //按字符拆分
 
         var suffixStart = 0
-        var charList = ArrayList<Char>()
+        var charList = ArrayList<Rune>()
         suffixStart = findTokenStart(this.position, lineArrays)
         for(i in suffixStart..=(this.position - this.lines[getLineForIndex()].getStart())) {
             charList.append(lineArrays[i])
@@ -772,7 +785,7 @@ public class EditorKitController {
     }
 
     // Array<Char> -> string
-    private func convertArrayToString(arr: Array<Char>): String {
+    private func convertArrayToString(arr: Array<Rune>): String {
         var str = ""
         for (val in arr) {
             str += val.toString()

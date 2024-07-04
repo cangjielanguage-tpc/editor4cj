@@ -1,8 +1,8 @@
-package language_rust
+package editorkit.language_rust
 
-import language_base.*
-import language_base.styler.*
-import language_rust.lexer.*
+import editorkit.language_base.*
+import editorkit.language_base.styler.*
+import editorkit.language_rust.lexer.*
 
 public class RustLanguage <: Language {
     private var languageName: String

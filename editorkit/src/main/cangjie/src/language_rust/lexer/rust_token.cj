@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package language_rust.lexer
+package editorkit.language_rust.lexer
 
 public enum RUSTTOKEN {
     | NUMBER_LITERAL

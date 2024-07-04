@@ -1,11 +1,13 @@
-from ohos import base.*
-from ohos import component.*
-from ohos import state_manage.*
-from ohos import state_macro_manage.*
-from std import collection.*
-from editorkit import editor_kit.*
-from editorkit import editor_kit.editorKitUtils.*
-from editorkit import editor_kit.utils.*
+package ohos_app_cangjie_entry
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import std.collection.*
+import editorkit.editor_kit.*
+import editorkit.editor_kit.editorKitUtils.*
+import editorkit.editor_kit.utils.*
 
 @Entry
 @Component

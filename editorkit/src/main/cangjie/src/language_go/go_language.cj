@@ -1,8 +1,8 @@
-package language_go
+package editorkit.language_go
 
-import language_base.*
-import language_base.styler.*
-import language_go.lexer.*
+import editorkit.language_base.*
+import editorkit.language_base.styler.*
+import editorkit.language_go.lexer.*
 
 public class GoLanguage <: Language {
     private var languageName: String
