@@ -1,6 +1,4 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
-
-package language_kotlin.lexer
+package editorkit.language_kotlin.lexer
 
 func getKotlinTokenFromStr(str: String): KOTLINTOKEN {
     let ktTypeStr: String = str

@@ -1,10 +1,8 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+package editorkit.language_kotlin
 
-package language_kotlin
-
-import language_base.*
-import language_base.styler.*
-import language_kotlin.lexer.*
+import editorkit.language_base.*
+import editorkit.language_base.styler.*
+import editorkit.language_kotlin.lexer.*
 
 public class KotlinLanguage <: Language {
     private var languageName: String

@@ -1,10 +1,8 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+package editorkit.language_typescript
 
-package language_typescript
-
-import language_base.*
-import language_base.styler.*
-import language_typescript.lexer.*
+import editorkit.language_base.*
+import editorkit.language_base.styler.*
+import editorkit.language_typescript.lexer.*
 
 public class TypescriptLanguage <: Language {
     private var languageName: String
