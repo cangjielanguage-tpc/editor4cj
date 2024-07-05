@@ -1,13 +1,19 @@
 package editorkit.editor_kit
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
+internal import ohos.base.*
+internal import ohos.concurrency.*
+internal import ohos.component.*
+internal import ohos.measure.*
+internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import std.collection.*
-import std.math.*
-import std.sync.*
-import std.time.*
+internal import std.collection.*
+internal import std.math.*
+internal import std.sync.*
+internal import std.time.*
+internal import editorkit.editor_kit.widget.*
+internal import editorkit.editor_kit.editorKitUtils.*
+internal import editorkit.treesitter.*
+internal import editorkit.editor_kit.utils.*
 
 @Component
 public class EditorKit {

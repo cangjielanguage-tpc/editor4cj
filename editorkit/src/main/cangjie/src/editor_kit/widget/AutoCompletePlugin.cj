@@ -3,8 +3,8 @@
  */
 package editorkit.editor_kit.widget
 
-import std.collection.*
-import editorkit.editor_kit.editorKitUtils.*
+internal import std.collection.*
+internal import editorkit.editor_kit.editorKitUtils.*
 
 public class AutoCompletePlugin {
     private var languageName: String

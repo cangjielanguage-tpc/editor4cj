@@ -1,8 +1,8 @@
 package editorkit.language_java
 
-import editorkit.language_base.*
-import editorkit.language_base.styler.*
-import editorkit.language_java.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_java.lexer.*
 
 public class JavaLanguage <: Language {
     private var languageName: String

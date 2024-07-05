@@ -1,29 +1,29 @@
 package editorkit.editor_kit.widget
 
-import editorkit.language_base.model.*
-import editorkit.language_base.common.*
-import editorkit.language_base.*
-import editorkit.language_c.*
-import editorkit.language_cj.*
-import editorkit.language_go.*
-import editorkit.language_java.*
-import editorkit.language_kotlin.*
-import editorkit.language_swift.*
-import editorkit.language_python.*
-import editorkit.language_rust.*
-import editorkit.language_cpp.*
-import editorkit.language_csharp.*
-import editorkit.language_javascript.*
-import editorkit.language_typescript.*
-import editorkit.editor_kit.utils.*
-import std.collection.*
-import std.sync.*
-import std.time.*
-import std.core.Future
-import ohos.base.*
-import ohos.component.*
-import ohos.concurrency.*
-import editorkit.treesitter.*
+internal import editorkit.language_base.model.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.*
+internal import editorkit.language_c.*
+internal import editorkit.language_cj.*
+internal import editorkit.language_go.*
+internal import editorkit.language_java.*
+internal import editorkit.language_kotlin.*
+internal import editorkit.language_swift.*
+internal import editorkit.language_python.*
+internal import editorkit.language_rust.*
+internal import editorkit.language_cpp.*
+internal import editorkit.language_csharp.*
+internal import editorkit.language_javascript.*
+internal import editorkit.language_typescript.*
+internal import editorkit.editor_kit.utils.*
+internal import std.collection.*
+internal import std.sync.*
+internal import std.time.*
+internal import std.core.Future
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.concurrency.*
+internal import editorkit.treesitter.*
 
 public class SyntaxHighlightEditText {
     private var languageName: String

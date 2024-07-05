@@ -1,12 +1,12 @@
 package editorkit.language_csharp.lexer
 
-import ohos.base.*
-import ohos.component.*
-import std.collection.*
-import editorkit.language_base.model.*
-import editorkit.language_base.styler.*
-import editorkit.language_base.processor.*
-import editorkit.treesitter.*
+internal import std.collection.*
+internal import editorkit.language_base.model.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.treesitter.*
+internal import ohos.base.*
+internal import ohos.component.*
 
 public class CSharpStyler <: LanguageStyler {
     private var languageName: String
