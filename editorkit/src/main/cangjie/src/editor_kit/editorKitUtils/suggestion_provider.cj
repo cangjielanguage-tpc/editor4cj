@@ -1,6 +1,6 @@
 package editorkit.editor_kit.editorKitUtils
 
-import std.collection.*
+internal import std.collection.*
 
 public class SuggestionProvider {
     private var wordsManager: WordsManager

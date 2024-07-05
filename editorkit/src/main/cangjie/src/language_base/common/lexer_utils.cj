@@ -3,8 +3,8 @@
  */
 package editorkit.language_base.common
 
-import std.collection.*
-import editorkit.treesitter.*
+internal import std.collection.*
+internal import editorkit.treesitter.*
 
 public func CJFree(name: CString): Unit {
     unsafe { LibC.free(name) }

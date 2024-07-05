@@ -264,7 +264,7 @@ others"""
         editorKitController.setFontSize(13)
         editorKitController.setTheme(theme)
         editorKitController.setWidth(380.0)
-        editorKitController.setHeight(600.0)
+        editorKitController.setHeight(300.0)
     }
 
     func render() {
@@ -302,7 +302,7 @@ others"""
                     Button("300vp")
                         .shape(ShapeType.Capsule)
                         .stateEffect(true)
-                        .width(120)
+                        .width(90)
                         .height(25)
                         .backgroundColor(0x317aff)
                         .fontSize(16.fp)
@@ -312,7 +312,7 @@ others"""
                     Button("600vp")
                         .shape(ShapeType.Capsule)
                         .stateEffect(true)
-                        .width(120)
+                        .width(90)
                         .height(25)
                         .backgroundColor(0x317aff)
                         .fontSize(16.fp)

@@ -1,8 +1,8 @@
 package editorkit.language_kotlin
 
-import editorkit.language_base.*
-import editorkit.language_base.styler.*
-import editorkit.language_kotlin.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_kotlin.lexer.*
 
 public class KotlinLanguage <: Language {
     private var languageName: String
