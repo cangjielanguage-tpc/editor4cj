@@ -22,7 +22,7 @@ class MyView {
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
     // fontSize 默认 16
-    var fontSize: Int64 = 16
+    var fontSize: Int64 = 13
 
     // theme 默认 DARCULA
     var themeName = "DARCULA"
@@ -189,7 +189,55 @@ public:
 
     }
 };"""
-             case LANGUAGETYPE.OTHERS => return """
+            case LANGUAGETYPE.PHP => """
+class Solution {
+
+    /**
+     * @param Integer[] $nums
+     * @param Integer $target
+     * @return Integer[]
+     */
+    function twoSum($nums, $target) {
+
+    }
+}"""
+            case LANGUAGETYPE.RUBY => """
+# @param {Integer[]} nums
+# @param {Integer} target
+# @return {Integer[]}
+def two_sum(nums, target)
+
+end"""
+            case LANGUAGETYPE.SQL => """
+sql
+sql"""
+            case LANGUAGETYPE.DART => """
+class Solution {
+  List<int> twoSum(List<int> nums, int target) {
+
+  }
+}"""
+            case LANGUAGETYPE.SCALA => """
+object Solution {
+    def twoSum(nums: Array[Int], target: Int): Array[Int] = {
+
+    }
+}"""
+            case LANGUAGETYPE.ERLANG => """
+-spec two_sum(Nums :: [integer()], Target :: integer()) -> [integer()].
+two_sum(Nums, Target) ->
+  ."""
+            case LANGUAGETYPE.ELIXIR => """
+defmodule Solution do
+  @spec two_sum(nums :: [integer], target :: integer) :: [integer]
+  def two_sum(nums, target) do
+
+  end
+end"""
+            case LANGUAGETYPE.LUA => """
+Lua
+Lua"""
+            case LANGUAGETYPE.OTHERS => return """
 others
 others"""
         }
@@ -199,13 +247,24 @@ others"""
 
     // 测试用户输入不同语言，不同字体大小时候响应情况
     let tabLenArray = [2, 4, 8]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN,
+        LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT,
+        LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.PHP, LANGUAGETYPE.RUBY, LANGUAGETYPE.SQL,
+        LANGUAGETYPE.DART, LANGUAGETYPE.SCALA, LANGUAGETYPE.ERLANG, LANGUAGETYPE.ELIXIR, LANGUAGETYPE.LUA, LANGUAGETYPE.OTHERS]
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5, themeName6, themeName7, themeName8, themeName9, themeName10]
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
     let externalKeyboardText = ["{}",".", "#", "+", "<>", "%", "()", "?", "[]", "-", "*", "/"]
 
     protected func onAppear() {
+        editorKitController.setLanguageAndText(LANGUAGETYPE.C, this.text)
+        editorKitController.setText(this.text)
+        editorKitController.insertTextOnCursor("")
+        editorKitController.setTabLen(4)
+        editorKitController.setFontSize(13)
+        editorKitController.setTheme(theme)
+        editorKitController.setWidth(380.0)
+        editorKitController.setHeight(600.0)
     }
 
     func render() {
@@ -235,31 +294,31 @@ others"""
                 }
             }.borderWidth(2.vp)
 
-           Column(){
-               Text("高度")
-                   .fontSize(16)
-                   .backgroundColor(Color.GRAY)
-               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-                       Button("300vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(300.0)
-                           })
-                        Button("600vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(600.0)
-                           })
+            Column(){
+                Text("高度")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    Button("300vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(120)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(300.0)
+                        })
+                    Button("600vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(120)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(600.0)
+                        })
                 }
             }.borderWidth(2.vp)
 

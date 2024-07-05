@@ -14,6 +14,14 @@ public enum LANGUAGETYPE {
     | TYPESCRIPT
     | CSHARP
     | CPP
+    | PHP
+    | RUBY
+    | SQL
+    | DART
+    | SCALA
+    | ERLANG
+    | ELIXIR
+    | LUA
     | OTHERS
 }
 
@@ -32,6 +40,14 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.TYPESCRIPT => "TypeScript"
         case LANGUAGETYPE.CSHARP => "C#"
         case LANGUAGETYPE.CPP => "C++"
+        case LANGUAGETYPE.PHP => "PHP"
+        case LANGUAGETYPE.RUBY => "Ruby"
+        case LANGUAGETYPE.SQL => "SQL"
+        case LANGUAGETYPE.DART => "Dart"
+        case LANGUAGETYPE.SCALA => "Scala"
+        case LANGUAGETYPE.ERLANG => "Erlang"
+        case LANGUAGETYPE.ELIXIR => "Elixir"
+        case LANGUAGETYPE.LUA => "Lua"
         case LANGUAGETYPE.OTHERS => "Others"
     }
 }

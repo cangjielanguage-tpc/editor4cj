@@ -23,7 +23,7 @@ public class EditorKitController {
         private var height!: Float64,
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
-        private var fontSize!: Int64 = 16,
+        private var fontSize!: Int64 = 13,
         private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
         private var tabLen!: Int64 = 4
     ) {}
