@@ -42,6 +42,14 @@ foreign {
     func tree_sitter_tsx(): CPointer<Unit>
     func tree_sitter_rust(): CPointer<Unit>
     func tree_sitter_python(): CPointer<Unit>
+    func tree_sitter_php(): CPointer<Unit>
+    func tree_sitter_ruby(): CPointer<Unit>
+    func tree_sitter_sql(): CPointer<Unit>
+    func tree_sitter_lua(): CPointer<Unit>
+    func tree_sitter_dart(): CPointer<Unit>
+    func tree_sitter_elixir(): CPointer<Unit>
+    func tree_sitter_erlang(): CPointer<Unit>
+    func tree_sitter_scala(): CPointer<Unit>
 }
 
 @C

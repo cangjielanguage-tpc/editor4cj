@@ -15,6 +15,14 @@ internal import editorkit.language_cpp.*
 internal import editorkit.language_csharp.*
 internal import editorkit.language_javascript.*
 internal import editorkit.language_typescript.*
+internal import editorkit.language_php.*
+internal import editorkit.language_ruby.*
+internal import editorkit.language_sql.*
+internal import editorkit.language_lua.*
+internal import editorkit.language_dart.*
+internal import editorkit.language_elixir.*
+internal import editorkit.language_erlang.*
+internal import editorkit.language_scala.*
 internal import editorkit.editor_kit.utils.*
 internal import std.collection.*
 internal import std.sync.*
@@ -72,6 +80,14 @@ public class SyntaxHighlightEditText {
                case "TypeScript" => TypescriptLanguage(languageName)
                case "C#" => CSharpLanguage(languageName)
                case "C++" => CppLanguage(languageName)
+               case "Php" => PhpLanguage(languageName)
+               case "Ruby" => RubyLanguage(languageName)
+               case "Sql" => SqlLanguage(languageName)
+               case "Lua" => LuaLanguage(languageName)
+               case "Dart" => DartLanguage(languageName)
+               case "Elixir" => ElixirLanguage(languageName)
+               case "Erlang" => ErlangLanguage(languageName)
+               case "Scala" => ScalaLanguage(languageName)
                case _ => CLanguage(languageName)
             }
         }

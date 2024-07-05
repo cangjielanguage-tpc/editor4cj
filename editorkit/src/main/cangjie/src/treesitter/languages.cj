@@ -51,4 +51,36 @@ public class Languages {
     public static func Python(): CPointer<Unit> {
         unsafe { tree_sitter_python() }
     }
+
+    public static func Php(): CPointer<Unit> {
+        unsafe { tree_sitter_php() }
+    }
+
+    public static func Ruby(): CPointer<Unit> {
+        unsafe { tree_sitter_ruby() }
+    }
+
+    public static func Sql(): CPointer<Unit> {
+        unsafe { tree_sitter_sql() }
+    }
+
+    public static func Lua(): CPointer<Unit> {
+        unsafe { tree_sitter_lua() }
+    }
+
+    public static func dart(): CPointer<Unit> {
+        unsafe { tree_sitter_dart() }
+    }
+
+    public static func elixir(): CPointer<Unit> {
+        unsafe { tree_sitter_elixir() }
+    }
+
+    public static func erlang(): CPointer<Unit> {
+        unsafe { tree_sitter_erlang() }
+    }
+
+    public static func scala(): CPointer<Unit> {
+        unsafe { tree_sitter_scala() }
+    }
 }
