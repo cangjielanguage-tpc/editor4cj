@@ -3,11 +3,11 @@
  */
 package editorkit.language_csharp.lexer
 
-import std.collection.*
-import editorkit.language_base.processor.*
-import editorkit.language_base.common.*
-import editorkit.language_base.model.*
-import editorkit.treesitter.*
+internal import std.collection.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.model.*
+internal import editorkit.treesitter.*
 
 public class CSharpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CSHARPTOKEN>>()

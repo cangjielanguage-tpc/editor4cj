@@ -3,7 +3,7 @@
  */
 package editorkit.language_c.lexer
 
-import editorkit.language_base.common.*
+internal import editorkit.language_base.common.*
 
 let cFunctionNames = [
     "abort",

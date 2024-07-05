@@ -1,8 +1,8 @@
 package editorkit.language_base.styler
 
-import std.collection.*
-import editorkit.language_base.model.*
-import editorkit.treesitter.*
+internal import std.collection.*
+internal import editorkit.language_base.model.*
+internal import editorkit.treesitter.*
 
 public interface LanguageStyler {
     func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult>

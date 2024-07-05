@@ -3,8 +3,8 @@
  */
 package editorkit.language_base.processor
 
-import editorkit.treesitter.*
-import editorkit.language_base.common.*
+internal import editorkit.treesitter.*
+internal import editorkit.language_base.common.*
 
 public abstract class LanguageProcessor {
 

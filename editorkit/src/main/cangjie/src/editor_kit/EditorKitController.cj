@@ -3,19 +3,6 @@
  */
 package editorkit.editor_kit
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
-import ohos.state_macro_manage.*
-import std.collection.*
-import std.math.*
-import std.sync.*
-import std.time.*
-import ohos.measure.*
-import editorkit.editor_kit.widget.*
-import editorkit.editor_kit.editorKitUtils.*
-import editorkit.editor_kit.utils.*
-
 public class EditorKitController {
 
     public EditorKitController(

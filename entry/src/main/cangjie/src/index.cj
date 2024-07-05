@@ -206,6 +206,14 @@ others"""
     let externalKeyboardText = ["{}",".", "#", "+", "<>", "%", "()", "?", "[]", "-", "*", "/"]
 
     protected func onAppear() {
+        editorKitController.setLanguageAndText(LANGUAGETYPE.C, this.text)
+        editorKitController.setText(this.text)
+        editorKitController.insertTextOnCursor("")
+        editorKitController.setTabLen(4)
+        editorKitController.setFontSize(13)
+        editorKitController.setTheme(theme)
+        editorKitController.setWidth(380.0)
+        editorKitController.setHeight(300.0)
     }
 
     func render() {
@@ -235,31 +243,31 @@ others"""
                 }
             }.borderWidth(2.vp)
 
-           Column(){
-               Text("高度")
-                   .fontSize(16)
-                   .backgroundColor(Color.GRAY)
-               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-                       Button("300vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(300.0)
-                           })
-                        Button("600vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(600.0)
-                           })
+            Column(){
+                Text("高度")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    Button("300vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(90)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(300.0)
+                        })
+                    Button("600vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(90)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(600.0)
+                        })
                 }
             }.borderWidth(2.vp)
 

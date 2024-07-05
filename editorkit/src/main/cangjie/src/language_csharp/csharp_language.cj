@@ -1,8 +1,8 @@
 package editorkit.language_csharp
 
-import editorkit.language_base.*
-import editorkit.language_base.styler.*
-import editorkit.language_csharp.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_csharp.lexer.*
 
 public class CSharpLanguage <: Language {
     private var languageName: String
