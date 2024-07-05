@@ -40,3 +40,12 @@
   python_parser = { path = "../../../third_party" }
   rust_parser = { path = "../../../third_party" }
   typescript_parser = { path = "../../../third_party" }
+  php_parser = { path = "../../../third_party" }
+  ruby_parser = { path = "../../../third_party" }
+  sql_parser = { path = "../../../third_party" }
+  lua_parser = { path = "../../../third_party" }
+  dart_parser = { path = "../../../third_party" }
+  elixir_parser = { path = "../../../third_party" }
+  erlang_parser = { path = "../../../third_party" }
+  scala_parser = { path = "../../../third_party" }
+
