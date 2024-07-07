@@ -126,6 +126,6 @@ public class ElixirStyler <: LanguageStyler {
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
             }
         }
-        return ArrayList<SyntaxHighlightResult>()
+        return syntaxHighlightResults
     }
 }

@@ -68,19 +68,19 @@ public class Languages {
         unsafe { tree_sitter_lua() }
     }
 
-    public static func dart(): CPointer<Unit> {
+    public static func Dart(): CPointer<Unit> {
         unsafe { tree_sitter_dart() }
     }
 
-    public static func elixir(): CPointer<Unit> {
+    public static func Elixir(): CPointer<Unit> {
         unsafe { tree_sitter_elixir() }
     }
 
-    public static func erlang(): CPointer<Unit> {
+    public static func Erlang(): CPointer<Unit> {
         unsafe { tree_sitter_erlang() }
     }
 
-    public static func scala(): CPointer<Unit> {
+    public static func Scala(): CPointer<Unit> {
         unsafe { tree_sitter_scala() }
     }
 }

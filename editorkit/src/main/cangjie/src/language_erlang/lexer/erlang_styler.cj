@@ -131,6 +131,6 @@ public class ErlangStyler <: LanguageStyler {
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
             }
         }
-        return ArrayList<SyntaxHighlightResult>()
+        return syntaxHighlightResults
     }
 }

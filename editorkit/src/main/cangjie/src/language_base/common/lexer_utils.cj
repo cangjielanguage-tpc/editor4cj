@@ -28,10 +28,10 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Ruby" => Languages.Ruby()
         case "Sql" => Languages.Sql()
         case "Lua" => Languages.Lua()
-        case "dart" => Languages.Dart()
-        case "elixir" => Languages.Elixir()
-        case "erlang" => Languages.Erlang()
-        case "scala" => Languages.Scala()
+        case "Dart" => Languages.Dart()
+        case "Elixir" => Languages.Elixir()
+        case "Erlang" => Languages.Erlang()
+        case "Scala" => Languages.Scala()
         case _ => throw Exception()
     }
 }

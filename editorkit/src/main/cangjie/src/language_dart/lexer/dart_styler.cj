@@ -166,6 +166,6 @@ public class DartStyler <: LanguageStyler {
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
             }
         }
-        return ArrayList<SyntaxHighlightResult>()
+        return syntaxHighlightResults
     }
 }
