@@ -29,7 +29,6 @@ public class ScalaProcessor <: LanguageProcessor {
         var tsType = getScalaTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 if (!pNodeIsMissing) {
                                     if (["call_expression", "function_definition"].contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = SCALATOKEN.METHOD
@@ -44,8 +43,6 @@ public class ScalaProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
-        let typeStr = printScalaTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -77,7 +74,6 @@ public class ScalaProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Scala")
             let parser = Parser()
             let language = getLanguageFromStr("Scala")
             parser.setLanguage(language)

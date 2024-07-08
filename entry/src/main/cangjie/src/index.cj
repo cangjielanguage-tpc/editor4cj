@@ -202,7 +202,8 @@ class Solution {
     function twoSum($nums, $target) {
 
     }
-}"""
+}
+?>"""
             case LANGUAGETYPE.RUBY => """
 # @param {Integer[]} nums
 # @param {Integer} target

@@ -30,7 +30,6 @@ public class DartProcessor <: LanguageProcessor {
         var tsType = getDartTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 let isAnnotation: Bool = nodeType == "@" || nodeType == "identifier"
                                 if (!pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "function_signature" && nodeType == "identifier") {
@@ -44,8 +43,6 @@ public class DartProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
-        let typeStr = printDartTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -77,7 +74,6 @@ public class DartProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Dart")
             let parser = Parser()
             let language = getLanguageFromStr("Dart")
             parser.setLanguage(language)

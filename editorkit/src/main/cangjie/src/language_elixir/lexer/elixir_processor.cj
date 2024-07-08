@@ -30,7 +30,6 @@ public class ElixirProcessor <: LanguageProcessor {
         var tsType = getElixirTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 if (!pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "call" && nodeType == "identifier") {
                                         tsType = ELIXIRTOKEN.METHOD
@@ -56,9 +55,7 @@ public class ElixirProcessor <: LanguageProcessor {
 
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-        
-        let typeStr = printElixirTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
+
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -90,7 +87,6 @@ public class ElixirProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Elixir")
             let parser = Parser()
             let language = getLanguageFromStr("Elixir")
             parser.setLanguage(language)
