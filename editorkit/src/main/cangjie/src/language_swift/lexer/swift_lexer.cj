@@ -1,6 +1,5 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
- */
+/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+
 package editorkit.language_swift.lexer
 
 var swiftTypeArr = Array<String>(["Int", "UInt", "Float", "Double", "Bool", "String", "Character", "Optional", "Dictionay", "Set", "Array", "Any", "AnyObject"])
