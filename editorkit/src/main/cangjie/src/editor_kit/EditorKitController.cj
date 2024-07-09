@@ -127,20 +127,68 @@ public class EditorKitController {
             return
         }
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
-        this.editorKit.getOrThrow().controller.addTextSpan(
-            value: str,
-            options: RichEditorTextSpanOptions(
-                offset: Int32(cursorOffset),
-                style: RichEditorTextStyle(
-                    fontSize: this.fontSize.vp,
-                )
-            )
-        )
+        if (str.isAsciiBlank()) {
+            let curLine = getLineForIndex(pos: cursorOffset)
+            let start = this.lines[curLine].getStart()
+            let prefix = convertArrayToString(this.runeArray[start..cursorOffset])
+            var newString = ""
+            if (prefix.isAsciiBlank() && curLine == 0) {
+                newString = " " * (4 - prefix.size % 4)
+            } else if (prefix.isAsciiBlank() && curLine > 0) {
+                var indent = ""
+                let preLineIndentation = getIndentationForLine(curLine - 1)
+                let lang = convertLanguage(this.language) == "Python" || convertLanguage(this.language) == "Python3"
+                let lastValue = getPreLineEnd(this.lines[curLine-1].getStart(), start-1)
+                if (!lang && start > 0 && start <= this.runeArray.size && "{" == lastValue) {
+                    indent = (" " * this.tabLen) + preLineIndentation
+                }
+                if (lang && start > 0 && start <= this.runeArray.size && ":" == lastValue) {
+                    indent = (" " * this.tabLen) + preLineIndentation
+                }
+                if (prefix.size >= indent.size) {
+                    newString = " " * (4 - prefix.size % 4)
+                } else {
+                    newString = " " * (indent.size - prefix.size)
+                }
+            } else {
+                var i = cursorOffset-1
+                var count = 0
+                while (i >= start && i < cursorOffset && this.runeArray[i].toString() == " ") {
+                    count += 1
+                    i--
+                }
+                newString = " " * (4 - count % 4)
+            }
+            this.addSpan(newString, cursorOffset)
+        } else {
+            this.addSpan(str, cursorOffset)
+        }
         getFullText()
         if (let Some(v) <- offset) {
             this.editorKit.getOrThrow().controller.setCaretOffset(cursorOffset + v)
         }
         updateDisplay(idx: cursorOffset)
+    }
+
+    private func addSpan(str: String, offset: Int64) {
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: str,
+            options: RichEditorTextSpanOptions(
+                offset: Int32(offset),
+                style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
+                )
+            )
+        )
+    }
+
+    // get the last character in previous line
+    private func getPreLineEnd(start: Int64, end: Int64) {
+        var i = end-1
+        while (i >= start && i < end && this.runeArray[i].toString() == " ") {
+            i--
+        }
+        return this.runeArray[i].toString()
     }
 
     // 设置缩进长度
