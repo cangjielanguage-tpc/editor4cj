@@ -158,7 +158,7 @@ public class EditorKit {
                         return true
                     })
                     .onIMEInputComplete({ value: RichEditorTextSpanResult =>
-                        inputComplete(value)
+                        inputComplete(value.value)
                     })
                     .aboutToDelete({ value: RichEditorDeleteValue =>
                         editorKitController.setPopWindowHidden()
@@ -285,8 +285,8 @@ public class EditorKit {
         editorKitController.updateDisplay()
     }
 
-    private func inputComplete(value: RichEditorTextSpanResult) {
-        editorKitController.getFullText(spanResult: value)
+    private func inputComplete(value: String) {
+        editorKitController.getFullText()
         editorKitController.getLines(idx: Int64(insertOffset))
         editorKitController.setPosition(insertOffset)
         editorKitController.setTempIndex(insertOffset)
@@ -294,7 +294,7 @@ public class EditorKit {
             editorKitController.completeIndentation(insertOffset, insertValue)
         }
 
-        if (value.value != "\n") {
+        if (value != "\n") {
             editorKitController.updateEditorSpanStyle(index: insertOffset)
         }
 
