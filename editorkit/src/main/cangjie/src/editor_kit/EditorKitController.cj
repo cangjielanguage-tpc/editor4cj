@@ -625,7 +625,7 @@ public class EditorKitController {
     }
 
     // 获取全量文本
-    func getFullText(spanResult!: Option<RichEditorTextSpanResult> = None) {
+    func getFullText() {
         if (this.editorKit.isNone()) {
             return
         }
