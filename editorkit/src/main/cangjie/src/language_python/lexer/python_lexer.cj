@@ -1,6 +1,5 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
- */
+/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+
 package language_python.lexer
 
 let pythonTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short", "signed", "size_t", "unsigned", "void", "wchar_t"])

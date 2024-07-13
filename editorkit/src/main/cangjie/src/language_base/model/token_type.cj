@@ -1,6 +1,5 @@
-/**
- * Created on 2024/1/27
- */
+/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+
 package language_base.model
 
 public enum TokenType {

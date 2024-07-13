@@ -1,3 +1,5 @@
+/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+
 from ohos import base.*
 from ohos import component.*
 from ohos import state_manage.*
