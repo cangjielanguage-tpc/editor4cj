@@ -343,7 +343,7 @@ public class EditorKitController {
 
     // 计算单行文本高度
     private func calcTextHeight() {
-        let context: CJMeasureContext = CJMeasureContext(textContent: "hello",
+        let context: MeasureOptions = MeasureOptions(textContent: "hello",
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -361,7 +361,7 @@ public class EditorKitController {
         }
 
         for (i in 0..10) {
-            let context: CJMeasureContext = CJMeasureContext(textContent: i.toString(),
+            let context: MeasureOptions = MeasureOptions(textContent: i.toString(),
                                                             fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                             fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                             baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -371,7 +371,7 @@ public class EditorKitController {
                 widestNumber = i
             }
         }
-        let widestNumberContext: CJMeasureContext = CJMeasureContext(textContent: widestNumber.toString() * digitCount,
+        let widestNumberContext: MeasureOptions = MeasureOptions(textContent: widestNumber.toString() * digitCount,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -547,7 +547,7 @@ public class EditorKitController {
         if (str == "") {
             return (1, this.spanHeight)
         }
-        let context: CJMeasureContext = CJMeasureContext(textContent: str,
+        let context: MeasureOptions = MeasureOptions(textContent: str,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: (this.width - getCompWidth() - this.padLen).vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -582,7 +582,7 @@ public class EditorKitController {
         if (str == "") {
             return 0.0
         }
-        let context: CJMeasureContext = CJMeasureContext(textContent: str,
+        let context: MeasureOptions = MeasureOptions(textContent: str,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
