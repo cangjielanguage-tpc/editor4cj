@@ -122,6 +122,17 @@ public class SyntaxHighlightEditText {
             )
         }
 
+       if (processedHighlightResults.size > 0) {
+            controller.updateSpanStyle(
+                start: processedHighlightResults[0].getStart(),
+                end: processedHighlightResults[0].getEnd(),
+                textStyle: RichEditorTextStyle(
+                    fontSize: fontSize,
+                    fontColor: processedHighlightResults[0].getColor(),
+                )
+            )
+        }
+
         for (item in processedHighlightResults) {
             controller.updateSpanStyle(
                 start: item.getStart(),
