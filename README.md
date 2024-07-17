@@ -7,7 +7,7 @@
 ## 特性
 
 * 支持代码编辑功能
-* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift、Python、Python3、Rust、JavaScript、TypeScript、C#、C++、PHP、Ruby、SQL、Dart、Scala、Erlang、Elixir、Lua语言
+* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift、Python、Python3、Rust、JavaScript、TypeScript、C#、C++、PHP、Ruby、SQL、Dart、Scala、Erlang、Elixir、Lua、Racket、Objective-C、Objective-C++、Haskell、Bash、HTML、Perl、R语言
 * 支持代码滚动功能
 * 支持行号显示功能
 * 支持自动补全功能
@@ -39,16 +39,32 @@
 │          │  ├─src
 │          │  │  ├─editor_kit                # 支持多语言的代码编辑库，为开发者提供便携代码的界面
 │          │  │  ├─language_base             # 语言词法高亮基类
+│          │  │  ├─language_bash             # Bash语言词法高亮归类
 │          │  │  ├─language_c                # C语言词法高亮归类
 │          │  │  ├─language_cj               # Cangjie语言词法高亮归类
-│          │  │  ├─language_language_cpp     # C++语言词法高亮归类
+│          │  │  ├─language_cpp              # C++语言词法高亮归类
 │          │  │  ├─language_csharp           # C#语言词法高亮归类
+│          │  │  ├─language_dart             # Dart语言词法高亮归类
+│          │  │  ├─language_elixir           # Elixir语言词法高亮归类
+│          │  │  ├─language_erlang           # Erlang语言词法高亮归类
 │          │  │  ├─language_go               # Go语言词法高亮归类
+│          │  │  ├─language_haskell          # Haskell语言词法高亮归类
+│          │  │  ├─language_html             # HTML语言词法高亮归类
 │          │  │  ├─language_java             # Java语言词法高亮归类
-│          │  │  ├─language_javascript       # Javascript语言词法高亮归类
+│          │  │  ├─language_javascript       # JavaScript语言词法高亮归类
 │          │  │  ├─language_kotlin           # Kotlin语言词法高亮归类
+│          │  │  ├─language_lua              # Lua语言词法高亮归类
+│          │  │  ├─language_objectivec       # Objective-C语言词法高亮归类
+│          │  │  ├─language_objectivecpp     # Objective-C++语言词法高亮归类
+│          │  │  ├─language_perl             # Perl语言词法高亮归类
+│          │  │  ├─language_php              # Php语言词法高亮归类
 │          │  │  ├─language_python           # Python语言词法高亮归类
+│          │  │  ├─language_r                # R语言词法高亮归类
+│          │  │  ├─language_racket           # Racket语言词法高亮归类
+│          │  │  ├─language_ruby             # Ruby语言词法高亮归类
 │          │  │  ├─language_rust             # Rust语言词法高亮归类
+│          │  │  ├─language_scala            # Scala语言词法高亮归类
+│          │  │  ├─language_sql              # Sql语言词法高亮归类
 │          │  │  ├─language_swift            # Swift语言词法高亮归类
 │          │  │  ├─language_typescript       # Typescript语言词法高亮归类
 │          │  │  └─treesitter                # 语言词法解析库封装

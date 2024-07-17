@@ -295,6 +295,82 @@ end
 functionTable[1] = "a"
 
 load(functionTable[1].."(testString)")()"""
+            case LANGUAGETYPE.RACKET => return """
+(define/contract (two-sum nums target)
+  (-> (listof exact-integer?) exact-integer? (listof exact-integer?))
+  )"""
+            case LANGUAGETYPE.OBJECTIVEC => return """
+#import <Foundation/Foundation.h>
+
+int main(int argc, char *argv[]) {
+
+    @autoreleasepool {
+        NSLog(@"Hello World!");
+    }
+
+   return 0;
+}"""
+            case LANGUAGETYPE.OBJECTIVECPP => return """
+Objective-C++
+Objective-C++"""
+            case LANGUAGETYPE.HASKELL => return """
+roots :: (Float, Float, Float) -> (Float, Float)
+roots (a,b,c) = (x1, x2) where
+   x1 = e + sqrt d / (2 * a)
+   x2 = e - sqrt d / (2 * a)
+   d = b * b - 4 * a * c
+   e = - b / (2 * a)
+main = do
+   putStrLn "The roots of our Polynomial equation are:"
+   print (roots(1,-8,6))"""
+            case LANGUAGETYPE.BASH => return """
+#!/bin/bash
+
+echo "Enter username"
+read username
+echo "Enter password"
+read password
+
+if [[ ( $username == "admin" && $password == "secret" ) ]]; then
+echo "valid user"
+else
+echo "invalid user"
+fi"""
+            case LANGUAGETYPE.HTML => return """
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+img {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<img src="html5.gif" alt="HTML5 图标" width="128" height="128">
+
+<img src="html5.gif" alt="HTML5 图标" style="width:128px;height:128px;">
+
+</body>
+</html>"""
+            case LANGUAGETYPE.PERL => return """
+#!/usr/bin/perl
+$age = 25;             # An integer assignment
+$name = "John Paul";   # A string
+$salary = 1445.50;     # A floating point
+print "Age = $age\n";
+print "Name = $name\n";
+print "Salary = $salary\n";
+12345678"""
+            case LANGUAGETYPE.R => return """
+table = data.frame(
+    姓名 = c("张三", "李四"),
+    工号 = c("001","002"),
+    月薪 = c(1000, 2000)
+)
+# 获取数据结构
+str(table)"""
             case LANGUAGETYPE.OTHERS => return """
 others
 others"""
@@ -308,7 +384,9 @@ others"""
     let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN,
         LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT,
         LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.PHP, LANGUAGETYPE.RUBY, LANGUAGETYPE.SQL,
-        LANGUAGETYPE.DART, LANGUAGETYPE.SCALA, LANGUAGETYPE.ERLANG, LANGUAGETYPE.ELIXIR, LANGUAGETYPE.LUA, LANGUAGETYPE.OTHERS]
+        LANGUAGETYPE.DART, LANGUAGETYPE.SCALA, LANGUAGETYPE.ERLANG, LANGUAGETYPE.ELIXIR, LANGUAGETYPE.LUA, LANGUAGETYPE.RACKET,
+        LANGUAGETYPE.OBJECTIVEC, LANGUAGETYPE.OBJECTIVECPP, LANGUAGETYPE.HASKELL, LANGUAGETYPE.BASH, LANGUAGETYPE.HTML,
+        LANGUAGETYPE.PERL, LANGUAGETYPE.R, LANGUAGETYPE.OTHERS]
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5, themeName6, themeName7, themeName8, themeName9, themeName10]
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]

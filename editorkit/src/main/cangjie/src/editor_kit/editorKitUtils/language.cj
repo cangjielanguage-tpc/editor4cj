@@ -24,6 +24,14 @@ public enum LANGUAGETYPE {
     | ERLANG
     | ELIXIR
     | LUA
+    | RACKET
+    | OBJECTIVEC
+    | OBJECTIVECPP
+    | HASKELL
+    | BASH
+    | HTML
+    | PERL
+    | R
     | OTHERS
 }
 
@@ -50,6 +58,14 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.ERLANG => "Erlang"
         case LANGUAGETYPE.ELIXIR => "Elixir"
         case LANGUAGETYPE.LUA => "Lua"
+        case LANGUAGETYPE.RACKET => "Racket"
+        case LANGUAGETYPE.OBJECTIVEC => "Objectivec"
+        case LANGUAGETYPE.OBJECTIVECPP => "Objectivecpp"
+        case LANGUAGETYPE.HASKELL => "Haskell"
+        case LANGUAGETYPE.BASH => "Bash"
+        case LANGUAGETYPE.HTML => "html"
+        case LANGUAGETYPE.PERL => "Perl"
+        case LANGUAGETYPE.R => "r"
         case LANGUAGETYPE.OTHERS => "Others"
     }
 }
