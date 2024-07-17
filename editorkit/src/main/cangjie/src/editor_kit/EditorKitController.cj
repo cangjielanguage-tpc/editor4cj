@@ -39,6 +39,7 @@ public class EditorKitController {
     private var suffix = ""
     private var runeArray: Array<Rune> = Array<Rune>()
     private let timer = Box<?Timer>(Option<Timer>.None)
+    private var constraintWidth: Float64 = 0.0
 
     // 是否滑动
     var isUpdate = false
@@ -130,7 +131,7 @@ public class EditorKitController {
         if (str.isAsciiBlank()) {
             let curLine = getLineForIndex(pos: cursorOffset)
             let start = this.lines[curLine].getStart()
-            let prefix = convertArrayToString(this.runeArray[start..cursorOffset])
+            let prefix = String(this.runeArray[start..cursorOffset])
             var newString = ""
             if (prefix.isAsciiBlank() && curLine == 0) {
                 newString = " " * (4 - prefix.size % 4)
@@ -301,6 +302,7 @@ public class EditorKitController {
         this.lineCount = array.size
         getTextCompWidth()
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         for (i in curLine..array.size) {
             this.lines.append(LineInfo(count))
             if (i >= this.lines.size) {
@@ -519,7 +521,8 @@ public class EditorKitController {
     // 计算自动补全框出现位置信息
     private func calcPopPosition(scrollY: Float64): (Float64, Float64) {
         let curLine = getLineForIndex()
-        let str = convertArrayToString(this.runeArray[this.lines[curLine].getStart()..this.position])
+        let str = String(this.runeArray[this.lines[curLine].getStart()..this.position])
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         let ans = calcTextSize(str)
         var tempHeight = 0.0
         if (curLine > 0) {
@@ -548,7 +551,7 @@ public class EditorKitController {
             return (1, this.spanHeight)
         }
         let context: MeasureOptions = MeasureOptions(textContent: str,
-                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (this.width - getCompWidth() - this.padLen).vp,
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: this.constraintWidth.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
         let contextHeight = convertUnit(Measure.MeasureTextSize(context).height)
@@ -815,18 +818,10 @@ public class EditorKitController {
         }
 
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
-        let str = convertArrayToString(this.runeArray[0..cursorOffset])
+        let str = String(this.runeArray[0..cursorOffset])
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         let ans = calcTextSize(str)
         return (ans[1], this.spanHeight)
-    }
-
-    // Array<Char> -> string
-    private func convertArrayToString(arr: Array<Rune>): String {
-        var str = ""
-        for (val in arr) {
-            str += val.toString()
-        }
-        return str
     }
 
     // 获取当前位置行号
