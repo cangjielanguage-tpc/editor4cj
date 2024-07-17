@@ -218,7 +218,7 @@ others"""
         editorKitController.setHeight(300.0)
     }
 
-    func render() {
+    func build() {
         Column() {
             // 调用editorKit组件，并给属性赋初始值。
             EditorKit(
