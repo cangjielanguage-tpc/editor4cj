@@ -82,4 +82,24 @@ public class Languages {
     public static func Scala(): CPointer<Unit> {
         unsafe { tree_sitter_scala() }
     }
+
+    public static func Html(): CPointer<Unit> {
+        unsafe { tree_sitter_html() }
+    }
+
+    public static func Bash(): CPointer<Unit> {
+        unsafe { tree_sitter_bash() }
+    }
+
+    public static func Racket(): CPointer<Unit> {
+        unsafe { tree_sitter_racket() }
+    }
+
+    public static func Objc(): CPointer<Unit> {
+        unsafe { tree_sitter_objc() }
+    }
+
+    public static func Objcpp(): CPointer<Unit> {
+        unsafe { tree_sitter_objcpp() }
+    }
 }

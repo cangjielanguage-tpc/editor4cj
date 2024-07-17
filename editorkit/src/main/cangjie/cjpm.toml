@@ -48,4 +48,9 @@
   elixir_parser = { path = "../../../third_party" }
   erlang_parser = { path = "../../../third_party" }
   scala_parser = { path = "../../../third_party" }
+  html_parser = { path = "../../../third_party" }
+  racket_parser = { path = "../../../third_party" }
+  objc_parser = { path = "../../../third_party" }
+  objcpp_parser = { path = "../../../third_party" }
+  bash_parser = { path = "../../../third_party" }
 

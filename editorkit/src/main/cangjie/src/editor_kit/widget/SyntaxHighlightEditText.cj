@@ -25,6 +25,11 @@ internal import editorkit.language_dart.*
 internal import editorkit.language_elixir.*
 internal import editorkit.language_erlang.*
 internal import editorkit.language_scala.*
+internal import editorkit.language_html.*
+internal import editorkit.language_bash.*
+internal import editorkit.language_racket.*
+internal import editorkit.language_objc.*
+internal import editorkit.language_objcpp.*
 internal import editorkit.editor_kit.utils.*
 internal import std.collection.*
 internal import std.sync.*
@@ -90,6 +95,11 @@ public class SyntaxHighlightEditText {
                case "Elixir" => ElixirLanguage(languageName)
                case "Erlang" => ErlangLanguage(languageName)
                case "Scala" => ScalaLanguage(languageName)
+               case "Html" => HtmlLanguage(languageName)
+               case "Bash" => BashLanguage(languageName)
+               case "Racket" => RacketLanguage(languageName)
+               case "Objc" => ObjcLanguage(languageName)
+               case "Objcpp" => ObjcppLanguage(languageName)
                case _ => CLanguage(languageName)
             }
         }

@@ -49,6 +49,11 @@ foreign {
     func tree_sitter_elixir(): CPointer<Unit>
     func tree_sitter_erlang(): CPointer<Unit>
     func tree_sitter_scala(): CPointer<Unit>
+    func tree_sitter_html(): CPointer<Unit>
+    func tree_sitter_racket(): CPointer<Unit>
+    func tree_sitter_bash(): CPointer<Unit>
+    func tree_sitter_objc(): CPointer<Unit>
+    func tree_sitter_objcpp(): CPointer<Unit>
 }
 
 @C

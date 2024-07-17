@@ -31,6 +31,11 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Elixir" => Languages.Elixir()
         case "Erlang" => Languages.Erlang()
         case "Scala" => Languages.Scala()
+        case "Html" => Languages.Html()
+        case "Bash" => Languages.Bash()
+        case "Racket" => Languages.Racket()
+        case "Objc" => Languages.Objc()
+        case "Objcpp" => Languages.Objcpp()
         case _ => throw Exception()
     }
 }
