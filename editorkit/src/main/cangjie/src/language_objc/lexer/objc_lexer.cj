@@ -2,7 +2,7 @@
 
 package editorkit.language_objc.lexer
 
-internal import language_base.common.*
+internal import editorkit.language_base.common.*
 
 let objcTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
 "signed", "size_t", "unsigned", "void", "wchar_t", "@protocol", "@end", "@class", "@interface", "@property",

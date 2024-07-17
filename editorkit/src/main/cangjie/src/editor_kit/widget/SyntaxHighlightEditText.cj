@@ -98,8 +98,8 @@ public class SyntaxHighlightEditText {
                case "Html" => HtmlLanguage(languageName)
                case "Bash" => BashLanguage(languageName)
                case "Racket" => RacketLanguage(languageName)
-               case "Objc" => ObjcLanguage(languageName)
-               case "Objcpp" => ObjcppLanguage(languageName)
+               case "Objc" => ObjCLanguage(languageName)
+               case "Objcpp" => ObjCppLanguage(languageName)
                case _ => CLanguage(languageName)
             }
         }

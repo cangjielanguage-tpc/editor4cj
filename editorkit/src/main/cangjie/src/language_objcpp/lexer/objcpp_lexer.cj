@@ -2,7 +2,7 @@
 
 package editorkit.language_objcpp.lexer
 
-internal import language_base.common.*
+internal import editorkit.language_base.common.*
 
 let objcppTypeArr = Array<String>(["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "signed", "unsigned", "long", "short", "@defs", 
 "@protocol", "@class", "@interface", "@end", "private", "public", "protected", "package", "@property", "NS_AVAILABLE", "NS_AVAILABLE_IOS", "API_AVAILABLE", 

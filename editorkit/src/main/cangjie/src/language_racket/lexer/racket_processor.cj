@@ -3,10 +3,10 @@
 package editorkit.language_racket.lexer
 
 internal import std.collection.*
-internal import language_base.processor.*
-internal import language_base.common.*
-internal import language_base.model.*
-internal import treesitter.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.model.*
+internal import editorkit.treesitter.*
 
 public class RacketProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RACKETTOKEN>>()
@@ -115,11 +115,6 @@ public class RacketProcessor <: LanguageProcessor {
             this.tokenList.clear()
             getTokenInfoList(pContent, rootNode, Option<Node>.None)
             oldTree.setTree(tree.clone())
-            // for (i in this.tokenList) {
-            //     let typeStr = printRacketTOKEN(i.getTsType())
-            //     printTokenUnitInfo(typeStr, typeStr, i.getStart(), i.getEnd(), i.getName())
-            // }
-            rootNode.toString()
             tree.close()
             parser.close()
         } catch (e: Exception) {

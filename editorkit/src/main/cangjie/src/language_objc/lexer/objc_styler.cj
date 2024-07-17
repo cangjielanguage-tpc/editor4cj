@@ -3,9 +3,9 @@
 package editorkit.language_objc.lexer
 
 internal import std.collection.*
-internal import language_base.model.*
-internal import language_base.styler.*
-internal import treesitter.*
+internal import editorkit.language_base.model.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.treesitter.*
 
 public class ObjCStyler <: LanguageStyler {
     private var languageName: String
@@ -58,7 +58,7 @@ public class ObjCStyler <: LanguageStyler {
                     | OBJCTOKEN.SYNCCHRONIZED
                     | OBJCTOKEN.IMPORT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)
-                case OBJCTOKEN.PRIMITIVE
+                case OBJCTOKEN.PRIMITIVE_TYPE
                      | OBJCTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCTOKEN.PLATFORM_VERSION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TAG, tokenInfo.getStart(), tokenInfo.getEnd())
@@ -123,6 +123,7 @@ public class ObjCStyler <: LanguageStyler {
                      | OBJCTOKEN.SEMICOLON
                      | OBJCTOKEN.COMMA
                      | OBJCTOKEN.DOT
+                     | OBJCTOKEN.WHITESPACE
                      | OBJCTOKEN.BAD_CHARACTER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.DEFAULT, tokenInfo.getStart(), tokenInfo.getEnd())
                                                 syntaxHighlightResults.append(syntaxHighlightResult)
             }

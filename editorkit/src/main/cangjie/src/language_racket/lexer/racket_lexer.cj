@@ -2,7 +2,7 @@
 
 package editorkit.language_racket.lexer
 
-internal import language_base.common.*
+internal import editorkit.language_base.common.*
 
 let racketKeyArray = ["define", "struct", "lambda", "define-syntax"]
 let racketSpecificArray = ["+", "=", "`", "#'", "#`", "#,", "box", "list", "vector", "quasiquote", "unquote", "unsyntax", "unquote-splicing", "unsyntax-splicing"]

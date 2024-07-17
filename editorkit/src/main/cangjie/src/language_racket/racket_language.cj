@@ -2,9 +2,9 @@
 
 package editorkit.language_racket
 
-internal import language_base.*
-internal import language_base.styler.*
-internal import language_racket.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_racket.lexer.*
 
 public class RacketLanguage <: Language {
     private var languageName: String

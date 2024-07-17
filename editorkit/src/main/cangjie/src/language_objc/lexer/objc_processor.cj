@@ -3,10 +3,10 @@
 package editorkit.language_objc.lexer
 
 internal import std.collection.*
-internal import language_base.processor.*
-internal import language_base.common.*
-internal import language_base.model.*
-internal import treesitter.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.model.*
+internal import editorkit.treesitter.*
 
 public class ObjCProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<OBJCTOKEN>>()

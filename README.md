@@ -54,8 +54,8 @@
 │          │  │  ├─language_javascript       # JavaScript语言词法高亮归类
 │          │  │  ├─language_kotlin           # Kotlin语言词法高亮归类
 │          │  │  ├─language_lua              # Lua语言词法高亮归类
-│          │  │  ├─language_objectivec       # Objective-C语言词法高亮归类
-│          │  │  ├─language_objectivecpp     # Objective-C++语言词法高亮归类
+│          │  │  ├─language_objc             # Objective-C语言词法高亮归类
+│          │  │  ├─language_objcpp           # Objective-C++语言词法高亮归类
 │          │  │  ├─language_perl             # Perl语言词法高亮归类
 │          │  │  ├─language_php              # Php语言词法高亮归类
 │          │  │  ├─language_python           # Python语言词法高亮归类

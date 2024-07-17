@@ -2,11 +2,11 @@
 
 package editorkit.language_base.model
 
-public struct TokenInfo<T> {
+public class TokenInfo<T> {
     private let start: UIntNative
     private let end: UIntNative
     private let name: String
-    private let tsType: T
+    private var tsType: T
 
     public init(start: UIntNative, end: UIntNative, name: String, tsType: T) {
         this.start = start
@@ -29,5 +29,9 @@ public struct TokenInfo<T> {
 
     public func getName(): String {
         this.name.toString()
+    }
+
+    public func setTsType(tsType: T) {
+        this.tsType = tsType
     }
 }
