@@ -147,7 +147,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
 
    var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text)
 
-    func render() {
+    func build() {
         Column() {
             EditorKit(
                 editorKitController: editorKitController,

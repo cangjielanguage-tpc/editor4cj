@@ -77,7 +77,7 @@ public class EditorKit {
         editorKitController.bindEditorKit(this)
     }
 
-    public func render() {
+    public func build() {
         Scroll(this.scroller) {
             Flex(FlexParams(alignItems: ItemAlign.Start)) {
                 if (valid) {
@@ -109,7 +109,7 @@ public class EditorKit {
                         .chainAnimation(false)
                         .editMode(false)
                 }
-                Text("") {
+                Text() {
                     ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Span("${idx + 1}\n")
                             .fontColor(gutterTextColor)
