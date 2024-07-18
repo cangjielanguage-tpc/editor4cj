@@ -81,7 +81,7 @@ func getBashTokenFromStr(str: String, name: String): BASHTOKEN {
         case "." => BASHTOKEN.WHITESPACE
         case "@" => BASHTOKEN.AT
         case "comment" => BASHTOKEN.COMMENT
-        case "string_content" | "raw_string" => BASHTOKEN.QUOTED_STRING
+        case "string_content" | "raw_string" | "\"" => BASHTOKEN.QUOTED_STRING
         case "variable_name" | "simple_expansion" | "word" => BASHTOKEN.IDENTIFIER
         case _ => BASHTOKEN.BAD_CHARACTER
     }
