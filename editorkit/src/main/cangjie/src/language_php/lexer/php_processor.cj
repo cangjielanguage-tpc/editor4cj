@@ -10,7 +10,8 @@ internal import editorkit.treesitter.*
 
 public class PhpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PHPTOKEN>>()
-    private var methodList = ["function_call_expression", "method_declaration", "qualified_name"]
+    private var methodList = ["function_call_expression", "method_declaration","function_definition",  "qualified_name"]
+    private var leafNodeList = ["comment", "variable_name"]
 
     public func getTokenList() {
         this.tokenList
@@ -47,7 +48,7 @@ public class PhpProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (node.getNodeType().toString() == "comment") {
+            if (leafNodeList.contains(node.getNodeType().toString())) {
                 pushTokenList(source, node, parent)
                 return
             }

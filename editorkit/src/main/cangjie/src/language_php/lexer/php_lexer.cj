@@ -6,7 +6,7 @@ func getPhpTOKENFromStr(str: String): PHPTOKEN {
     let phpTypeStr: String = str
 
     var token: PHPTOKEN = match (phpTypeStr) {
-        case "literal" => PHPTOKEN.NUMBER_LITERAL
+        case "literal" | "integer" | "float"=> PHPTOKEN.NUMBER_LITERAL
         case "php_tag" => PHPTOKEN.PHP_TAG
         case "abstract" => PHPTOKEN.ABSTRACT
         case "as" => PHPTOKEN.AS
@@ -71,7 +71,7 @@ func getPhpTOKENFromStr(str: String): PHPTOKEN {
         case "trait" => PHPTOKEN.TRAIT
         case "transient" => PHPTOKEN.TRANSIENT
         case "try" => PHPTOKEN.TRY
-        case "var" => PHPTOKEN.VAR
+        case "var" | "var_modifier" => PHPTOKEN.VAR
         case "void" => PHPTOKEN.VOID
         case "volatile" => PHPTOKEN.VOLATILE
         case "while" => PHPTOKEN.WHILE
@@ -154,8 +154,9 @@ func getPhpTOKENFromStr(str: String): PHPTOKEN {
         case "." => PHPTOKEN.DOT
         case "." => PHPTOKEN.WHITESPACE
         case "@" => PHPTOKEN.AT
+        case "variable_name" => PHPTOKEN.VARIABLE_NAME
         case "name" => PHPTOKEN.IDENTIFIER
-        case "string_content"  => PHPTOKEN.DOUBLE_QUOTED_STRING
+        case "string_content" | "\""  => PHPTOKEN.DOUBLE_QUOTED_STRING
         case "'" | "`" => PHPTOKEN.SINGLE_QUOTED_STRING
         case "comment" => PHPTOKEN.COMMENT
         case _ => PHPTOKEN.BAD_CHARACTER

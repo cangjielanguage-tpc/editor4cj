@@ -6,6 +6,8 @@ public enum PHPTOKEN {
     // INTEGER_LITERAL, FLOAT_LITERAL, DOUBLE_LITERAL,
     | NUMBER_LITERAL
 
+    | VARIABLE_NAME
+
     // Keyword
     | PHP_TAG
     | ABSTRACT

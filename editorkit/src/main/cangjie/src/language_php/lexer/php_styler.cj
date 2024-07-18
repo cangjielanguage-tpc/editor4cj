@@ -26,6 +26,8 @@ public class PhpStyler <: LanguageStyler {
             match(tokenInfo.getTsType()) {
                 case PHPTOKEN.NUMBER_LITERAL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.NUMBER, tokenInfo.getStart(), tokenInfo.getEnd())
                                             syntaxHighlightResults.append(syntaxHighlightResult)
+                case PHPTOKEN.VARIABLE_NAME => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.VARIABLE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                            syntaxHighlightResults.append(syntaxHighlightResult)
                 case PHPTOKEN.PLUS
                      | PHPTOKEN.MINUS
                      | PHPTOKEN.LTEQ

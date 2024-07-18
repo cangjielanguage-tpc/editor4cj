@@ -138,7 +138,7 @@ func getRubyTOKENFromStr(str: String): RUBYTOKEN {
         case "**="  => RUBYTOKEN.POWEQ
         case "identifier" => RUBYTOKEN.IDENTIFIER
         case "comment" => RUBYTOKEN.COMMENT
-        case "simple_symbol" | "string_content" | "heredoc_content" | "heredoc_beginning" | "heredoc_end" | "string" => RUBYTOKEN.QUOTED_STRING
+        case "simple_symbol" | "string_content" | "heredoc_content" | "heredoc_beginning" | "heredoc_end" | "string" | "\""=> RUBYTOKEN.QUOTED_STRING
         case "escape_sequence" => RUBYTOKEN.WHITESPACE
         case _ => RUBYTOKEN.BAD_CHARACTER
     }
