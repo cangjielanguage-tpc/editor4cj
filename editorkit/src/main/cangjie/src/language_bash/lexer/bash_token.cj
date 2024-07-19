@@ -82,6 +82,10 @@ public enum BASHTOKEN {
     | METHOD
     | COMMAND_NAME
 
+    | TRUE
+    | FALSE
+    | NULL
+
     | QUOTED_STRING
 
     | SEMICOLON

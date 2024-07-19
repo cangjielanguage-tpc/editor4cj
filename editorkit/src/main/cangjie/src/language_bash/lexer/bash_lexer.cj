@@ -39,7 +39,7 @@ func getBashTokenFromStr(str: String, name: String): BASHTOKEN {
         case "^" => BASHTOKEN.XOR
         case "++" => BASHTOKEN.PLUSPLUS
         case "<" | "<>" | "<&" | "<&-" | "<(" => BASHTOKEN.LT
-        case "*" | "**" | "##" | "#" => BASHTOKEN.MULT
+        case "*" | "**" | "##" | "#" | "special_variable_name" | "extglob_pattern" | "regex" => BASHTOKEN.MULT
         case ">=" | "<=>" | "<<-" | ">(" => BASHTOKEN.GTEQ
         case "%" | "%%" => BASHTOKEN.MOD
         case "--" => BASHTOKEN.MINUSMINUS
@@ -83,6 +83,9 @@ func getBashTokenFromStr(str: String, name: String): BASHTOKEN {
         case "comment" => BASHTOKEN.COMMENT
         case "string_content" | "raw_string" | "\"" => BASHTOKEN.QUOTED_STRING
         case "variable_name" | "simple_expansion" | "word" => BASHTOKEN.IDENTIFIER
+        case "nil" | "null" => BASHTOKEN.NULL
+        case "true" => BASHTOKEN.TRUE
+        case "false" => BASHTOKEN.FALSE
         case _ => BASHTOKEN.BAD_CHARACTER
     }
 
