@@ -53,4 +53,5 @@
   objc_parser = { path = "../../../third_party" }
   objcpp_parser = { path = "../../../third_party" }
   bash_parser = { path = "../../../third_party" }
+  haskell_parser = { path = "../../../third_party" }
 

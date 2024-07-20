@@ -102,4 +102,8 @@ public class Languages {
     public static func Objcpp(): CPointer<Unit> {
         unsafe { tree_sitter_objcpp() }
     }
+
+    public static func Haskell(): CPointer<Unit> {
+        unsafe { tree_sitter_haskell() }
+    }
 }

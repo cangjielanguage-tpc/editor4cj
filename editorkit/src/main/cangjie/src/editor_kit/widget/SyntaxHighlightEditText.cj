@@ -30,6 +30,7 @@ internal import editorkit.language_bash.*
 internal import editorkit.language_racket.*
 internal import editorkit.language_objc.*
 internal import editorkit.language_objcpp.*
+internal import editorkit.language_haskell.*
 internal import editorkit.editor_kit.utils.*
 internal import std.collection.*
 internal import std.sync.*
@@ -100,6 +101,7 @@ public class SyntaxHighlightEditText {
                case "Racket" => RacketLanguage(languageName)
                case "Objc" => ObjCLanguage(languageName)
                case "Objcpp" => ObjCppLanguage(languageName)
+               case "Haskell" => HaskellLanguage(languageName)
                case _ => CLanguage(languageName)
             }
         }
