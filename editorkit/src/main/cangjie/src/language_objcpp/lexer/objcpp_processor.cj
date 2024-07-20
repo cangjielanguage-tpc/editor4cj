@@ -31,7 +31,6 @@ public class ObjCppProcessor <: LanguageProcessor {
         var tsType = getObjCppTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = OBJCPPTOKEN.FUNCTION
@@ -44,8 +43,6 @@ public class ObjCppProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
-        let typeStr = printObjCppTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -77,7 +74,6 @@ public class ObjCppProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Objective-C++")
             let parser = Parser()
             let language = getLanguageFromStr("Objective-C++")
             parser.setLanguage(language)

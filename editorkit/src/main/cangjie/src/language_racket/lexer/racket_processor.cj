@@ -30,7 +30,6 @@ public class RacketProcessor <: LanguageProcessor {
         if (nameStr != "case") {
             match(parent) {
                 case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                    println("parent node: ${pNode.getNodeType().toString()}")
                                     if (!pNodeIsMissing) {
                                         if (pNode.getNodeType().toString() == "list" && nodeType == "symbol" && this.tokenList.size > 0) {
                                             if (this.tokenList[this.tokenList.size-1].getName() == "(") {
@@ -66,8 +65,6 @@ public class RacketProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
-        let typeStr = printRacketTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -99,7 +96,6 @@ public class RacketProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Racket")
             let parser = Parser()
             let language = getLanguageFromStr("Racket")
             parser.setLanguage(language)

@@ -2,7 +2,7 @@
 
 package editorkit.language_haskell.lexer
 
-internal import language_base.common.*
+internal import editorkit.language_base.common.*
 
 let haskellTypeArr = Array<String>(["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified", 
 "as", "hiding", "foreign", "infix", "infixr", "infixl", "family", "representational", "role", "nominal", "export", "phantom", "export", "module", "anyclass", "stock"])

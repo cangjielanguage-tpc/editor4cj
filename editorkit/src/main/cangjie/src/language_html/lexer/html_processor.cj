@@ -29,7 +29,6 @@ public class HtmlProcessor <: LanguageProcessor {
         var tsType = getHtmlTOKENFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 if (!pNode.hasError() && !pNodeIsMissing) {
                                    if (pNode.getNodeType().toString() == "script_element" && nodeType == "raw_text") {
                                        tsType = HTMLTOKEN.RAW_TEXT_SCRIPT
@@ -43,8 +42,6 @@ public class HtmlProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
-        let typeStr = printHtmlTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -77,7 +74,6 @@ public class HtmlProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Html")
             let parser = Parser()
             let language = getLanguageFromStr("Html")
             parser.setLanguage(language)

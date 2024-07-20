@@ -2,9 +2,9 @@
 
 package editorkit.language_haskell
 
-internal import language_base.*
-internal import language_base.styler.*
-internal import language_haskell.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_haskell.lexer.*
 
 public class HaskellLanguage <: Language {
     private var languageName: String

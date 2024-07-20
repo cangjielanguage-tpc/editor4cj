@@ -3,10 +3,10 @@
 package editorkit.language_haskell.lexer
 
 internal import std.collection.*
-internal import language_base.processor.*
-internal import language_base.common.*
-internal import language_base.model.*
-internal import treesitter.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.model.*
+internal import editorkit.treesitter.*
 
 public class HaskellProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<HASKELLTOKEN>>()
@@ -33,7 +33,6 @@ public class HaskellProcessor <: LanguageProcessor {
         var tsType = getHaskellTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "variable") {
                                         tsType = HASKELLTOKEN.FUNCTION
@@ -50,8 +49,6 @@ public class HaskellProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
-        let typeStr = printHaskellTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -83,7 +80,6 @@ public class HaskellProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Haskell")
             let parser = Parser()
             let language = getLanguageFromStr("Haskell")
             parser.setLanguage(language)

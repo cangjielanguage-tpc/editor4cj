@@ -854,8 +854,21 @@ int main(int argc, char *argv[]) {
    return 0;
 }"""
             case LANGUAGETYPE.OBJECTIVECPP => return """
-Objective-C++
-Objective-C++"""
+#include <vector>
+
+@interface MyClass : NSObject
+@property (nonatomic, strong) NSString *name;
+@end
+
+@implementation MyClass {
+    std::vector<int> _number;
+}
+
+- (void)doSomething {
+    NSLog(@"Hello, %@, self.name);
+    _numbers.push_back(42);
+}
+@end"""
             case LANGUAGETYPE.HASKELL => return """
 roots :: (Float, Float, Float) -> (Float, Float)
 roots (a,b,c) = (x1, x2) where
