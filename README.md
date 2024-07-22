@@ -172,6 +172,8 @@ editorKitController.getText()
 
 ## 开源协议
 
+Apache-2.0 license，具体细节请参照License文件
+
 ## 参与贡献
 
 欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
