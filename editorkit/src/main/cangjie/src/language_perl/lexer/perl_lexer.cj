@@ -2,7 +2,7 @@
 
 package editorkit.language_perl.lexer
 
-internal import language_base.common.*
+internal import editorkit.language_base.common.*
 
 let perlTypeArr = Array<String>(["__FILE__", "__LINE__", "__PACKAGE__", "__SUB__", "__END__", "__DATA__", "my", "our", "local", "sub"])
 

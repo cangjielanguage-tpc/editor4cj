@@ -76,7 +76,6 @@ public enum RTOKEN {
     | IDENTIFIER
     | WHITESPACE
     | BAD_CHARACTER
-
 }
 
 public func printRTOKEN(rToken: RTOKEN) {
@@ -136,7 +135,7 @@ public func printRTOKEN(rToken: RTOKEN) {
         case RTOKEN.MINUS_GT_GT => "MINUS_GT_GT"
         case RTOKEN.OR_GT => "OR_GT"
         case RTOKEN.COLON_COLON_COLON => "COLON_COLON_COLON"
-        case RTOKEN.COMMA => "COMMA" 
+        case RTOKEN.COMMA => "COMMA"
         case RTOKEN.QUOTED_STRING => "QUOTED_STRING"
         case RTOKEN.COMMENT => "COMMENT"
         case RTOKEN.IDENTIFIER => "IDENTIFIER"

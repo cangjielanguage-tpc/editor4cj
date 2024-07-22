@@ -2,7 +2,7 @@
 
 package editorkit.language_r.lexer
 
-internal import language_base.common.*
+internal import editorkit.language_base.common.*
 
 func getRTokenFromStr(str: String, name: String): RTOKEN {
 
