@@ -37,6 +37,8 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Objective-C" => Languages.Objc()
         case "Objective-C++" => Languages.Objcpp()
         case "Haskell" => Languages.Haskell()
+        case "Perl" => Languages.Perl()
+        case "R" => Languages.R()
         case _ => throw Exception()
     }
 }

@@ -106,4 +106,12 @@ public class Languages {
     public static func Haskell(): CPointer<Unit> {
         unsafe { tree_sitter_haskell() }
     }
+
+    public static func Perl(): CPointer<Unit> {
+        unsafe { tree_sitter_perl() }
+    }
+
+    public static func R(): CPointer<Unit> {
+        unsafe { tree_sitter_r() }
+    }
 }

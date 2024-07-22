@@ -55,6 +55,8 @@ foreign {
     func tree_sitter_objc(): CPointer<Unit>
     func tree_sitter_objcpp(): CPointer<Unit>
     func tree_sitter_haskell(): CPointer<Unit>
+    func tree_sitter_perl(): CPointer<Unit>
+    func tree_sitter_r(): CPointer<Unit>
 }
 
 @C
