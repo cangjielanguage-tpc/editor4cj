@@ -258,6 +258,7 @@ public class EditorKitController {
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
+        this.editorKit.getOrThrow().setCursorInView()
     }
 
     private func getCompHeight(flexHeight: Float64, scrollHeight: Float64): Float64 {
