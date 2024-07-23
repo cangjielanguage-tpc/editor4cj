@@ -279,6 +279,16 @@ public class EditorKit {
         scrollY = scroller.currentOffset().yOffset
     }
 
+    func setCursorInView() {
+        scrollY = scroller.currentOffset().yOffset
+        var caretHeight: Float64
+        var spanHeight: Float64
+        (caretHeight, spanHeight) = editorKitController.getCaretHeight()
+        if (caretHeight > height + scrollY - spanHeight) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - height + spanHeight)
+        }
+    }
+
     func setEditorKitColor(backgroundColor: Color, gutterColor: Color, gutterTextColor: Color, gutterDividerColor: Color) {
         this.backgroundColor = backgroundColor
         this.gutterColor = gutterColor
