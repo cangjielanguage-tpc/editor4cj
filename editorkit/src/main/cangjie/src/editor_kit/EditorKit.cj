@@ -288,6 +288,9 @@ public class EditorKit {
         editorKitController.getLines(idx: Int64(insertOffset))
         editorKitController.setPosition(insertOffset)
         editorKitController.setTempIndex(insertOffset)
+        if (insertValue == "\n") {
+            editorKitController.completeIndentation(insertOffset, insertValue)
+        }
 
         if (value.value != "\n") {
             editorKitController.updateEditorSpanStyle(index: insertOffset)
