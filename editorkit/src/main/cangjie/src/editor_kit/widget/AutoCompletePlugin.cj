@@ -1,6 +1,5 @@
-/**
- * Created on 2024/4/22
- */
+/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+
 package editorkit.editor_kit.widget
 
 internal import std.collection.*
