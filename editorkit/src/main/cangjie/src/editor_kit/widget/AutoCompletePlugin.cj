@@ -1,8 +1,9 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package editor_kit.widget
+package editorkit.editor_kit.widget
 
-import editor_kit.editorKitUtils.*
+internal import std.collection.*
+internal import editorkit.editor_kit.editorKitUtils.*
 
 public class AutoCompletePlugin {
     private var languageName: String
@@ -21,7 +22,7 @@ public class AutoCompletePlugin {
         return false
     }
 
-    public func autoComplete(valid: Bool, runeArray: Array<Char>, languageName: String, lineStart: Int64, lineEnd: Int64,
+    public func autoComplete(valid: Bool, runeArray: Array<Rune>, languageName: String, lineStart: Int64, lineEnd: Int64,
                              suffix: String, lines: ArrayList<LineInfo>, lineNumber: Int64): HashSet<String> {
         var completeLists = HashSet<String>()
 

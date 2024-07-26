@@ -1,14 +1,14 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_java.lexer
+package editorkit.language_java.lexer
 
-from std import collection.*
-import language_base.model.*
-import language_base.styler.*
-import language_base.processor.*
-import treesitter.*
-from ohos import base.*
-from ohos import component.*
+internal import std.collection.*
+internal import editorkit.language_base.model.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.treesitter.*
+internal import ohos.base.*
+internal import ohos.component.*
 
 public class JavaStyler <: LanguageStyler {
     private var languageName: String

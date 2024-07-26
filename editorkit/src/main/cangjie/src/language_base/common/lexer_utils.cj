@@ -1,9 +1,9 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_base.common
+package editorkit.language_base.common
 
-from std import collection.*
-import treesitter.*
+internal import std.collection.*
+internal import editorkit.treesitter.*
 
 public func CJFree(name: CString): Unit {
     unsafe { LibC.free(name) }
@@ -32,7 +32,7 @@ public func getProcessedContent(content: String): String {
     var id = 0
     for (rune in runeArr) {
         if (rune.toString().size != 1) {
-            runeArr[id] = 'z'
+            runeArr[id] = r'z'
         }
         id = id + 1
     }

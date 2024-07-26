@@ -95,9 +95,9 @@ public class EditorKitController {
 
 public class EditorKit {
     /*
-     * render
+     * build
      */
-    public func render() {
+    public func build() {
         ...
     }
 }

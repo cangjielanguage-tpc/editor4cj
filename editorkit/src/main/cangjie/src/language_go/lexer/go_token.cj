@@ -1,6 +1,7 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_go.lexer
+
+package editorkit.language_go.lexer
 
 public enum GOTOKEN {
     // Number literals

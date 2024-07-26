@@ -1,10 +1,10 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_csharp
+package editorkit.language_csharp
 
-import language_base.*
-import language_base.styler.*
-import language_csharp.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_csharp.lexer.*
 
 public class CSharpLanguage <: Language {
     private var languageName: String

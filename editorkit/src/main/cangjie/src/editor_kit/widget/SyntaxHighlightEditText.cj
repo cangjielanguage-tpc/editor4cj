@@ -1,31 +1,31 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package editor_kit.widget
+package editorkit.editor_kit.widget
 
-import language_base.model.*
-import language_base.common.*
-import language_base.*
-import language_c.*
-import language_cj.*
-import language_go.*
-import language_java.*
-import language_kotlin.*
-import language_swift.*
-import language_python.*
-import language_rust.*
-import language_cpp.*
-import language_csharp.*
-import language_javascript.*
-import language_typescript.*
-import editor_kit.utils.*
-from std import collection.*
-from std import sync.*
-from std import time.*
-from std import core.Future
-from ohos import base.*
-from ohos import component.*
-from ohos import concurrency.*
-import treesitter.*
+internal import editorkit.language_base.model.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.*
+internal import editorkit.language_c.*
+internal import editorkit.language_cj.*
+internal import editorkit.language_go.*
+internal import editorkit.language_java.*
+internal import editorkit.language_kotlin.*
+internal import editorkit.language_swift.*
+internal import editorkit.language_python.*
+internal import editorkit.language_rust.*
+internal import editorkit.language_cpp.*
+internal import editorkit.language_csharp.*
+internal import editorkit.language_javascript.*
+internal import editorkit.language_typescript.*
+internal import editorkit.editor_kit.utils.*
+internal import std.collection.*
+internal import std.sync.*
+internal import std.time.*
+internal import std.core.Future
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.concurrency.*
+internal import editorkit.treesitter.*
 
 public class SyntaxHighlightEditText {
     private var languageName: String
@@ -106,6 +106,17 @@ public class SyntaxHighlightEditText {
             )
         }
 
+       if (processedHighlightResults.size > 0) {
+            controller.updateSpanStyle(
+                start: processedHighlightResults[0].getStart(),
+                end: processedHighlightResults[0].getEnd(),
+                textStyle: RichEditorTextStyle(
+                    fontSize: fontSize,
+                    fontColor: processedHighlightResults[0].getColor(),
+                )
+            )
+        }
+
         for (item in processedHighlightResults) {
             controller.updateSpanStyle(
                 start: item.getStart(),
@@ -125,7 +136,7 @@ public class SyntaxHighlightEditText {
 
         var runeArr = spanValue.toRuneArray()
         for (i in Int64(start)..Int64(end)) {
-            if (runeArr[i] == ' ' || runeArr[i] == '\n') {
+            if (runeArr[i].toString() == ' ' || runeArr[i].toString() == '\n') {
                 continue
             } else {
                 return false
@@ -265,7 +276,7 @@ public class SyntaxHighlightEditText {
         this.task = newThread
     }
 
-    ~ init() {
+    ~init() {
     	this.tree.close()
     }
 }

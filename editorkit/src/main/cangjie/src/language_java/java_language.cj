@@ -1,10 +1,10 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_java
+package editorkit.language_java
 
-import language_base.*
-import language_base.styler.*
-import language_java.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_java.lexer.*
 
 public class JavaLanguage <: Language {
     private var languageName: String

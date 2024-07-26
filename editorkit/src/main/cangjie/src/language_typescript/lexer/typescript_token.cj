@@ -1,7 +1,7 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
 
-package language_typescript.lexer
+package editorkit.language_typescript.lexer
 
 public enum TYPESCRIPTTOKEN {
     | NUMBER_LITERAL

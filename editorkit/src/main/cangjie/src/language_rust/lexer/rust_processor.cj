@@ -1,12 +1,13 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_rust.lexer
 
-from std import collection.*
-import language_base.processor.*
-import language_base.common.*
-import language_base.model.*
-import treesitter.*
+package editorkit.language_rust.lexer
+
+internal import std.collection.*
+internal import editorkit.language_base.processor.*
+internal import editorkit.language_base.common.*
+internal import editorkit.language_base.model.*
+internal import editorkit.treesitter.*
 
 public class RustProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUSTTOKEN>>()

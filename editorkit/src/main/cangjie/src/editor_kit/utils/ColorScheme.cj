@@ -1,8 +1,8 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package editor_kit.utils
+package editorkit.editor_kit.utils
 
-from ohos import base.*
+internal import ohos.base.*
 
 public class ColorScheme {
     public ColorScheme(

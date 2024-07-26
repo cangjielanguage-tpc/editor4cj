@@ -1,10 +1,10 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_cj
+package editorkit.language_cj
 
-import language_base.*
-import language_base.styler.*
-import language_cj.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_cj.lexer.*
 
 public class CJLanguage <: Language {
     private var languageName: String

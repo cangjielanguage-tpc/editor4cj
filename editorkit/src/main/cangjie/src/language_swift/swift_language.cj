@@ -1,10 +1,10 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_swift
+package editorkit.language_swift
 
-import language_base.*
-import language_base.styler.*
-import language_swift.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_swift.lexer.*
 
 public class SwiftLanguage <: Language {
     private var languageName: String

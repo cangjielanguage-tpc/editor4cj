@@ -1,8 +1,8 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_base.model
+package editorkit.language_base.model
 
-from ohos import base.*
+internal import ohos.base.*
 
 public class TokenColorInfo{
     private var start: Int32

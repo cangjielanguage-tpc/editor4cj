@@ -1,22 +1,21 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package editor_kit
+package editorkit.editor_kit
 
-from ohos import base.*
-from ohos import concurrency.*
-from ohos import component.*
-from ohos import measure.*
-from ohos import pasteboard.*
-from ohos import state_manage.*
-from ohos import state_macro_manage.*
-from std import collection.*
-from std import math.*
-from std import sync.*
-from std import time.*
-import editor_kit.widget.*
-import editor_kit.editorKitUtils.*
-import treesitter.*
-import editor_kit.utils.*
+internal import ohos.base.*
+internal import ohos.concurrency.*
+internal import ohos.component.*
+internal import ohos.measure.*
+internal import ohos.state_manage.*
+import ohos.state_macro_manage.*
+internal import std.collection.*
+internal import std.math.*
+internal import std.sync.*
+internal import std.time.*
+internal import editorkit.editor_kit.widget.*
+internal import editorkit.editor_kit.editorKitUtils.*
+internal import editorkit.treesitter.*
+internal import editorkit.editor_kit.utils.*
 
 @Component
 public class EditorKit {
@@ -29,10 +28,10 @@ public class EditorKit {
     private let scroller = Scroller()
 
     // editorKit 组件高度
-    @State var subHeight: Float64 = 0.0
+    @State var height: Float64 = 0.0
 
     // editorKit 组件宽度
-    @State var subWidth: Float64 = 0.0
+    @State var width: Float64 = 0.0
 
     // 行号区域宽度
     @State var textCompWidth = 0.0
@@ -78,7 +77,7 @@ public class EditorKit {
         editorKitController.bindEditorKit(this)
     }
 
-    public func render() {
+    public func build() {
         Scroll(this.scroller) {
             Flex(FlexParams(alignItems: ItemAlign.Start)) {
                 if (valid) {
@@ -100,7 +99,7 @@ public class EditorKit {
                         .position(x: popX, y: popY)
                         .constraintSize(maxHeight: 340.px)
                         .padding(8.0)
-                        .width(subWidth / 2.0)
+                        .width(width / 2.0)
                         .zIndex(999)
                         .shadow(radius: 30)
                         .borderRadius(10)
@@ -110,7 +109,7 @@ public class EditorKit {
                         .chainAnimation(false)
                         .editMode(false)
                 }
-                Text("") {
+                Text() {
                     ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Span("${idx + 1}\n")
                             .fontColor(gutterTextColor)
@@ -142,7 +141,7 @@ public class EditorKit {
                         editorKitController.setPopWindowHidden()
                     })
                     .padding(top: 0.0, left: 3.0, right: 0.0, bottom: 0.0)
-                    .width(subWidth - editorKitController.getCompWidth())
+                    .width(width - editorKitController.getCompWidth())
                     .layoutWeight(1)
                     .onReady({ =>
                         editorKitController.initRichEditor()
@@ -159,7 +158,7 @@ public class EditorKit {
                         return true
                     })
                     .onIMEInputComplete({ value: RichEditorTextSpanResult =>
-                        inputComplete(value)
+                        inputComplete(value.value)
                     })
                     .aboutToDelete({ value: RichEditorDeleteValue =>
                         editorKitController.setPopWindowHidden()
@@ -170,6 +169,12 @@ public class EditorKit {
                     .onDeleteComplete({  =>
                         isDelete = true
                         if (let Some(curTimer) <- deleteTimer.value) {
+                            var caretHeight: Float64
+                            var spanHeight: Float64
+                            (caretHeight, spanHeight) = editorKitController.getCaretHeight()
+                            if (caretHeight < scrollY + spanHeight) {
+                                scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - spanHeight)
+                            }
                             curTimer.cancel()
                         }
 
@@ -187,8 +192,10 @@ public class EditorKit {
                         }
                         pasteTimer.value = Timer.once(200 * Duration.millisecond) {
                             spawn(Main) {
+                                editorKitController.isUpdate = true
                                 paste()
                                 isPaste = false
+                                editorKitController.isUpdate = false
                                 pasteTimer.value = None
                             }
                         }
@@ -199,8 +206,8 @@ public class EditorKit {
         }
         .scrollable(ScrollDirection.Vertical)
         .scrollBar(BarState.On)
-        .height(subHeight)
-        .width(subWidth)
+        .height(height)
+        .width(width)
         .onScroll({ offset =>
             editorKitController.setPopWindowHidden()
             scrollY = scroller.currentOffset().yOffset
@@ -221,7 +228,7 @@ public class EditorKit {
 
             scrollTimer.value = Timer.once(50 * Duration.millisecond) {
                 spawn(Main) {
-                    if (math.abs(scrollY - editorKitController.tempScrollY) >= subHeight / 2.0 && !isDelete) {
+                    if (abs(scrollY - editorKitController.tempScrollY) >= height / 2.0 && !isDelete) {
 
                         editorKitController.isUpdate = true
                         editorKitController.updateEditorSpanStyle()
@@ -235,11 +242,11 @@ public class EditorKit {
     }
 
     func setHeight(h: Float64) {
-        subHeight = h
+        height = h
     }
 
     func setWidth(w: Float64) {
-        subWidth = w
+        width = w
     }
 
     func setTextCompHeight(h: Float64) {
@@ -274,6 +281,16 @@ public class EditorKit {
         scrollY = scroller.currentOffset().yOffset
     }
 
+    func setCursorInView() {
+        scrollY = scroller.currentOffset().yOffset
+        var caretHeight: Float64
+        var spanHeight: Float64
+        (caretHeight, spanHeight) = editorKitController.getCaretHeight()
+        if (caretHeight > height + scrollY - spanHeight) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - height + spanHeight)
+        }
+    }
+
     func setEditorKitColor(backgroundColor: Color, gutterColor: Color, gutterTextColor: Color, gutterDividerColor: Color) {
         this.backgroundColor = backgroundColor
         this.gutterColor = gutterColor
@@ -286,17 +303,18 @@ public class EditorKit {
         editorKitController.updateDisplay()
     }
 
-    private func inputComplete(value: RichEditorTextSpanResult) {
-        if (insertValue == "\n") {
-            editorKitController.getEscapeText(Int64(insertOffset))
-        } else {
-            editorKitController.getFullText(spanResult: value)
-        }
+    private func inputComplete(value: String) {
+        editorKitController.getFullText()
         editorKitController.getLines(idx: Int64(insertOffset))
         editorKitController.setPosition(insertOffset)
         editorKitController.setTempIndex(insertOffset)
+        if (insertValue == "\n") {
+            editorKitController.completeIndentation(insertOffset, insertValue)
+        }
 
-        editorKitController.updateEditorSpanStyle(index: insertOffset)
+        if (value != "\n") {
+            editorKitController.updateEditorSpanStyle(index: insertOffset)
+        }
 
         editorKitController.findSuffix()
         if (suffix != "" && !isPaste) {
@@ -308,8 +326,8 @@ public class EditorKit {
         var caretHeight: Float64
         var spanHeight: Float64
         (caretHeight, spanHeight) = editorKitController.getCaretHeight()
-        if (caretHeight > subHeight + scrollY - spanHeight) {
-            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - subHeight + spanHeight)
+        if (caretHeight > height + scrollY - spanHeight) {
+            scroller.scrollTo(xOffset: 0.0, yOffset: caretHeight - height + spanHeight)
         }
     }
 

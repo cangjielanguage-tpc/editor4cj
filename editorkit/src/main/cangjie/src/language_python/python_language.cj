@@ -1,10 +1,10 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_python
+package editorkit.language_python
 
-import language_base.*
-import language_base.styler.*
-import language_python.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_python.lexer.*
 
 public class PythonLanguage <: Language {
     private var languageName: String

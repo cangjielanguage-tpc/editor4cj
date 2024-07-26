@@ -1,8 +1,8 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_c.lexer
+package editorkit.language_c.lexer
 
-import language_base.common.*
+internal import editorkit.language_base.common.*
 
 let cFunctionNames = [
     "abort",

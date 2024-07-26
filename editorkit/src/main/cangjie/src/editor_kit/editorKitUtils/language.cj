@@ -1,6 +1,6 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package editor_kit.editorKitUtils
+package editorkit.editor_kit.editorKitUtils
 
 public enum LANGUAGETYPE {
     | C

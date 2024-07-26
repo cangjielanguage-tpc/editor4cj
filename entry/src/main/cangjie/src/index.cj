@@ -1,13 +1,15 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-from ohos import base.*
-from ohos import component.*
-from ohos import state_manage.*
-from ohos import state_macro_manage.*
-from std import collection.*
-from editorkit import editor_kit.*
-from editorkit import editor_kit.editorKitUtils.*
-from editorkit import editor_kit.utils.*
+package ohos_app_cangjie_entry
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import std.collection.*
+import editorkit.editor_kit.*
+import editorkit.editor_kit.editorKitUtils.*
+import editorkit.editor_kit.utils.*
 
 @Entry
 @Component
@@ -22,7 +24,7 @@ class MyView {
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
     // fontSize 默认 16
-    var fontSize: Int64 = 16
+    var fontSize: Int64 = 13
 
     // theme 默认 DARCULA
     var themeName = "DARCULA"
@@ -206,9 +208,17 @@ others"""
     let externalKeyboardText = ["{}",".", "#", "+", "<>", "%", "()", "?", "[]", "-", "*", "/"]
 
     protected func onAppear() {
+        editorKitController.setLanguageAndText(LANGUAGETYPE.C, this.text)
+        editorKitController.setText(this.text)
+        editorKitController.insertTextOnCursor("")
+        editorKitController.setTabLen(4)
+        editorKitController.setFontSize(13)
+        editorKitController.setTheme(theme)
+        editorKitController.setWidth(380.0)
+        editorKitController.setHeight(300.0)
     }
 
-    func render() {
+    func build() {
         Column() {
             // 调用editorKit组件，并给属性赋初始值。
             EditorKit(
@@ -235,31 +245,31 @@ others"""
                 }
             }.borderWidth(2.vp)
 
-           Column(){
-               Text("高度")
-                   .fontSize(16)
-                   .backgroundColor(Color.GRAY)
-               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-                       Button("300vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(300.0)
-                           })
-                        Button("600vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(600.0)
-                           })
+            Column(){
+                Text("高度")
+                    .fontSize(16)
+                    .backgroundColor(Color.GRAY)
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    Button("300vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(90)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(300.0)
+                        })
+                    Button("600vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(90)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(600.0)
+                        })
                 }
             }.borderWidth(2.vp)
 

@@ -1,6 +1,6 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package editor_kit
+package editorkit.editor_kit
 
 public class EditorKitController {
 
@@ -9,7 +9,7 @@ public class EditorKitController {
         private var height!: Float64,
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
-        private var fontSize!: Int64 = 16,
+        private var fontSize!: Int64 = 13,
         private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
         private var tabLen!: Int64 = 4
     ) {}
@@ -37,8 +37,9 @@ public class EditorKitController {
     private var lineCount = 0
     private var lines: ArrayList<LineInfo> = ArrayList<LineInfo>()
     private var suffix = ""
-    private var runeArray: Array<Char> = Array<Char>()
+    private var runeArray: Array<Rune> = Array<Rune>()
     private let timer = Box<?Timer>(Option<Timer>.None)
+    private var constraintWidth: Float64 = 0.0
 
     // 是否滑动
     var isUpdate = false
@@ -113,9 +114,18 @@ public class EditorKitController {
         if (this.editorKit.isNone()) {
             return
         }
+        this.editorKit.getOrThrow().scrollOffset = 0.0
+        this.editorKit.getOrThrow().scrollY = 0.0
+        this.editorKit.getOrThrow().setScrollTop()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
+            options: RichEditorTextSpanOptions(
+                style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
+                    fontColor: theme.textColor,
+                )
+            )
         )
         updateDisplay()
     }
@@ -127,20 +137,68 @@ public class EditorKitController {
             return
         }
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
-        this.editorKit.getOrThrow().controller.addTextSpan(
-            value: str,
-            options: RichEditorTextSpanOptions(
-                offset: Int32(cursorOffset),
-                style: RichEditorTextStyle(
-                    fontSize: this.fontSize.vp,
-                )
-            )
-        )
+        if (str.isAsciiBlank()) {
+            let curLine = getLineForIndex(pos: cursorOffset)
+            let start = this.lines[curLine].getStart()
+            let prefix = String(this.runeArray[start..cursorOffset])
+            var newString = ""
+            if (prefix.isAsciiBlank() && curLine == 0) {
+                newString = " " * (4 - prefix.size % 4)
+            } else if (prefix.isAsciiBlank() && curLine > 0) {
+                var indent = ""
+                let preLineIndentation = getIndentationForLine(curLine - 1)
+                let lang = convertLanguage(this.language) == "Python" || convertLanguage(this.language) == "Python3"
+                let lastValue = getPreLineEnd(this.lines[curLine-1].getStart(), start-1)
+                if (!lang && start > 0 && start <= this.runeArray.size && "{" == lastValue) {
+                    indent = (" " * this.tabLen) + preLineIndentation
+                }
+                if (lang && start > 0 && start <= this.runeArray.size && ":" == lastValue) {
+                    indent = (" " * this.tabLen) + preLineIndentation
+                }
+                if (prefix.size >= indent.size) {
+                    newString = " " * (4 - prefix.size % 4)
+                } else {
+                    newString = " " * (indent.size - prefix.size)
+                }
+            } else {
+                var i = cursorOffset-1
+                var count = 0
+                while (i >= start && i < cursorOffset && this.runeArray[i].toString() == " ") {
+                    count += 1
+                    i--
+                }
+                newString = " " * (4 - count % 4)
+            }
+            this.addSpan(newString, cursorOffset)
+        } else {
+            this.addSpan(str, cursorOffset)
+        }
         getFullText()
         if (let Some(v) <- offset) {
             this.editorKit.getOrThrow().controller.setCaretOffset(cursorOffset + v)
         }
         updateDisplay(idx: cursorOffset)
+    }
+
+    private func addSpan(str: String, offset: Int64) {
+        this.editorKit.getOrThrow().controller.addTextSpan(
+            value: str,
+            options: RichEditorTextSpanOptions(
+                offset: Int32(offset),
+                style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
+                )
+            )
+        )
+    }
+
+    // get the last character in previous line
+    private func getPreLineEnd(start: Int64, end: Int64) {
+        var i = end-1
+        while (i >= start && i < end && this.runeArray[i].toString() == " ") {
+            i--
+        }
+        return this.runeArray[i].toString()
     }
 
     // 设置缩进长度
@@ -209,6 +267,11 @@ public class EditorKitController {
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
+        timer.value = Timer.once(100 * Duration.millisecond) {
+            spawn(Main) {
+                this.editorKit.getOrThrow().setCursorInView()
+            }
+        }
     }
 
     private func getCompHeight(flexHeight: Float64, scrollHeight: Float64): Float64 {
@@ -251,6 +314,9 @@ public class EditorKitController {
             this.lineHeightArray.clear()
         }
         this.lineCount = array.size
+        getTextCompWidth()
+        this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         for (i in curLine..array.size) {
             this.lines.append(LineInfo(count))
             if (i >= this.lines.size) {
@@ -293,7 +359,7 @@ public class EditorKitController {
 
     // 计算单行文本高度
     private func calcTextHeight() {
-        let context: CJMeasureContext = CJMeasureContext(textContent: "hello",
+        let context: MeasureOptions = MeasureOptions(textContent: "hello",
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -311,7 +377,7 @@ public class EditorKitController {
         }
 
         for (i in 0..10) {
-            let context: CJMeasureContext = CJMeasureContext(textContent: i.toString(),
+            let context: MeasureOptions = MeasureOptions(textContent: i.toString(),
                                                             fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                             fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                             baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -321,7 +387,7 @@ public class EditorKitController {
                 widestNumber = i
             }
         }
-        let widestNumberContext: CJMeasureContext = CJMeasureContext(textContent: widestNumber.toString() * digitCount,
+        let widestNumberContext: MeasureOptions = MeasureOptions(textContent: widestNumber.toString() * digitCount,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -378,11 +444,11 @@ public class EditorKitController {
 
         for (rune in this.runeArray) {
             if (id < index) {
-                if (rune == '\n') {
+                if (rune.toString() == '\n') {
                     start = Int64(id) + 1
                 }
             } else if (id >= index) {
-                if (rune == '\n') {
+                if (rune.toString() == '\n') {
                     end = Int64(id)
                     break
                 }
@@ -469,7 +535,8 @@ public class EditorKitController {
     // 计算自动补全框出现位置信息
     private func calcPopPosition(scrollY: Float64): (Float64, Float64) {
         let curLine = getLineForIndex()
-        let str = convertArrayToString(this.runeArray[this.lines[curLine].getStart()..this.position])
+        let str = String(this.runeArray[this.lines[curLine].getStart()..this.position])
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         let ans = calcTextSize(str)
         var tempHeight = 0.0
         if (curLine > 0) {
@@ -497,8 +564,8 @@ public class EditorKitController {
         if (str == "") {
             return (1, this.spanHeight)
         }
-        let context: CJMeasureContext = CJMeasureContext(textContent: str,
-                                                        fontFamily: "HarmonyOS Sans", constraintWidth: (this.width - getCompWidth() - this.padLen).vp,
+        let context: MeasureOptions = MeasureOptions(textContent: str,
+                                                        fontFamily: "HarmonyOS Sans", constraintWidth: this.constraintWidth.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
         let contextHeight = convertUnit(Measure.MeasureTextSize(context).height)
@@ -532,7 +599,7 @@ public class EditorKitController {
         if (str == "") {
             return 0.0
         }
-        let context: CJMeasureContext = CJMeasureContext(textContent: str,
+        let context: MeasureOptions = MeasureOptions(textContent: str,
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
@@ -575,7 +642,7 @@ public class EditorKitController {
     }
 
     // 获取全量文本
-    func getFullText(spanResult!: Option<RichEditorTextSpanResult> = None) {
+    func getFullText() {
         if (this.editorKit.isNone()) {
             return
         }
@@ -602,7 +669,7 @@ public class EditorKitController {
         var lineArrays = this.lines[getLineForIndex()].getValue().toRuneArray() //按字符拆分
 
         var suffixStart = 0
-        var charList = ArrayList<Char>()
+        var charList = ArrayList<Rune>()
         suffixStart = findTokenStart(this.position, lineArrays)
         for(i in suffixStart..=(this.position - this.lines[getLineForIndex()].getStart())) {
             charList.append(lineArrays[i])
@@ -765,18 +832,10 @@ public class EditorKitController {
         }
 
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
-        let str = convertArrayToString(this.runeArray[0..cursorOffset])
+        let str = String(this.runeArray[0..cursorOffset])
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         let ans = calcTextSize(str)
         return (ans[1], this.spanHeight)
-    }
-
-    // Array<Char> -> string
-    private func convertArrayToString(arr: Array<Char>): String {
-        var str = ""
-        for (val in arr) {
-            str += val.toString()
-        }
-        return str
     }
 
     // 获取当前位置行号

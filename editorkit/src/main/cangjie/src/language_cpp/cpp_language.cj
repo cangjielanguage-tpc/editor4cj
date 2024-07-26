@@ -1,10 +1,10 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_cpp
+package editorkit.language_cpp
 
-import language_base.*
-import language_base.styler.*
-import language_cpp.lexer.*
+internal import editorkit.language_base.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.language_cpp.lexer.*
 
 public class CppLanguage <: Language {
     private var languageName: String

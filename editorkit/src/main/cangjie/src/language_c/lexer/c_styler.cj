@@ -1,13 +1,13 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_c.lexer
+package editorkit.language_c.lexer
 
-from std import collection.*
-import language_base.model.*
-import language_base.styler.*
-import treesitter.*
-from ohos import base.*
-from ohos import component.*
+internal import std.collection.*
+internal import editorkit.language_base.model.*
+internal import editorkit.language_base.styler.*
+internal import editorkit.treesitter.*
+internal import ohos.base.*
+internal import ohos.component.*
 
 public class CStyler <: LanguageStyler {
     private var languageName: String

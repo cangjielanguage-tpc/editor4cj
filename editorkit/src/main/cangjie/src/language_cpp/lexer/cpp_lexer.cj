@@ -1,6 +1,6 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-package language_cpp.lexer
+package editorkit.language_cpp.lexer
 
 let trigraphArr = Array<String>(["??=", "??(", "??)", "??/", "??'", "??<", "??>", "??!", "??-"])
 func isTrigraph(name: String): Bool {
