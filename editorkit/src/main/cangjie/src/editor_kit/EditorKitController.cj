@@ -9,7 +9,7 @@ public class EditorKitController {
         private var height!: Float64,
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
-        private var fontSize!: Int64 = 16,
+        private var fontSize!: Int64 = 13,
         private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
         private var tabLen!: Int64 = 4
     ) {}
@@ -114,9 +114,18 @@ public class EditorKitController {
         if (this.editorKit.isNone()) {
             return
         }
+        this.editorKit.getOrThrow().scrollOffset = 0.0
+        this.editorKit.getOrThrow().scrollY = 0.0
+        this.editorKit.getOrThrow().setScrollTop()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
             value: this.text,
+            options: RichEditorTextSpanOptions(
+                style: RichEditorTextStyle(
+                    fontSize: this.fontSize.vp,
+                    fontColor: theme.textColor,
+                )
+            )
         )
         updateDisplay()
     }
@@ -258,7 +267,11 @@ public class EditorKitController {
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
-        this.editorKit.getOrThrow().setCursorInView()
+        timer.value = Timer.once(100 * Duration.millisecond) {
+            spawn(Main) {
+                this.editorKit.getOrThrow().setCursorInView()
+            }
+        }
     }
 
     private func getCompHeight(flexHeight: Float64, scrollHeight: Float64): Float64 {

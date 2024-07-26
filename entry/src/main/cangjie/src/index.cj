@@ -24,7 +24,7 @@ class MyView {
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
     // fontSize 默认 16
-    var fontSize: Int64 = 16
+    var fontSize: Int64 = 13
 
     // theme 默认 DARCULA
     var themeName = "DARCULA"
