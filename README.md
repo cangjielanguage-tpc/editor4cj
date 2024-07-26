@@ -168,7 +168,7 @@ editorKitController.getText()
 
 ## 约束与限制
 
-当前基于  [OpenHarmony Cangjie Mobile1.1.0.B034](https://cmc-szv.clouddragon.huawei.com/cmcversion/index/releaseView?deltaId=10344368806823168&isSelect=Software)版本实现的
+当前基于  [OpenHarmony Cangjie Mobile1.1.0.B100](https://cmc-szv.clouddragon.huawei.com/cmcversion/index/releaseView?deltaId=10344368806823168&isSelect=Software)版本实现的
 
 ## 开源协议
 
