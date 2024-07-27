@@ -1,6 +1,5 @@
 /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
-
 package editorkit.treesitter
 
 foreign {
@@ -42,6 +41,22 @@ foreign {
     func tree_sitter_tsx(): CPointer<Unit>
     func tree_sitter_rust(): CPointer<Unit>
     func tree_sitter_python(): CPointer<Unit>
+    func tree_sitter_php(): CPointer<Unit>
+    func tree_sitter_ruby(): CPointer<Unit>
+    func tree_sitter_sql(): CPointer<Unit>
+    func tree_sitter_lua(): CPointer<Unit>
+    func tree_sitter_dart(): CPointer<Unit>
+    func tree_sitter_elixir(): CPointer<Unit>
+    func tree_sitter_erlang(): CPointer<Unit>
+    func tree_sitter_scala(): CPointer<Unit>
+    func tree_sitter_html(): CPointer<Unit>
+    func tree_sitter_racket(): CPointer<Unit>
+    func tree_sitter_bash(): CPointer<Unit>
+    func tree_sitter_objc(): CPointer<Unit>
+    func tree_sitter_objcpp(): CPointer<Unit>
+    func tree_sitter_haskell(): CPointer<Unit>
+    func tree_sitter_perl(): CPointer<Unit>
+    func tree_sitter_r(): CPointer<Unit>
 }
 
 @C

@@ -191,7 +191,200 @@ public:
 
     }
 };"""
-             case LANGUAGETYPE.OTHERS => return """
+            case LANGUAGETYPE.PHP => """
+<?php
+
+class Solution {
+
+    /**
+     * @param Integer[] $nums
+     * @param Integer $target
+     * @return Integer[]
+     */
+    function twoSum($nums, $target) {
+
+    }
+}
+?>"""
+            case LANGUAGETYPE.RUBY => """
+# @param {Integer[]} nums
+# @param {Integer} target
+# @return {Integer[]}
+def two_sum(nums, target)
+
+end"""
+            case LANGUAGETYPE.SQL => """
+-- 如果test数据库不存在，就创建test数据库：
+CREATE DATABASE IF NOT EXISTS test;
+
+-- 切换到test数据库
+USE test;
+
+-- 删除classes表和students表（如果存在）：
+DROP TABLE IF EXISTS classes;
+DROP TABLE IF EXISTS students;
+
+-- 创建classes表：
+CREATE TABLE classes (
+id BIGINT NOT NULL AUTO_INCREMENT,
+name VARCHAR(100) NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 创建students表：
+CREATE TABLE students (
+id BIGINT NOT NULL AUTO_INCREMENT,
+class_id BIGINT NOT NULL,
+name VARCHAR(100) NOT NULL,
+gender VARCHAR(1) NOT NULL,
+score INT NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 插入classes记录：
+INSERT INTO classes(id, name) VALUES (1, '一班');
+INSERT INTO classes(id, name) VALUES (2, '二班');
+INSERT INTO classes(id, name) VALUES (3, '三班');
+INSERT INTO classes(id, name) VALUES (4, '四班');
+
+-- 插入students记录：
+INSERT INTO students (id, class_id, name, gender, score) VALUES (1, 1, '小明', 'M', 90);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (2, 1, '小红', 'F', 95);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (3, 1, '小军', 'M', 88);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (4, 1, '小米', 'F', 73);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (5, 2, '小白', 'F', 81);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (6, 2, '小兵', 'M', 55);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (7, 2, '小林', 'M', 85);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (8, 3, '小新', 'F', 91);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (9, 3, '小王', 'M', 89);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (10, 3, '小丽', 'F', 85);
+
+-- OK:
+SELECT 'ok' as 'result:';"""
+            case LANGUAGETYPE.DART => """
+class Solution {
+  List<int> twoSum(List<int> nums, int target) {
+
+  }
+}"""
+            case LANGUAGETYPE.SCALA => """
+object Solution {
+    def twoSum(nums: Array[Int], target: Int): Array[Int] = {
+
+    }
+}"""
+            case LANGUAGETYPE.ERLANG => """
+-spec two_sum(Nums :: [integer()], Target :: integer()) -> [integer()].
+two_sum(Nums, Target) ->
+  ."""
+            case LANGUAGETYPE.ELIXIR => """
+defmodule Solution do
+  @spec two_sum(nums :: [integer], target :: integer) :: [integer]
+  def two_sum(nums, target) do
+
+  end
+end"""
+            case LANGUAGETYPE.LUA => """
+functionTable = {}
+testString = "atad atad atad"
+
+function a(param)
+    print("hello " .. param)
+end
+
+functionTable[1] = "a"
+
+load(functionTable[1].."(testString)")()"""
+            case LANGUAGETYPE.RACKET => return """
+(define/contract (two-sum nums target)
+  (-> (listof exact-integer?) exact-integer? (listof exact-integer?))
+  )"""
+            case LANGUAGETYPE.OBJECTIVEC => return """
+#import <Foundation/Foundation.h>
+
+int main(int argc, char *argv[]) {
+
+    @autoreleasepool {
+        NSLog(@"Hello World!");
+    }
+
+   return 0;
+}"""
+            case LANGUAGETYPE.OBJECTIVECPP => return """
+#include <vector>
+
+@interface MyClass : NSObject
+@property (nonatomic, strong) NSString *name;
+@end
+
+@implementation MyClass {
+    std::vector<int> _number;
+}
+
+- (void)doSomething {
+    NSLog(@"Hello, %@, self.name);
+    _numbers.push_back(42);
+}
+@end"""
+            case LANGUAGETYPE.HASKELL => return """
+roots :: (Float, Float, Float) -> (Float, Float)
+roots (a,b,c) = (x1, x2) where
+   x1 = e + sqrt d / (2 * a)
+   x2 = e - sqrt d / (2 * a)
+   d = b * b - 4 * a * c
+   e = - b / (2 * a)
+main = do
+   putStrLn "The roots of our Polynomial equation are:"
+   print (roots(1,-8,6))"""
+            case LANGUAGETYPE.BASH => return """
+#!/bin/bash
+
+echo "Enter username"
+read username
+echo "Enter password"
+read password
+
+if [[ ( $username == "admin" && $password == "secret" ) ]]; then
+echo "valid user"
+else
+echo "invalid user"
+fi"""
+            case LANGUAGETYPE.HTML => return """
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+img {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<img src="html5.gif" alt="HTML5 图标" width="128" height="128">
+
+<img src="html5.gif" alt="HTML5 图标" style="width:128px;height:128px;">
+
+</body>
+</html>"""
+            case LANGUAGETYPE.PERL => return """
+#!/usr/bin/perl
+$age = 25;             # An integer assignment
+$name = "John Paul";   # A string
+$salary = 1445.50;     # A floating point
+print "Age = $age\n";
+print "Name = $name\n";
+print "Salary = $salary\n";
+12345678"""
+            case LANGUAGETYPE.R => return """
+table = data.frame(
+    姓名 = c("张三", "李四"),
+    工号 = c("001","002"),
+    月薪 = c(1000, 2000)
+)
+# 获取数据结构
+str(table)"""
+            case LANGUAGETYPE.OTHERS => return """
 others
 others"""
         }
@@ -201,7 +394,12 @@ others"""
 
     // 测试用户输入不同语言，不同字体大小时候响应情况
     let tabLenArray = [2, 4, 8]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN,
+        LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT,
+        LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.PHP, LANGUAGETYPE.RUBY, LANGUAGETYPE.SQL,
+        LANGUAGETYPE.DART, LANGUAGETYPE.SCALA, LANGUAGETYPE.ERLANG, LANGUAGETYPE.ELIXIR, LANGUAGETYPE.LUA, LANGUAGETYPE.RACKET,
+        LANGUAGETYPE.OBJECTIVEC, LANGUAGETYPE.OBJECTIVECPP, LANGUAGETYPE.HASKELL, LANGUAGETYPE.BASH, LANGUAGETYPE.HTML,
+        LANGUAGETYPE.PERL, LANGUAGETYPE.R, LANGUAGETYPE.OTHERS]
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5, themeName6, themeName7, themeName8, themeName9, themeName10]
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
@@ -215,7 +413,7 @@ others"""
         editorKitController.setFontSize(13)
         editorKitController.setTheme(theme)
         editorKitController.setWidth(380.0)
-        editorKitController.setHeight(300.0)
+        editorKitController.setHeight(600.0)
     }
 
     func build() {
@@ -253,7 +451,7 @@ others"""
                     Button("300vp")
                         .shape(ShapeType.Capsule)
                         .stateEffect(true)
-                        .width(90)
+                        .width(120)
                         .height(25)
                         .backgroundColor(0x317aff)
                         .fontSize(16.fp)
@@ -263,7 +461,7 @@ others"""
                     Button("600vp")
                         .shape(ShapeType.Capsule)
                         .stateEffect(true)
-                        .width(90)
+                        .width(120)
                         .height(25)
                         .backgroundColor(0x317aff)
                         .fontSize(16.fp)

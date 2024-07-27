@@ -1,21 +1,23 @@
 # 介绍
 
-**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题名称(themeName)、代码(template)、代码编辑器高度(subHeight)、代码编辑器宽度(subWidth)、自动缩进(tabLen)、编辑器文本(text)的设置，进而实现代码高亮、滚动条、行号显示、自动补全等功能，当前只支持utf8编码。
+**EditorKit** 是 HarmonyOS 的多语言代码编辑库。用户通过定义EditorKit类对象，实现对语言(language)、字体大小(fontSize)、主题(theme)、编辑器文本(text)、代码编辑器高度(height)、代码编辑器宽度(width)、自动缩进(tabLen)的设置，进而实现代码高亮、滚动条、行号显示、自动补全等功能，当前只支持utf8编码。
 
 注意：当前代码编辑器仅支持输入语法正确的场景进行关键字的高亮显色，如果输入的语法不正确，代码编辑器中的代码可能高亮显色异常。
 
 ## 特性
 
 * 支持代码编辑功能
-* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift、Python、Python3、Rust、JavaScript、TypeScript、C#、C++语言
+* 支持代码高亮功能，当前支持C、Cangjie、Go、Java、Kotlin、Swift、Python、Python3、Rust、JavaScript、TypeScript、C#、C++、PHP、Ruby、SQL、Dart、Scala、Erlang、Elixir、Lua、Racket、Objective-C、Objective-C++、Haskell、Bash、HTML、Perl、R语言
 * 支持代码滚动功能
 * 支持行号显示功能
 * 支持自动补全功能
 * 支持自动缩进功能
 * 支持语言切换、模板代码显示功能
+* 支持文本设置功能
+* 支持光标处文本插入功能
 * 支持字体大小设置
 * 支持高亮主题切换
-* 支持代码编辑器高度、代码编辑器宽度、编辑器文本的设置
+* 支持代码编辑器高度、代码编辑器宽度的设置
 
 # 软件架构
 
@@ -30,25 +32,48 @@
 ├── build.py                                 # editorkit编译产物打包脚本
 ├── doc                                      # 文档目录，包括设计文档，API接口文档等
 │   └── editkit_api.md                       # API接口文档
+├── editorkit                                # editorkit 三方库目录
 │   └─src
 │      └─main
 │          ├─cangjie                         # 源码目录
 │          │  ├─src
 │          │  │  ├─editor_kit                # 支持多语言的代码编辑库，为开发者提供便携代码的界面
 │          │  │  ├─language_base             # 语言词法高亮基类
+│          │  │  ├─language_bash             # Bash语言词法高亮归类
 │          │  │  ├─language_c                # C语言词法高亮归类
 │          │  │  ├─language_cj               # Cangjie语言词法高亮归类
-│          │  │  ├─language_language_cpp     # C++语言词法高亮归类
+│          │  │  ├─language_cpp              # C++语言词法高亮归类
 │          │  │  ├─language_csharp           # C#语言词法高亮归类
+│          │  │  ├─language_dart             # Dart语言词法高亮归类
+│          │  │  ├─language_elixir           # Elixir语言词法高亮归类
+│          │  │  ├─language_erlang           # Erlang语言词法高亮归类
 │          │  │  ├─language_go               # Go语言词法高亮归类
+│          │  │  ├─language_haskell          # Haskell语言词法高亮归类
+│          │  │  ├─language_html             # HTML语言词法高亮归类
 │          │  │  ├─language_java             # Java语言词法高亮归类
-│          │  │  ├─language_javascript       # Javascript语言词法高亮归类
+│          │  │  ├─language_javascript       # JavaScript语言词法高亮归类
 │          │  │  ├─language_kotlin           # Kotlin语言词法高亮归类
+│          │  │  ├─language_lua              # Lua语言词法高亮归类
+│          │  │  ├─language_objc             # Objective-C语言词法高亮归类
+│          │  │  ├─language_objcpp           # Objective-C++语言词法高亮归类
+│          │  │  ├─language_perl             # Perl语言词法高亮归类
+│          │  │  ├─language_php              # Php语言词法高亮归类
 │          │  │  ├─language_python           # Python语言词法高亮归类
+│          │  │  ├─language_r                # R语言词法高亮归类
+│          │  │  ├─language_racket           # Racket语言词法高亮归类
+│          │  │  ├─language_ruby             # Ruby语言词法高亮归类
 │          │  │  ├─language_rust             # Rust语言词法高亮归类
+│          │  │  ├─language_scala            # Scala语言词法高亮归类
+│          │  │  ├─language_sql              # Sql语言词法高亮归类
 │          │  │  ├─language_swift            # Swift语言词法高亮归类
 │          │  │  ├─language_typescript       # Typescript语言词法高亮归类
 │          │  │  └─treesitter                # 语言词法解析库封装
+│   └─third_party                            # 词法解析三方库封装
+├── entry
+│   └─src
+│      └─main
+│          ├─cangjie
+│          │  ├─src
 │          │  │  └─index.cj                  # 默认页面
 │          │  │  └─main_ability.cj           # 页面主入口
 │          │  │  └─ability_stage.cj          # ability实体
@@ -102,13 +127,16 @@ from editorkit import editor_kit.*
 定义示例代码如下：
 
 ```
-from ohos import base.*
-from ohos import component.*
-from ohos import state_manage.*
-from ohos import state_macro_manage.*
-from std import collection.*
-from editorkit import editor_kit.*
-from editorkit import editor_kit.editorKitUtils.*
+package ohos_app_cangjie_entry
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import std.collection.*
+import editorkit.editor_kit.*
+import editorkit.editor_kit.editorKitUtils.*
+import editorkit.editor_kit.utils.*
 
 @Entry
 @Component
@@ -119,7 +147,7 @@ class MyView {
 
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
-    var fontSize: Int64 = 16
+    var fontSize: Int64 = 13
 
     var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
@@ -164,7 +192,7 @@ editorKitController.setThemeName(theme)
 editorKitController.getText()
 ```
 
-当前默认语言为C语言，字体大小为16，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新
+当前默认语言为C语言，字体大小为13，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新
 
 ## 约束与限制
 
