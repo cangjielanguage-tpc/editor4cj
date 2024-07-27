@@ -19,11 +19,9 @@ public class EditorKitController {
         private var height!: Float64,
         private var language!: LANGUAGETYPE = LANGUAGETYPE.C,
         private var text!: String = "",
-        private var fontSize!: Int64 = 16,
+        private var fontSize!: Int64 = 13,
         private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
         private var tabLen!: Int64 = 4,
-        private var lineColor!: UInt32 = 0X808080,
-        private var lineBGColor!: UInt32 = 0xFAFAFA
     ) {}
     
     /*
@@ -182,6 +180,22 @@ public enum LANGUAGETYPE {
     | TYPESCRIPT
     | CSHARP
     | CPP
+    | PHP
+    | RUBY
+    | SQL
+    | DART
+    | SCALA
+    | ERLANG
+    | ELIXIR
+    | LUA
+    | RACKET
+    | OBJECTIVEC
+    | OBJECTIVECPP
+    | HASKELL
+    | BASH
+    | HTML
+    | PERL
+    | R
     | OTHERS
 }
 
@@ -200,6 +214,22 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.TYPESCRIPT => "TypeScript"
         case LANGUAGETYPE.CSHARP => "C#"
         case LANGUAGETYPE.CPP => "C++"
+        case LANGUAGETYPE.PHP => "Php"
+        case LANGUAGETYPE.RUBY => "Ruby"
+        case LANGUAGETYPE.SQL => "Sql"
+        case LANGUAGETYPE.DART => "Dart"
+        case LANGUAGETYPE.SCALA => "Scala"
+        case LANGUAGETYPE.ERLANG => "Erlang"
+        case LANGUAGETYPE.ELIXIR => "Elixir"
+        case LANGUAGETYPE.LUA => "Lua"
+        case LANGUAGETYPE.RACKET => "Racket"
+        case LANGUAGETYPE.OBJECTIVEC => "Objc"
+        case LANGUAGETYPE.OBJECTIVECPP => "Objcpp"
+        case LANGUAGETYPE.HASKELL => "Haskell"
+        case LANGUAGETYPE.BASH => "Bash"
+        case LANGUAGETYPE.HTML => "Html"
+        case LANGUAGETYPE.PERL => "Perl"
+        case LANGUAGETYPE.R => "r"
         case LANGUAGETYPE.OTHERS => "Others"
     }
 }
@@ -549,13 +579,16 @@ public class ColorSchemeBuilder {
 以下是使用editorKit 库的一个实例，可以展示代码，以及更改属性（高度，宽度，字体大小，语言，模板，高亮主题）的一种方法。
 
 ```
-from ohos import base.*
-from ohos import component.*
-from ohos import state_manage.*
-from ohos import state_macro_manage.*
-from std import collection.*
-from editorkit import editor_kit.*
-from editorkit import editor_kit.editorKitUtils.*
+package ohos_app_cangjie_entry
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import std.collection.*
+import editorkit.editor_kit.*
+import editorkit.editor_kit.editorKitUtils.*
+import editorkit.editor_kit.utils.*
 
 @Entry
 @Component
@@ -566,7 +599,7 @@ class MyView {
 
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
-    var fontSize: Int64 = 16
+    var fontSize: Int64 = 13
 
     var tabLen: Int64 = 4
     
@@ -701,7 +734,200 @@ public:
 
     }
 };"""
-             case LANGUAGETYPE.OTHERS => return """
+            case LANGUAGETYPE.PHP => """
+<?php
+
+class Solution {
+
+    /**
+     * @param Integer[] $nums
+     * @param Integer $target
+     * @return Integer[]
+     */
+    function twoSum($nums, $target) {
+
+    }
+}
+?>"""
+            case LANGUAGETYPE.RUBY => """
+# @param {Integer[]} nums
+# @param {Integer} target
+# @return {Integer[]}
+def two_sum(nums, target)
+
+end"""
+            case LANGUAGETYPE.SQL => """
+-- 如果test数据库不存在，就创建test数据库：
+CREATE DATABASE IF NOT EXISTS test;
+
+-- 切换到test数据库
+USE test;
+
+-- 删除classes表和students表（如果存在）：
+DROP TABLE IF EXISTS classes;
+DROP TABLE IF EXISTS students;
+
+-- 创建classes表：
+CREATE TABLE classes (
+id BIGINT NOT NULL AUTO_INCREMENT,
+name VARCHAR(100) NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 创建students表：
+CREATE TABLE students (
+id BIGINT NOT NULL AUTO_INCREMENT,
+class_id BIGINT NOT NULL,
+name VARCHAR(100) NOT NULL,
+gender VARCHAR(1) NOT NULL,
+score INT NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 插入classes记录：
+INSERT INTO classes(id, name) VALUES (1, '一班');
+INSERT INTO classes(id, name) VALUES (2, '二班');
+INSERT INTO classes(id, name) VALUES (3, '三班');
+INSERT INTO classes(id, name) VALUES (4, '四班');
+
+-- 插入students记录：
+INSERT INTO students (id, class_id, name, gender, score) VALUES (1, 1, '小明', 'M', 90);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (2, 1, '小红', 'F', 95);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (3, 1, '小军', 'M', 88);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (4, 1, '小米', 'F', 73);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (5, 2, '小白', 'F', 81);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (6, 2, '小兵', 'M', 55);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (7, 2, '小林', 'M', 85);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (8, 3, '小新', 'F', 91);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (9, 3, '小王', 'M', 89);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (10, 3, '小丽', 'F', 85);
+
+-- OK:
+SELECT 'ok' as 'result:';"""
+            case LANGUAGETYPE.DART => """
+class Solution {
+  List<int> twoSum(List<int> nums, int target) {
+
+  }
+}"""
+            case LANGUAGETYPE.SCALA => """
+object Solution {
+    def twoSum(nums: Array[Int], target: Int): Array[Int] = {
+
+    }
+}"""
+            case LANGUAGETYPE.ERLANG => """
+-spec two_sum(Nums :: [integer()], Target :: integer()) -> [integer()].
+two_sum(Nums, Target) ->
+  ."""
+            case LANGUAGETYPE.ELIXIR => """
+defmodule Solution do
+  @spec two_sum(nums :: [integer], target :: integer) :: [integer]
+  def two_sum(nums, target) do
+
+  end
+end"""
+            case LANGUAGETYPE.LUA => """
+functionTable = {}
+testString = "atad atad atad"
+
+function a(param)
+    print("hello " .. param)
+end
+
+functionTable[1] = "a"
+
+load(functionTable[1].."(testString)")()"""
+            case LANGUAGETYPE.RACKET => return """
+(define/contract (two-sum nums target)
+  (-> (listof exact-integer?) exact-integer? (listof exact-integer?))
+  )"""
+            case LANGUAGETYPE.OBJECTIVEC => return """
+#import <Foundation/Foundation.h>
+
+int main(int argc, char *argv[]) {
+
+    @autoreleasepool {
+        NSLog(@"Hello World!");
+    }
+
+   return 0;
+}"""
+            case LANGUAGETYPE.OBJECTIVECPP => return """
+#include <vector>
+
+@interface MyClass : NSObject
+@property (nonatomic, strong) NSString *name;
+@end
+
+@implementation MyClass {
+    std::vector<int> _number;
+}
+
+- (void)doSomething {
+    NSLog(@"Hello, %@, self.name);
+    _numbers.push_back(42);
+}
+@end"""
+            case LANGUAGETYPE.HASKELL => return """
+roots :: (Float, Float, Float) -> (Float, Float)
+roots (a,b,c) = (x1, x2) where
+   x1 = e + sqrt d / (2 * a)
+   x2 = e - sqrt d / (2 * a)
+   d = b * b - 4 * a * c
+   e = - b / (2 * a)
+main = do
+   putStrLn "The roots of our Polynomial equation are:"
+   print (roots(1,-8,6))"""
+            case LANGUAGETYPE.BASH => return """
+#!/bin/bash
+
+echo "Enter username"
+read username
+echo "Enter password"
+read password
+
+if [[ ( $username == "admin" && $password == "secret" ) ]]; then
+echo "valid user"
+else
+echo "invalid user"
+fi"""
+            case LANGUAGETYPE.HTML => return """
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+img {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<img src="html5.gif" alt="HTML5 图标" width="128" height="128">
+
+<img src="html5.gif" alt="HTML5 图标" style="width:128px;height:128px;">
+
+</body>
+</html>"""
+            case LANGUAGETYPE.PERL => return """
+#!/usr/bin/perl
+$age = 25;             # An integer assignment
+$name = "John Paul";   # A string
+$salary = 1445.50;     # A floating point
+print "Age = $age\n";
+print "Name = $name\n";
+print "Salary = $salary\n";
+12345678"""
+            case LANGUAGETYPE.R => return """
+table = data.frame(
+    姓名 = c("张三", "李四"),
+    工号 = c("001","002"),
+    月薪 = c(1000, 2000)
+)
+# 获取数据结构
+str(table)"""
+            case LANGUAGETYPE.OTHERS => return """
 others
 others"""
         }
@@ -709,7 +935,12 @@ others"""
 
     var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text, theme: theme)
     let tabLenArray = [2, 4, 8]
-    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN, LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT, LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.OTHERS]
+    let languageArray = [LANGUAGETYPE.C, LANGUAGETYPE.CANGJIE, LANGUAGETYPE.GO, LANGUAGETYPE.JAVA, LANGUAGETYPE.KOTLIN,
+        LANGUAGETYPE.SWIFT, LANGUAGETYPE.PYTHON, LANGUAGETYPE.PYTHON3, LANGUAGETYPE.RUST, LANGUAGETYPE.JAVASCRIPT,
+        LANGUAGETYPE.TYPESCRIPT, LANGUAGETYPE.CSHARP, LANGUAGETYPE.CPP, LANGUAGETYPE.PHP, LANGUAGETYPE.RUBY, LANGUAGETYPE.SQL,
+        LANGUAGETYPE.DART, LANGUAGETYPE.SCALA, LANGUAGETYPE.ERLANG, LANGUAGETYPE.ELIXIR, LANGUAGETYPE.LUA, LANGUAGETYPE.RACKET,
+        LANGUAGETYPE.OBJECTIVEC, LANGUAGETYPE.OBJECTIVECPP, LANGUAGETYPE.HASKELL, LANGUAGETYPE.BASH, LANGUAGETYPE.HTML,
+        LANGUAGETYPE.PERL, LANGUAGETYPE.R, LANGUAGETYPE.OTHERS]
     let fontSizeArray = [12, 13, 14, 15, 16, 18, 20]
     let themeNameArray = [themeName, themeName2, themeName11, themeName3, themeName4, themeName5]
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
@@ -741,31 +972,31 @@ others"""
                 }
             }.borderWidth(2.vp)
 
-           Column(){
-               Text("高度")
+            Column(){
+                Text("高度")
                    .fontSize(16)
                    .backgroundColor(Color.GRAY)
-               Flex(FlexParams(wrap: FlexWrap.Wrap)) {
-                       Button("300vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(300.0)
-                           })
-                        Button("600vp")
-                           .shape(ShapeType.Capsule)
-                           .stateEffect(true)
-                           .width(120)
-                           .height(25)
-                           .backgroundColor(0x317aff)
-                           .fontSize(16.fp)
-                           .onClick({ =>
-                               editorKitController.setHeight(600.0)
-                           })
+                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    Button("300vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(120)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(300.0)
+                        })
+                    Button("600vp")
+                        .shape(ShapeType.Capsule)
+                        .stateEffect(true)
+                        .width(120)
+                        .height(25)
+                        .backgroundColor(0x317aff)
+                        .fontSize(16.fp)
+                        .onClick({ =>
+                            editorKitController.setHeight(600.0)
+                        })
                 }
             }.borderWidth(2.vp)
 
@@ -1044,11 +1275,10 @@ public class CStyler <: LanguageStyler {
      * 进行c语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult>
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult>
 }
 ```
 
@@ -1076,10 +1306,9 @@ public class CProcessor <: LanguageProcessor {
     * 对spansValue字符串进行C代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的C代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1158,11 +1387,10 @@ public class CJStyler <: LanguageStyler {
      * 进行cangjie语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1190,10 +1418,9 @@ public class CangjieProcessor <: LanguageProcessor {
     * 对spansValue字符串进行Cangjie代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的Cangjie代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1276,11 +1503,10 @@ public class GoStyler <: LanguageStyler {
      * 进行go语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1308,10 +1534,9 @@ public class GoProcessor <: LanguageProcessor {
     * 对spansValue字符串进行go代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的go代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1390,11 +1615,10 @@ public class JavaStyler <: LanguageStyler {
      * 进行java语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1422,10 +1646,9 @@ public class JavaProcessor <: LanguageProcessor {
     * 对spansValue字符串进行java代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的java代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1508,11 +1731,10 @@ public class KotlinStyler <: LanguageStyler {
      * 进行kotlin语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1540,10 +1762,9 @@ public class KotlinProcessor <: LanguageProcessor {
     * 对spansValue字符串进行kotlin代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的kotlin代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1626,11 +1847,10 @@ public class SwiftStyler <: LanguageStyler {
      * 进行Swift语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1658,10 +1878,9 @@ public class SwiftProcessor <: LanguageProcessor {
     * 对spansValue字符串进行swift代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的swift代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1744,11 +1963,10 @@ public class CppStyler <: LanguageStyler {
      * 进行Cpp语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1776,10 +1994,9 @@ public class CppProcessor <: LanguageProcessor {
     * 对spansValue字符串进行cpp代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的cpp代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1863,11 +2080,10 @@ public class CSharpStyler <: LanguageStyler {
      * 进行Csharp语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1895,10 +2111,9 @@ public class CSharpProcessor <: LanguageProcessor {
     * 对spansValue字符串进行csharp代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的csharp代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1981,11 +2196,10 @@ public class PythonStyler <: LanguageStyler {
      * 进行Python语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2013,10 +2227,9 @@ public class PythonProcessor <: LanguageProcessor {
     * 对spansValue字符串进行python代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的python代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2101,11 +2314,10 @@ public class RustStyler <: LanguageStyler {
      * 进行Rust语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2133,10 +2345,9 @@ public class RustProcessor <: LanguageProcessor {
     * 对spansValue字符串进行rust代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的rust代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2221,11 +2432,10 @@ public class JavascriptStyler <: LanguageStyler {
      * 进行javascript语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2253,10 +2463,9 @@ public class JavascriptProcessor <: LanguageProcessor {
     * 对spansValue字符串进行javascript代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的javascript代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2330,7 +2539,7 @@ language_typescript.lexer提供typescript语言代码词法解析及归类相关
 
 #### 1.14.2 主要接口
 
-##### 1.14.2.1 JavascriptStyler
+##### 1.14.2.1 TypescriptStyler
 
 ```
 public class TypescriptStyler <: LanguageStyler {
@@ -2345,11 +2554,10 @@ public class TypescriptStyler <: LanguageStyler {
      * 进行typescript语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2377,10 +2585,9 @@ public class TypescriptProcessor <: LanguageProcessor {
     * 对spansValue字符串进行typescript代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的typescript代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2440,7 +2647,7 @@ function twoSum(nums: number[], target: number): number[] {
 
 #### 1.15.1 介绍
 
-language_cj.lexer提供仓颉代码解析库相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+treesitter提供仓颉代码解析库相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
 
 #### 1.15.2 主要接口
 
@@ -2525,7 +2732,7 @@ public class Languages {
     *
     * 返回值: 指向Typescript语言的结构体指针类型
     */
-    public static func Typescript(): CPointer<Unit> {
+	public static func Typescript(): CPointer<Unit> {
         unsafe { tree_sitter_tsx() }
     }
 
@@ -2538,13 +2745,154 @@ public class Languages {
         unsafe { tree_sitter_rust() }
     }
 
-   /*
+	/*
     * 获得指向Python语言的结构体指针
     *
     * 返回值: 指向Python语言的结构体指针类型
     */
     public static func Python(): CPointer<Unit> {
         unsafe { tree_sitter_python() }
+    }
+    
+ 	/*	
+    * 获得指向Php语言的结构体指针
+    *
+    * 返回值: 指向Php语言的结构体指针类型
+    */
+    public static func Php(): CPointer<Unit> {
+        unsafe { tree_sitter_php() }
+    }
+
+ 	/*	
+    * 获得指向Ruby语言的结构体指针
+    *
+    * 返回值: 指向Ruby语言的结构体指针类型
+    */
+    public static func Ruby(): CPointer<Unit> {
+        unsafe { tree_sitter_ruby() }
+    }
+    
+ 	/*	
+    * 获得指向Sql语言的结构体指针
+    *
+    * 返回值: 指向Sql语言的结构体指针类型
+    */
+    public static func Sql(): CPointer<Unit> {
+        unsafe { tree_sitter_sql() }
+    }
+
+ 	/*	
+    * 获得指向Lua语言的结构体指针
+    *
+    * 返回值: 指向Lua语言的结构体指针类型
+    */
+    public static func Lua(): CPointer<Unit> {
+        unsafe { tree_sitter_lua() }
+    }
+
+ 	/*	
+    * 获得指向Dart语言的结构体指针
+    *
+    * 返回值: 指向Dart语言的结构体指针类型
+    */
+    public static func Dart(): CPointer<Unit> {
+        unsafe { tree_sitter_dart() }
+    }
+ 	/*	
+    * 获得指向Elixir语言的结构体指针
+    *
+    * 返回值: 指向Elixir语言的结构体指针类型
+    */
+    public static func Elixir(): CPointer<Unit> {
+        unsafe { tree_sitter_elixir() }
+    }
+ 	/*	
+    * 获得指向Erlang语言的结构体指针
+    *
+    * 返回值: 指向Erlang语言的结构体指针类型
+    */
+    public static func Erlang(): CPointer<Unit> {
+        unsafe { tree_sitter_erlang() }
+    }
+ 	/*	
+    * 获得指向Scala语言的结构体指针
+    *
+    * 返回值: 指向Scala语言的结构体指针类型
+    */
+    public static func Scala(): CPointer<Unit> {
+        unsafe { tree_sitter_scala() }
+    }
+    
+    /*	
+    * 获得指向Html语言的结构体指针
+    *
+    * 返回值: 指向Html语言的结构体指针类型
+    */
+    public static func Html(): CPointer<Unit> {
+        unsafe { tree_sitter_html() }
+    }
+
+	/*	
+    * 获得指向Bash语言的结构体指针
+    *
+    * 返回值: 指向Bash语言的结构体指针类型
+    */
+    public static func Bash(): CPointer<Unit> {
+        unsafe { tree_sitter_bash() }
+    }
+
+	/*	
+    * 获得指向Racket语言的结构体指针
+    *
+    * 返回值: 指向Racket语言的结构体指针类型
+    */
+    public static func Racket(): CPointer<Unit> {
+        unsafe { tree_sitter_racket() }
+    }
+
+	/*	
+    * 获得指向Objc语言的结构体指针
+    *
+    * 返回值: 指向Objc语言的结构体指针类型
+    */
+    public static func Objc(): CPointer<Unit> {
+        unsafe { tree_sitter_objc() }
+    }
+
+	/*	
+    * 获得指向Objcpp语言的结构体指针
+    *
+    * 返回值: 指向Objcpp语言的结构体指针类型
+    */
+    public static func Objcpp(): CPointer<Unit> {
+        unsafe { tree_sitter_objcpp() }
+    }
+
+	/*	
+    * 获得指向Haskell语言的结构体指针
+    *
+    * 返回值: 指向Haskell语言的结构体指针类型
+    */
+    public static func Haskell(): CPointer<Unit> {
+        unsafe { tree_sitter_haskell() }
+    }
+
+	/*	
+    * 获得指向Perl语言的结构体指针
+    *
+    * 返回值: 指向Perl语言的结构体指针类型
+    */
+    public static func Perl(): CPointer<Unit> {
+        unsafe { tree_sitter_perl() }
+    }
+
+	/*	
+    * 获得指向R语言的结构体指针
+    *
+    * 返回值: 指向R语言的结构体指针类型
+    */
+    public static func R(): CPointer<Unit> {
+        unsafe { tree_sitter_r() }
     }
 }
 ```
@@ -2765,7 +3113,1904 @@ public func parseCode(content: String): Unit {
 }
 ```
 
+### 1.16 language_php.lexer包
 
+#### 1.16.1 介绍
 
+language_php.lexer提供php语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
 
+#### 1.16.2 主要接口
+
+##### 1.16.2.1 PhpStyler
+
+```
+public class PhpStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行php语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.16.2.2 PhpProcessor
+
+```
+public class PhpProcessor <: LanguageProcessor {
+       /*
+        * 获取php代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<PHPTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<PHPTOKEN>>
+
+   /*
+    * 将node的php语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的php代码
+    * 参数 node - php代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - php代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行php代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的php代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.16.3 示例
+
+##### 1.16.3.1 php语言代码词法解析及归类
+
+下面是php语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_php.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+<?php
+
+class Solution {
+
+    /**
+     * @param Integer[] $nums
+     * @param Integer $target
+     * @return Integer[]
+     */
+    function twoSum($nums, $target) {
+
+    }
+}
+?>
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = PhpStyler("Php").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.16.3.2 获得php语言tokenlist列表
+
+下面是获得php语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_php.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+<?php
+
+class Solution {
+
+    /**
+     * @param Integer[] $nums
+     * @param Integer $target
+     * @return Integer[]
+     */
+    function twoSum($nums, $target) {
+
+    }
+}
+?>
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	PhpProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = phpProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.17 language_ruby.lexer包
+
+#### 1.17.1 介绍
+
+language_ruby.lexer提供ruby语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.17.2 主要接口
+
+##### 1.17.2.1 RubyStyler
+
+```
+public class RubyStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行ruby语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.17.2.2 RubyProcessor
+
+```
+public class RubyProcessor <: LanguageProcessor {
+       /*
+        * 获取ruby代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<RUBYTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<RUBYTOKEN>>
+
+   /*
+    * 将node的ruby语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的ruby代码
+    * 参数 node - ruby代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - ruby代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行ruby代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的ruby代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.17.3 示例
+
+##### 1.17.3.1 ruby语言代码词法解析及归类
+
+下面是ruby语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_ruby.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+# @param {Integer[]} nums
+# @param {Integer} target
+# @return {Integer[]}
+def two_sum(nums, target)
+
+end
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = RubyStyler("Ruby").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.17.3.2 获得ruby语言tokenlist列表
+
+下面是获得ruby语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_ruby.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+# @param {Integer[]} nums
+# @param {Integer} target
+# @return {Integer[]}
+def two_sum(nums, target)
+
+end
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	RubyProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = rubyProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.18 language_sql.lexer包
+
+#### 1.18.1 介绍
+
+language_sql.lexer提供sql语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.18.2 主要接口
+
+##### 1.18.2.1 SqlStyler
+
+```
+public class SqlStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行sql语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.18.2.2 SqlProcessor
+
+```
+public class SqlProcessor <: LanguageProcessor {
+       /*
+        * 获取Sql代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<SQLTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<SQLTOKEN>>
+
+   /*
+    * 将node的Sql语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的Sql代码
+    * 参数 node - Sql代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - Sql代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行Sql代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的Sql代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.18.3 示例
+
+##### 1.18.3.1 sql语言代码词法解析及归类
+
+下面是sql语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_sql.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+-- 如果test数据库不存在，就创建test数据库：
+CREATE DATABASE IF NOT EXISTS test;
+
+-- 切换到test数据库
+USE test;
+
+-- 删除classes表和students表（如果存在）：
+DROP TABLE IF EXISTS classes;
+DROP TABLE IF EXISTS students;
+
+-- 创建classes表：
+CREATE TABLE classes (
+id BIGINT NOT NULL AUTO_INCREMENT,
+name VARCHAR(100) NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 创建students表：
+CREATE TABLE students (
+id BIGINT NOT NULL AUTO_INCREMENT,
+class_id BIGINT NOT NULL,
+name VARCHAR(100) NOT NULL,
+gender VARCHAR(1) NOT NULL,
+score INT NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 插入classes记录：
+INSERT INTO classes(id, name) VALUES (1, '一班');
+INSERT INTO classes(id, name) VALUES (2, '二班');
+INSERT INTO classes(id, name) VALUES (3, '三班');
+INSERT INTO classes(id, name) VALUES (4, '四班');
+
+-- 插入students记录：
+INSERT INTO students (id, class_id, name, gender, score) VALUES (1, 1, '小明', 'M', 90);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (2, 1, '小红', 'F', 95);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (3, 1, '小军', 'M', 88);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (4, 1, '小米', 'F', 73);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (5, 2, '小白', 'F', 81);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (6, 2, '小兵', 'M', 55);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (7, 2, '小林', 'M', 85);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (8, 3, '小新', 'F', 91);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (9, 3, '小王', 'M', 89);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (10, 3, '小丽', 'F', 85);
+
+-- OK:
+SELECT 'ok' as 'result:';
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = SqlStyler("Sql").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.18.3.2 获得sql语言tokenlist列表
+
+下面是获得sql语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_Sql.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+-- 如果test数据库不存在，就创建test数据库：
+CREATE DATABASE IF NOT EXISTS test;
+
+-- 切换到test数据库
+USE test;
+
+-- 删除classes表和students表（如果存在）：
+DROP TABLE IF EXISTS classes;
+DROP TABLE IF EXISTS students;
+
+-- 创建classes表：
+CREATE TABLE classes (
+id BIGINT NOT NULL AUTO_INCREMENT,
+name VARCHAR(100) NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 创建students表：
+CREATE TABLE students (
+id BIGINT NOT NULL AUTO_INCREMENT,
+class_id BIGINT NOT NULL,
+name VARCHAR(100) NOT NULL,
+gender VARCHAR(1) NOT NULL,
+score INT NOT NULL,
+PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- 插入classes记录：
+INSERT INTO classes(id, name) VALUES (1, '一班');
+INSERT INTO classes(id, name) VALUES (2, '二班');
+INSERT INTO classes(id, name) VALUES (3, '三班');
+INSERT INTO classes(id, name) VALUES (4, '四班');
+
+-- 插入students记录：
+INSERT INTO students (id, class_id, name, gender, score) VALUES (1, 1, '小明', 'M', 90);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (2, 1, '小红', 'F', 95);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (3, 1, '小军', 'M', 88);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (4, 1, '小米', 'F', 73);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (5, 2, '小白', 'F', 81);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (6, 2, '小兵', 'M', 55);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (7, 2, '小林', 'M', 85);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (8, 3, '小新', 'F', 91);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (9, 3, '小王', 'M', 89);
+INSERT INTO students (id, class_id, name, gender, score) VALUES (10, 3, '小丽', 'F', 85);
+
+-- OK:
+SELECT 'ok' as 'result:';
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	PhpProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = SqlProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.19 language_dart.lexer包
+
+#### 1.19.1 介绍
+
+language_dart.lexer提供dart语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.19.2 主要接口
+
+##### 1.19.2.1 DartStyler
+
+```
+public class DartStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行dart语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.19.2.2 DartProcessor
+
+```
+public class DartProcessor <: LanguageProcessor {
+       /*
+        * 获取dart代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<DARTTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<DARTTOKEN>>
+
+   /*
+    * 将node的dart语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的dart代码
+    * 参数 node - dart代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - dart代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行dart代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的dart代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.19.3 示例
+
+##### 1.19.3.1 dart语言代码词法解析及归类
+
+下面是dart语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_dart.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+class Solution {
+  List<int> twoSum(List<int> nums, int target) {
+
+  }
+}
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = DartStyler("Dart").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.19.3.2 获得dart语言tokenlist列表
+
+下面是获得dart语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_dart.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+class Solution {
+  List<int> twoSum(List<int> nums, int target) {
+
+  }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	DartProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = dartProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.20 language_scala.lexer包
+
+#### 1.20.1 介绍
+
+language_scala.lexer提供scala语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.20.2 主要接口
+
+##### 1.20.2.1 ScalaStyler
+
+```
+public class ScalaStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行scala语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.20.2.2 ScalaProcessor
+
+```
+public class ScalaProcessor <: LanguageProcessor {
+       /*
+        * 获取scala代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<SCALATOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<SCALATOKEN>>
+
+   /*
+    * 将node的scala语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的scala代码
+    * 参数 node - scala代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - scala代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行scala代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的scala代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.20.3 示例
+
+##### 1.20.3.1 scala语言代码词法解析及归类
+
+下面是scala语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_scala.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+object Solution {
+    def twoSum(nums: Array[Int], target: Int): Array[Int] = {
+
+    }
+}
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = ScalaStyler("Scala").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.20.3.2 获得scala语言tokenlist列表
+
+下面是获得scala语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_scala.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+object Solution {
+    def twoSum(nums: Array[Int], target: Int): Array[Int] = {
+
+    }
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	ScalaProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = scalaProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.21 language_erlang.lexer包
+
+#### 1.21.1 介绍
+
+language_erlang.lexer提供erlang语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.21.2 主要接口
+
+##### 1.21.2.1 ErlangStyler
+
+```
+public class ErlangStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行erlang语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.21.2.2 ErlangProcessor
+
+```
+public class ErlangProcessor <: LanguageProcessor {
+       /*
+        * 获取erlang代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<ERLANGTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<ERLANGTOKEN>>
+
+   /*
+    * 将node的erlang语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的erlang代码
+    * 参数 node - erlang代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - erlang代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行erlang代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的erlang代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.21.3 示例
+
+##### 1.21.3.1 erlang语言代码词法解析及归类
+
+下面是erlang语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_erlang.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+-spec two_sum(Nums :: [integer()], Target :: integer()) -> [integer()].
+two_sum(Nums, Target) ->
+  .
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = ErlangStyler("Erlang").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.21.3.2 获得erlang语言tokenlist列表
+
+下面是获得erlang语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_erlang.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+-spec two_sum(Nums :: [integer()], Target :: integer()) -> [integer()].
+two_sum(Nums, Target) ->
+  .
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	ErlangProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = erlangProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.22 language_elixir.lexer包
+
+#### 1.22.1 介绍
+
+language_elixir.lexer提供elixir语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.22.2 主要接口
+
+##### 1.22.2.1 ElixirStyler
+
+```
+public class ElixirStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行elixir语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.22.2.2 ElixirProcessor
+
+```
+public class ElixirProcessor <: LanguageProcessor {
+       /*
+        * 获取elixir代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<ELIXIRTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<ELIXIRTOKEN>>
+
+   /*
+    * 将node的elixir语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的elixir代码
+    * 参数 node - elixir代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - elixir代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行elixir代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的elixir代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.22.3 示例
+
+##### 1.22.3.1 elixir语言代码词法解析及归类
+
+下面是elixir语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_elixir.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+defmodule Solution do
+  @spec two_sum(nums :: [integer], target :: integer) :: [integer]
+  def two_sum(nums, target) do
+
+  end
+end
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = ElixirStyler("Elixir").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.22.3.2 获得elixir语言tokenlist列表
+
+下面是获得elixir语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_elixir.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+defmodule Solution do
+  @spec two_sum(nums :: [integer], target :: integer) :: [integer]
+  def two_sum(nums, target) do
+
+  end
+end
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	ElixirProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = elixirProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.23 language_lua.lexer包
+
+#### 1.23.1 介绍
+
+language_lua.lexer提供lua语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.23.2 主要接口
+
+##### 1.23.2.1 LuaStyler
+
+```
+public class LuaStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行lua语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.23.2.2 LuaProcessor
+
+```
+public class LuaProcessor <: LanguageProcessor {
+       /*
+        * 获取lua代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<LUATOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<LUATOKEN>>
+
+   /*
+    * 将node的lua语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的lua代码
+    * 参数 node - lua代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - lua代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行lua代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的lua代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.23.3 示例
+
+##### 1.23.3.1 lua语言代码词法解析及归类
+
+下面是lua语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_lua.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+functionTable = {}
+testString = "atad atad atad"
+
+function a(param)
+    print("hello " .. param)
+end
+
+functionTable[1] = "a"
+
+load(functionTable[1].."(testString)")()
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = LuaStyler("Lua").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.23.3.2 获得lua语言tokenlist列表
+
+下面是获得lua语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_lua.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+functionTable = {}
+testString = "atad atad atad"
+
+function a(param)
+    print("hello " .. param)
+end
+
+functionTable[1] = "a"
+
+load(functionTable[1].."(testString)")()
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	LuaProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = luaProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.24 language_html.lexer包
+
+#### 1.24.1 介绍
+
+language_html.lexer提供html语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.24.2 主要接口
+
+##### 1.24.2.1 HtmlStyler
+
+```
+public class HtmlStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行html语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.24.2.2 HtmlProcessor
+
+```
+public class HtmlProcessor <: LanguageProcessor {
+       /*
+        * 获取html代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<HTMLTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<HTMLTOKEN>>
+
+   /*
+    * 将node的html语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的html代码
+    * 参数 node - html代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - html代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行html代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的html代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.24.3 示例
+
+##### 1.24.3.1 html语言代码词法解析及归类
+
+下面是html语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_html.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = HtmlStyler("Html").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.24.3.2 获得html语言tokenlist列表
+
+下面是获得html语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_html.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+img {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<img src="html5.gif" alt="HTML5 图标" width="128" height="128">
+
+<img src="html5.gif" alt="HTML5 图标" style="width:128px;height:128px;">
+
+</body>
+</html>
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	HtmlProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = htmlProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.25 language_bash.lexer包
+
+#### 1.25.1 介绍
+
+language_bash.lexer提供bash语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.25.2 主要接口
+
+##### 1.25.2.1 BashStyler
+
+```
+public class BashStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行bash语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.25.2.2 BashProcessor
+
+```
+public class BashProcessor <: LanguageProcessor {
+       /*
+        * 获取bash代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<BASHTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<BASHTOKEN>>
+
+   /*
+    * 将node的bash语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的bash代码
+    * 参数 node - bash代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - bash代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行bash代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的bash代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.25.3 示例
+
+##### 1.25.3.1 bash语言代码词法解析及归类
+
+下面是bash语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_bash.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = BashStyler("Bash").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.25.3.2 获得bash语言tokenlist列表
+
+下面是获得bash语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_bash.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+#!/bin/bash
+
+echo "Enter username"
+read username
+echo "Enter password"
+read password
+
+if [[ ( $username == "admin" && $password == "secret" ) ]]; then
+echo "valid user"
+else
+echo "invalid user"
+fi
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	BashProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = bashProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.26 language_racket.lexer包
+
+#### 1.26.1 介绍
+
+language_racket.lexer提供racket语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.26.2 主要接口
+
+##### 1.26.2.1 RacketStyler
+
+```
+public class RacketStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行racket语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.26.2.2 RacketProcessor
+
+```
+public class RacketProcessor <: LanguageProcessor {
+       /*
+        * 获取racket代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<RACKETTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<RACKETTOKEN>>
+
+   /*
+    * 将node的racket语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的racket代码
+    * 参数 node - racket代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - racket代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行racket代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的racket代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.26.3 示例
+
+##### 1.26.3.1 racket语言代码词法解析及归类
+
+下面是racket语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_racket.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = RacketStyler("Racket").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.26.3.2 获得racket语言tokenlist列表
+
+下面是获得racket语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_racket.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+#!/bin/racket
+
+echo "Enter username"
+read username
+echo "Enter password"
+read password
+
+if [[ ( $username == "admin" && $password == "secret" ) ]]; then
+echo "valid user"
+else
+echo "invalid user"
+fi
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	RacketProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = racketProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.27 language_objc.lexer包
+
+#### 1.27.1 介绍
+
+language_objc.lexer提供objc语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.27.2 主要接口
+
+##### 1.27.2.1 ObjCStyler
+
+```
+public class ObjCStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行objc语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.27.2.2 ObjCProcessor
+
+```
+public class ObjCProcessor <: LanguageProcessor {
+       /*
+        * 获取objc代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<OBJCTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<OBJCTOKEN>>
+
+   /*
+    * 将node的objc语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的objc代码
+    * 参数 node - objc代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - objc代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行objc代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的objc代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.27.3 示例
+
+##### 1.27.3.1 objc语言代码词法解析及归类
+
+下面是objc语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_objc.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = ObjCStyler("ObjC").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.27.3.2 获得objc语言tokenlist列表
+
+下面是获得objc语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_objc.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+#import <Foundation/Foundation.h>
+
+int main(int argc, char *argv[]) {
+
+    @autoreleasepool {
+        NSLog(@"Hello World!");
+    }
+
+   return 0;
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	ObjCProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = objcProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.28 language_objcpp.lexer包
+
+#### 1.28.1 介绍
+
+language_objcpp.lexer提供objcpp语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.28.2 主要接口
+
+##### 1.28.2.1 ObjCppStyler
+
+```
+public class ObjCppStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行objcpp语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.28.2.2 ObjCppProcessor
+
+```
+public class ObjCppProcessor <: LanguageProcessor {
+       /*
+        * 获取objcpp代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<OBJCPPTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<OBJCPPTOKEN>>
+
+   /*
+    * 将node的objcpp语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的objcpp代码
+    * 参数 node - objcpp代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - objcpp代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行objcpp代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的objcpp代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.28.3 示例
+
+##### 1.28.3.1 objcpp语言代码词法解析及归类
+
+下面是objcpp语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_objcpp.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = ObjCppStyler("ObjCpp").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.28.3.2 获得objcpp语言tokenlist列表
+
+下面是获得objcpp语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_objcpp.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+#import <Foundation/Foundation.h>
+
+int main(int argc, char *argv[]) {
+
+    @autoreleasepool {
+        NSLog(@"Hello World!");
+    }
+
+   return 0;
+}
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	ObjCppProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = objcppProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.29 language_haskell.lexer包
+
+#### 1.29.1 介绍
+
+language_haskell.lexer提供haskell语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.29.2 主要接口
+
+##### 1.29.2.1 HaskellStyler
+
+```
+public class HaskellStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行haskell语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.29.2.2 HaskellProcessor
+
+```
+public class HaskellProcessor <: LanguageProcessor {
+       /*
+        * 获取haskell代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<HASKELLTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<HASKELLTOKEN>>
+
+   /*
+    * 将node的haskell语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的haskell代码
+    * 参数 node - haskell代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - haskell代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行haskell代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的haskell代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.29.3 示例
+
+##### 1.29.3.1 haskell语言代码词法解析及归类
+
+下面是haskell语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_haskell.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = HaskellStyler("Haskell").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.29.3.2 获得haskell语言tokenlist列表
+
+下面是获得haskell语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_haskell.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+roots :: (Float, Float, Float) -> (Float, Float)
+roots (a,b,c) = (x1, x2) where
+   x1 = e + sqrt d / (2 * a)
+   x2 = e - sqrt d / (2 * a)
+   d = b * b - 4 * a * c
+   e = - b / (2 * a)
+main = do
+   putStrLn "The roots of our Polynomial equation are:"
+   print (roots(1,-8,6))
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	HaskellProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = haskellProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.30 language_perl.lexer包
+
+#### 1.30.1 介绍
+
+language_perl.lexer提供perl语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.30.2 主要接口
+
+##### 1.30.2.1 PerlStyler
+
+```
+public class PerlStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行perl语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.30.2.2 PerlProcessor
+
+```
+public class PerlProcessor <: LanguageProcessor {
+       /*
+        * 获取perl代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<PERLTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<PERLTOKEN>>
+
+   /*
+    * 将node的perl语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的perl代码
+    * 参数 node - perl代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - perl代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行perl代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的perl代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.30.3 示例
+
+##### 1.30.3.1 perl语言代码词法解析及归类
+
+下面是perl语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_perl.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = PerlStyler("Perl").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.30.3.2 获得perl语言tokenlist列表
+
+下面是获得perl语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_perl.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+#!/usr/bin/perl
+$age = 25;             # An integer assignment
+$name = "John Paul";   # A string
+$salary = 1445.50;     # A floating point
+print "Age = $age\n";
+print "Name = $name\n";
+print "Salary = $salary\n";
+12345678
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	PerlProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = perlProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
+
+### 1.31 language_r.lexer包
+
+#### 1.31.1 介绍
+
+language_r.lexer提供r语言代码词法解析及归类相关功能的接口，此包中的接口受当前版本仓颉语法限制，跨包调用接口需用public修饰，实际为内部接口，不对外使用。
+
+#### 1.31.2 主要接口
+
+##### 1.31.2.1 RStyler
+
+```
+public class RStyler <: LanguageStyler {
+	/*
+     * 构造方法
+     * 
+     * 参数 String - 编程语言名称
+     */
+    public init(languageName: String)
+
+	/*
+     * 进行r语言代码词法分析及归类
+     * 
+     * 参数 String - 代码上下文
+     * 参数 oldTree - 代码语法树
+     * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
+     */
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
+}
+```
+
+##### 1.31.2.2 RProcessor
+
+```
+public class RProcessor <: LanguageProcessor {
+       /*
+        * 获取r代码解析后的token列表
+        *
+        * 返回值: ArrayList<TokenInfo<RTOKEN>>
+        */
+	public func getTokenList(): ArrayList<TokenInfo<RTOKEN>>
+
+   /*
+    * 将node的r语言解析结果TokenInfo插入tokenList列表
+    *
+    * 参数 source - 待解析的r代码
+    * 参数 node - r代码解析树tree-sitter中的当前解析节点node
+    * 参数 parent - r代码解析树tree-sitter中的当前解析节点的父节点
+    */
+	public func pushTokenList(source: CString, node: Node, parent: Option<Node>): Unit
+
+   /*
+    * 对spansValue字符串进行r代码解析，并将解析结果放置于tokenList列表
+    *
+    * 参数 spansValue - 待解析的r代码
+    * 参数 oldTree - 代码语法树
+    */
+	public func execute(spansValue: String, oldTree: Tree): Unit
+}
+```
+
+#### 1.31.3 示例
+
+##### 1.31.3.1 r语言代码词法解析及归类
+
+下面是r语言代码词法解析及归类的用例，代码如下
+
+```
+from editorkit import language_r.lexer.*
+from editorkit import treesitter.*
+
+main() {
+	var codeTemplate: String = """
+function twoSum(nums: number[], target: number): number[] {
+
+};
+"""
+	var lineStart = 0
+	var lineEnd = codeTemplate.size
+	var typeList: ArrayList<SyntaxHighlightResult> = RStyler("R").execute(codeTemplate, lineStart, lineEnd)
+	println("typeList size is ${typeList.size}")
+}
+```
+
+##### 1.31.3.2 获得r语言tokenlist列表
+
+下面是获得r语言tokenlist列表的用例，代码如下：
+
+```
+from editorkit import language_r.lexer
+
+ main() {
+ 	var codeTemplate: String = """
+table = data.frame(
+    姓名 = c("张三", "李四"),
+    工号 = c("001","002"),
+    月薪 = c(1000, 2000)
+)
+# 获取数据结构
+str(table)
+ """
+    var lineStart = 0
+	var lineEnd = codeTemplate.size
+ 	RProcessor().execute(codeTemplate, lineStart, lineEnd)
+    var lexer = rProcessor.getTokenList()
+    for (tokenInfo in lexer) {
+        println("start byte: ${tokenInfo.getStart()}, end byte: ${tokenInfo.getEnd()")
+    }
+ }
+```
 

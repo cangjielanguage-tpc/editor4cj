@@ -322,7 +322,6 @@ public class EditorKitController {
         this.lineCount = array.size
         getTextCompWidth()
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
-        this.constraintWidth = this.width - getCompWidth() - this.padLen
         for (i in curLine..array.size) {
             this.lines.append(LineInfo(count))
             if (i >= this.lines.size) {
