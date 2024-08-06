@@ -79,25 +79,7 @@ public class EditorKitController {
     public func setLanguageAndText(language: LANGUAGETYPE, text: String) {
         setPopWindowHidden()
         this.language = language
-        this.text = text
-        this.runeArray = this.text.toRuneArray()
-        if (this.editorKit.isNone()) {
-            return
-        }
-        this.editorKit.getOrThrow().scrollOffset = 0.0
-        this.editorKit.getOrThrow().scrollY = 0.0
-        this.editorKit.getOrThrow().setScrollTop()
-        this.editorKit.getOrThrow().controller.deleteSpans()
-        this.editorKit.getOrThrow().controller.addTextSpan(
-            value: this.text,
-            options: RichEditorTextSpanOptions(
-                style: RichEditorTextStyle(
-                    fontSize: this.fontSize.vp,
-                    fontColor: theme.textColor,
-                )
-            )
-        )
-        updateDisplay()
+        setTextGeneralProcess(text)
     }
 
     func updateDisplay(idx!: Int64 = -1) {
@@ -109,6 +91,10 @@ public class EditorKitController {
     // 设置文本内容
     public func setText(text: String):Unit {
         setPopWindowHidden()
+        setTextGeneralProcess(text)
+    }
+
+    private func setTextGeneralProcess(text: String) {
         this.text = text
         this.runeArray = this.text.toRuneArray()
         if (this.editorKit.isNone()) {
@@ -129,6 +115,7 @@ public class EditorKitController {
         )
         updateDisplay()
     }
+
 
     // 光标位置插入文本
     public func insertTextOnCursor(str: String, offset!: Option<Int64> = None): Unit {
@@ -316,6 +303,7 @@ public class EditorKitController {
         this.lineCount = array.size
         getTextCompWidth()
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
+        this.constraintWidth = this.width - getCompWidth() - this.padLen
         for (i in curLine..array.size) {
             this.lines.append(LineInfo(count))
             if (i >= this.lines.size) {
@@ -607,37 +595,6 @@ public class EditorKitController {
 
     public func getText(): String {
         return this.text
-    }
-
-    // tmp function for HDC, it will be deleted
-    func getEscapeText(insertOffsetHDC: Int64): Unit {
-        var curText = StringBuilder()
-        if (insertOffsetHDC < this.runeArray.size) {
-            curText.append(this.runeArray[0..insertOffsetHDC])
-            curText.append("\n")
-            curText.append(this.runeArray[insertOffsetHDC..])
-        } else {
-            curText.append(this.text)
-            curText.append("\n")
-        }
-
-        setPopWindowHidden()
-        this.text = curText.toString()
-        this.runeArray = this.text.toRuneArray()
-        if (this.editorKit.isNone()) {
-            return
-        }
-        this.editorKit.getOrThrow().controller.deleteSpans()
-        this.editorKit.getOrThrow().controller.addTextSpan(
-            value: this.text,
-            options: RichEditorTextSpanOptions(
-                style: RichEditorTextStyle(
-                    fontSize: this.fontSize.vp,
-                    fontColor: theme.textColor,
-                )
-            )
-        )
-        this.editorKit.getOrThrow().controller.setCaretOffset(insertOffsetHDC)
     }
 
     // 获取全量文本
