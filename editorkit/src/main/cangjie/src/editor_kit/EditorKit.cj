@@ -73,7 +73,7 @@ public class EditorKit {
         return ArrayList<Int64>(Array(num, item: 0))
     }
 
-    protected func onAppear() {
+    protected override func aboutToAppear() {
         editorKitController.bindEditorKit(this)
     }
 

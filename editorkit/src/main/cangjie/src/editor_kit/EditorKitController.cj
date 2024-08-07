@@ -39,6 +39,7 @@ public class EditorKitController {
     private var suffix = ""
     private var runeArray: Array<Rune> = Array<Rune>()
     private let timer = Box<?Timer>(Option<Timer>.None)
+    private let timer1 = Box<?Timer>(Option<Timer>.None)
     private var constraintWidth: Float64 = 0.0
 
     // 是否滑动
@@ -143,8 +144,10 @@ public class EditorKitController {
             let prefix = String(this.runeArray[start..cursorOffset])
             var newString = ""
             if (prefix.isAsciiBlank() && curLine == 0) {
-                newString = " " * (4 - prefix.size % 4)
+                // 光标前都是空格 && 当前行为首行
+                newString = " " * (this.tabLen - prefix.size % this.tabLen)
             } else if (prefix.isAsciiBlank() && curLine > 0) {
+                // 光标前都是空格 && 当前行非首行
                 var indent = ""
                 let preLineIndentation = getIndentationForLine(curLine - 1)
                 let lang = convertLanguage(this.language) == "Python" || convertLanguage(this.language) == "Python3"
@@ -155,19 +158,21 @@ public class EditorKitController {
                 if (lang && start > 0 && start <= this.runeArray.size && ":" == lastValue) {
                     indent = (" " * this.tabLen) + preLineIndentation
                 }
+                // 光标前空格 > 缩进，增加部分空格（与当前tabLen相关）
                 if (prefix.size >= indent.size) {
-                    newString = " " * (4 - prefix.size % 4)
+                    newString = " " * (this.tabLen - (prefix.size - indent.size) % this.tabLen)
                 } else {
                     newString = " " * (indent.size - prefix.size)
                 }
             } else {
+                // 光标前有非空格字符，增加部分空格（与当前tabLen相关）
                 var i = cursorOffset-1
                 var count = 0
                 while (i >= start && i < cursorOffset && this.runeArray[i].toString() == " ") {
                     count += 1
                     i--
                 }
-                newString = " " * (4 - count % 4)
+                newString = " " * (this.tabLen - count % this.tabLen)
             }
             this.addSpan(newString, cursorOffset)
         } else {
@@ -267,9 +272,10 @@ public class EditorKitController {
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
-        timer.value = Timer.once(100 * Duration.millisecond) {
+        timer1.value = Timer.once(100 * Duration.millisecond) {
             spawn(Main) {
                 this.editorKit.getOrThrow().setCursorInView()
+                timer1.value = None
             }
         }
     }
