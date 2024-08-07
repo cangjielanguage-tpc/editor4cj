@@ -405,7 +405,7 @@ others"""
     let textArray = ["text 1","thiewanfia", "china", "this is a luanma", "oh my god", "finish?"]
     let externalKeyboardText = ["{}",".", "#", "+", "<>", "%", "()", "?", "[]", "-", "*", "/"]
 
-    protected func onAppear() {
+    protected override func aboutToAppear() {
         editorKitController.setLanguageAndText(LANGUAGETYPE.C, this.text)
         editorKitController.setText(this.text)
         editorKitController.insertTextOnCursor("")
