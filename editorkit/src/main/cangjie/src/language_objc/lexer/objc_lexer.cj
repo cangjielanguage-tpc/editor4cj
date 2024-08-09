@@ -4,7 +4,7 @@ package editorkit.language_objc.lexer
 
 internal import editorkit.language_base.common.*
 
-let objcTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
+let OBJC_TYPE_ARRAY = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
 "signed", "size_t", "unsigned", "void", "wchar_t", "@protocol", "@end", "@class", "@interface", "@property",
 "id", "instancetype", "self", "Class", "Method", "inline", "in", "out", "inout", "bycopy", "byref", "oneway", 
 "IBOutlet", "strong", "nonatomic", "direct", "readwrite", "readonly", "weak", "copy", "class", "assign", "retain", 
@@ -14,7 +14,7 @@ let objcTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "in
 "@encode", "@implementation", "@synthesize", "@dynamic", "@defs", "__has_include"])
 
 func isObjCType(str: String): Bool {
-    if (objcTypeArr.contains(str)) {
+    if (OBJC_TYPE_ARRAY.contains(str)) {
         return true
     }
     false

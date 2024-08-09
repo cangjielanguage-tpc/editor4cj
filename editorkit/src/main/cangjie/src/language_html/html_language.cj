@@ -13,7 +13,7 @@ public class HtmlLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): HtmlStyler {
         HtmlStyler(this.languageName)
     }
 }

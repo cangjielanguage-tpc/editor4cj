@@ -26,7 +26,7 @@ public class ElixirProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getElixirTokenFromStr(nodeType, nameStr)
+        var tsType = getElixirTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
@@ -50,9 +50,9 @@ public class ElixirProcessor <: LanguageProcessor {
             }
         }
 
-        if (elixirKeyArray.contains(nameStr)) {
+        if (ELIXIR_KEY_ARRAY.contains(nameStr)) {
             tsType = ELIXIRTOKEN.OTHER_KEY
-        } else if (preDefinedArray.contains(nameStr)) {
+        } else if (PREDEFINED_ARRAY.contains(nameStr)) {
             tsType = ELIXIRTOKEN.PREDEFINED
         }
 

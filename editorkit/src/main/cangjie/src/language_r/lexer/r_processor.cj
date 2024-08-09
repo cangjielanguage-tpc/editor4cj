@@ -27,7 +27,7 @@ public class RProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getRTokenFromStr(nodeType, nameStr)
+        var tsType = getRTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {

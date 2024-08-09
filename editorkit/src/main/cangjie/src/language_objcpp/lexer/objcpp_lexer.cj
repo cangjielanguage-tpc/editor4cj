@@ -4,7 +4,7 @@ package editorkit.language_objcpp.lexer
 
 internal import editorkit.language_base.common.*
 
-let objcppTypeArr = Array<String>(["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "signed", "unsigned", "long", "short", "@defs", 
+let OBJCPP_TYPE_ARRAY = Array<String>(["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "signed", "unsigned", "long", "short", "@defs",
 "@protocol", "@class", "@interface", "@end", "private", "public", "protected", "package", "@property", "NS_AVAILABLE", "NS_AVAILABLE_IOS", "API_AVAILABLE", 
 "API_UNAVAILABLE", "API_DEPRECATED", "NS_DEPRECATED_IOS", "NS_SWIFT_NAME", "nonnull", "nullable", "null_resettable", "unsafe_unretained", "null_unspecified",
 "direct", "readwrite", "readonly", "strong", "weak", "copy", "assign", "retain", "atomic", "nonatomic", "class", "@implementation", "@synthesize", "@dynamic",
@@ -13,7 +13,7 @@ let objcppTypeArr = Array<String>(["inline", "in", "out", "inout", "bycopy", "by
 "mutable", "constexpr", "nullptr", "noexcept"])
 
 func isObjCppType(str: String): Bool {
-    if (objcppTypeArr.contains(str)) {
+    if (OBJCPP_TYPE_ARRAY.contains(str)) {
         return true
     }
     false

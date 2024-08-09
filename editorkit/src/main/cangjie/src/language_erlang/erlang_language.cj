@@ -13,7 +13,7 @@ public class ErlangLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): ErlangStyler {
         ErlangStyler(this.languageName)
     }
 }

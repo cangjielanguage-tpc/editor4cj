@@ -313,12 +313,12 @@ public class EditorKit {
         }
 
         if (value != "\n") {
-            editorKitController.updateEditorSpanStyle(index: insertOffset)
+            editorKitController.updateEditorSpanStyle()
         }
 
         editorKitController.findSuffix()
         if (suffix != "" && !isPaste) {
-            editorKitController.updateAutoComplete(popup: true, index: insertOffset, suffix: suffix, scrollY: scrollY)
+            editorKitController.updateAutoComplete(popup: true, index: insertOffset, scrollY: scrollY)
         }
         if (isPaste) {
             editorKitController.updateAutoComplete()
@@ -335,14 +335,14 @@ public class EditorKit {
         isDelete = false
         editorKitController.getFullText()
         editorKitController.getLines(idx: Int64(deleteoffset + 1 - deleteLength))
-        editorKitController.updateEditorSpanStyle(index: deleteoffset)
+        editorKitController.updateEditorSpanStyle()
 
         editorKitController.setPosition(deleteoffset - 1)
         editorKitController.setTempIndex(deleteoffset)
         editorKitController.findSuffix()
 
         if (suffix != "" && !isPaste) {
-            editorKitController.updateAutoComplete(popup: true, index: deleteoffset, suffix: suffix, scrollY: scrollY)
+            editorKitController.updateAutoComplete(popup: true, index: deleteoffset, scrollY: scrollY)
         }
         if (isPaste) {
             editorKitController.updateAutoComplete()

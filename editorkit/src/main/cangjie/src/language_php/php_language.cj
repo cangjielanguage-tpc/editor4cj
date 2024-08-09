@@ -13,7 +13,7 @@ public class PhpLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): PhpStyler {
         PhpStyler(this.languageName)
     }
 }

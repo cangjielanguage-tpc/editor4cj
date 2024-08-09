@@ -13,7 +13,7 @@ public class SwiftLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): SwiftStyler {
         return SwiftStyler(this.languageName)
     }
 }

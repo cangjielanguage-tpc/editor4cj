@@ -13,7 +13,7 @@ public class CLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): CStyler {
         CStyler(this.languageName)
     }
 }

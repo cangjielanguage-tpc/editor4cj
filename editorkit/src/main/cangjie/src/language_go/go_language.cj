@@ -13,7 +13,7 @@ public class GoLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): GoStyler {
         return GoStyler(this.languageName)
     }
 }
