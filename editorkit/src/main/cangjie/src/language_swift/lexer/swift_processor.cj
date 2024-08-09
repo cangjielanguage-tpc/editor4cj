@@ -10,6 +10,7 @@ internal import editorkit.treesitter.*
 
 public class SwiftProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<SWIFTTOKEN>>()
+    private let methodArray = ["function_declaration", "call_expression"]
     private let leafNodeTypes = ["line_string_literal", "shebang_line", "comment", "multiline_comment"]
 
     public func getTokenList() {
@@ -30,7 +31,7 @@ public class SwiftProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "simple_identifier") {
                                         tsType = SWIFTTOKEN.FUNCTION
                                     } else if (pNode.getNodeType().toString() == "raw_str_interpolation" && nodeType == ")") {
                                         tsType = SWIFTTOKEN.DOUBLE_QUOTED_STRING

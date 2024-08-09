@@ -56,7 +56,6 @@ public class ObjCppStyler <: LanguageStyler {
                     | OBJCPPTOKEN.THROW
                     | OBJCPPTOKEN.AUTORELEASEPOOL
                     | OBJCPPTOKEN.SYNCCHRONIZED
-                    | OBJCPPTOKEN.IMPORT
                     | OBJCPPTOKEN.NEW
                     | OBJCPPTOKEN.DELETE
                     | OBJCPPTOKEN.USING
@@ -130,8 +129,9 @@ public class ObjCppStyler <: LanguageStyler {
                                                 syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCPPTOKEN.PLATFORM_VERSION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TAG, tokenInfo.getStart(), tokenInfo.getEnd())
                                                 syntaxHighlightResults.append(syntaxHighlightResult)
-                case OBJCPPTOKEN.PRIMITIVE_TYPE
-                     | OBJCPPTOKEN.TYPE_IDENTIFIER=> var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                case OBJCPPTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+                case OBJCPPTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.ENTITY_REF, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCPPTOKEN.TRUE
                      | OBJCPPTOKEN.FALSE

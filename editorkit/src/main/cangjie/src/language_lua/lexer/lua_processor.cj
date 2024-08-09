@@ -11,6 +11,7 @@ internal import editorkit.treesitter.*
 public class LuaProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<LUATOKEN>>()
     private let methodList = ["function_declaration", "function_call"]
+    private let attrMethodArray = ["method_index_expression", "dot_index_expression"]
 
     public func getTokenList() {
         this.tokenList
@@ -32,6 +33,10 @@ public class LuaProcessor <: LanguageProcessor {
                                 if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (methodList.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = LUATOKEN.METHOD
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = LUATOKEN.METHOD
+                                        }
                                     }
                                 }
             case None => "none"

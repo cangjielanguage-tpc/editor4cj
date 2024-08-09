@@ -112,7 +112,8 @@ public class PythonStyler <: LanguageStyler {
                      | PYTHONTOKEN.EXCEPT_MULTI
                      | PYTHONTOKEN.NONLOCAL
                      | PYTHONTOKEN.MATCH
-                     | PYTHONTOKEN.CASE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                     | PYTHONTOKEN.CASE
+                     | PYTHONTOKEN.OTHER_KEY => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                            syntaxHighlightResults.append(syntaxHighlightResult)
                 case PYTHONTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
                                                       syntaxHighlightResults.append(syntaxHighlightResult)

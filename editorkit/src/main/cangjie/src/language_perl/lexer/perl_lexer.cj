@@ -42,11 +42,11 @@ func getPerlTokenFromStr(str: String, name: String): PERLTOKEN {
         case "return" => PERLTOKEN.RETURN
         case "goto" => PERLTOKEN.GOTO
         case "when" => PERLTOKEN.WHEN
+        case "continue" => PERLTOKEN.CONTINUE
         case "regex_option" | "regex_option_for_substitution" => PERLTOKEN.REGEX_OPTION
         
-        // case "nil" | "null" => PERLTOKEN.NULL
-        // case "true" => PERLTOKEN.TRUE
-        // case "false" => PERLTOKEN.FALSE
+        case "true" => PERLTOKEN.TRUE
+        case "false" => PERLTOKEN.FALSE
 
         case "scalar_variable" | "special_scalar_variable" => PERLTOKEN.QUANTIFIED_VARIABLES
 
@@ -118,12 +118,13 @@ func getPerlTokenFromStr(str: String, name: String): PERLTOKEN {
         case "$" => PERLTOKEN.DOLLAR
         case "#" => PERLTOKEN.POUND
         case ";" => PERLTOKEN.SEMICOLON
+        case "?" => PERLTOKEN.QUEST
         case "and" | "or" | "xor" | "not" => PERLTOKEN.SOPERATOR
         case "fat_comma" => PERLTOKEN.FAT_COMMA
         case "~~" => PERLTOKEN.TILDA_TILDA
         case "//" | "separator_delimiter" | "\\" | "prototype" => PERLTOKEN.SLASH_SLASH
 
-        case "comments" => PERLTOKEN.COMMENT
+        case "comments" | "pod_statement" => PERLTOKEN.COMMENT
 
         case "string_single_quoted" | "string_double_quoted" | "word_list_qw" | "'" | "\"" | "q" | "qq" | "qx" | "`" | "qw" | "heredoc_initializer" |
         "string_q_quoted" | "string_qq_quoted" | "command_qx_quoted" | "backtick_quoted" | "heredoc_end_identifier" => PERLTOKEN.QUOTED_STRING

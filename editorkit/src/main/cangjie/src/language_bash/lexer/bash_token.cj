@@ -86,6 +86,8 @@ public enum BASHTOKEN {
     | FALSE
     | NULL
 
+    | QUANTIFIED_VARIABLES
+
     | QUOTED_STRING
 
     | SEMICOLON

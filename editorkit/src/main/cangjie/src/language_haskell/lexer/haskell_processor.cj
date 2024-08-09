@@ -10,9 +10,10 @@ internal import editorkit.treesitter.*
 
 public class HaskellProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<HASKELLTOKEN>>()
-    private let methodArray = ["import_name", "signature", "export"] //yellow
-    private let operatorArray = ["prefix_id"] //yellow
-    private let variableArray = ["prefix", "quantified_variables", "annotated", "function", "list", "field_name"] //qingse
+    private let methodArray = ["import_name", "export", "function", "signature", "apply"] // yellow
+    private let typeArray = ["class", "instance", "data_type"]
+    private let operatorArray = ["prefix_id"] // yellow
+    private let variableArray = ["prefix", "quantified_variables", "annotated", "list"] // qingse
     private let leafNodeTypes = ["comment", "string"]
     
 
@@ -42,6 +43,10 @@ public class HaskellProcessor <: LanguageProcessor {
                                         tsType = HASKELLTOKEN.SPECIFIED_OPERATORS
                                     } else if (pNode.getNodeType().toString() == "apply" && nodeType == "constructor") {
                                         tsType = HASKELLTOKEN.PRIMITIVE_TYPE
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "name") {
+                                        tsType = HASKELLTOKEN.TYPE_IDENTIFIER
+                                    } else if (pNode.getNodeType().toString() == "data_type" && nodeType == "name") {
+                                        tsType = HASKELLTOKEN.IDENTIFIER
                                     }
                                 }
             case None => "none"

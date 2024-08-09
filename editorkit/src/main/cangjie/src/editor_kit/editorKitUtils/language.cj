@@ -65,7 +65,7 @@ public func convertLanguage(language: LANGUAGETYPE): String {
         case LANGUAGETYPE.BASH => "Bash"
         case LANGUAGETYPE.HTML => "Html"
         case LANGUAGETYPE.PERL => "Perl"
-        case LANGUAGETYPE.R => "r"
+        case LANGUAGETYPE.R => "R"
         case LANGUAGETYPE.OTHERS => "Others"
     }
 }

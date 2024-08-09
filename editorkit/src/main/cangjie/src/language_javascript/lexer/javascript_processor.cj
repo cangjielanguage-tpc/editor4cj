@@ -10,6 +10,7 @@ internal import editorkit.treesitter.*
 
 public class JavascriptProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<JAVASCRIPTTOKEN>>()
+    private let methodArray = ["function_declaration", "call_expression"]
     private let leafNodeTypes = ["string", "regex", "comment"]
 
     public func getTokenList() {
@@ -30,13 +31,28 @@ public class JavascriptProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = JAVASCRIPTTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "method_definition" && nodeType == "property_identifier") {
+                                        tsType = JAVASCRIPTTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "member_expression" && nodeType == "property_identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = JAVASCRIPTTOKEN.FUNCTION
+                                        }
                                     }
                                 }
 
             case None => "none"
         }
+
+        if (nodeType == "function" && this.tokenList.size > 2) {
+            let isDotType = printJavascriptTOKEN(this.tokenList[this.tokenList.size-1].getTsType()) == "COLON"
+            let isIdentifierType = printJavascriptTOKEN(this.tokenList[this.tokenList.size-2].getTsType()) == "IDENTIFIER"
+            if (isDotType && isIdentifierType) {
+                this.tokenList[this.tokenList.size-2].setTsType(JAVASCRIPTTOKEN.FUNCTION)
+            }
+        }
+
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 

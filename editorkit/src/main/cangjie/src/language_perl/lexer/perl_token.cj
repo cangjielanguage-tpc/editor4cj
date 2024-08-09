@@ -26,6 +26,7 @@ public enum PERLTOKEN {
     | WHEN
     | REGEX_OPTION
     | KEYWORD
+    | CONTINUE
 
     // such as: my is similar to int
     | PRIMITIVE_TYPE
@@ -35,6 +36,9 @@ public enum PERLTOKEN {
 
     // quantified_variables 
     | QUANTIFIED_VARIABLES
+
+    | TRUE
+    | FALSE
 
     | FUNCTION
 
@@ -108,6 +112,7 @@ public enum PERLTOKEN {
     | FAT_COMMA
     | TILDA_TILDA
     | SLASH_SLASH
+    | QUEST
 
     // Quoted strings include single-quoted strings and double-quoted strings
     | QUOTED_STRING
@@ -142,9 +147,12 @@ public func printPerlTOKEN(perlToken: PERLTOKEN) {
         case PERLTOKEN.WHEN => "WHEN"
         case PERLTOKEN.REGEX_OPTION => "REGEX_OPTION"
         case PERLTOKEN.KEYWORD => "KEYWORD"
+        case PERLTOKEN.CONTINUE => "CONTINUE"
         case PERLTOKEN.PRIMITIVE_TYPE => "PRIMITIVE_TYPE"
         case PERLTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case PERLTOKEN.QUANTIFIED_VARIABLES => "QUANTIFIED_VARIABLES"
+        case PERLTOKEN.TRUE => "TRUE"
+        case PERLTOKEN.FALSE => "FALSE"
         case PERLTOKEN.FUNCTION => "FUNCTION"
         case PERLTOKEN.LPAREN => "LPAREN"
         case PERLTOKEN.RPAREN => "RPAREN"
@@ -216,6 +224,7 @@ public func printPerlTOKEN(perlToken: PERLTOKEN) {
         case PERLTOKEN.FAT_COMMA => "FAT_COMMA"
         case PERLTOKEN.TILDA_TILDA => "TILDA_TILDA"
         case PERLTOKEN.SLASH_SLASH => "SLASH_SLASH"
+        case PERLTOKEN.QUEST => "QUEST"
         case PERLTOKEN.QUOTED_STRING => "QUOTED_STRING"
         case PERLTOKEN.COMMENT => "COMMENT"
         case PERLTOKEN.IDENTIFIER => "IDENTIFIER"

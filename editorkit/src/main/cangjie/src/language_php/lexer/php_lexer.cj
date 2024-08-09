@@ -156,7 +156,7 @@ func getPhpTOKENFromStr(str: String): PHPTOKEN {
         case "@" => PHPTOKEN.AT
         case "variable_name" => PHPTOKEN.VARIABLE_NAME
         case "name" => PHPTOKEN.IDENTIFIER
-        case "string_content" | "\""  => PHPTOKEN.DOUBLE_QUOTED_STRING
+        case "string_content" | "\"" | "encapsed_string" | "string_value" => PHPTOKEN.DOUBLE_QUOTED_STRING
         case "'" | "`" => PHPTOKEN.SINGLE_QUOTED_STRING
         case "comment" => PHPTOKEN.COMMENT
         case _ => PHPTOKEN.BAD_CHARACTER

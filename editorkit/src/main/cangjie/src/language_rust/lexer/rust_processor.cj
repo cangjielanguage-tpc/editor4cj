@@ -1,4 +1,4 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+ /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
 package editorkit.language_rust.lexer
 
@@ -10,6 +10,8 @@ internal import editorkit.treesitter.*
 
 public class RustProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUSTTOKEN>>()
+    private let methodArray = ["function_item", "macro_invocation", "call_expression"]
+    private let attrMethodArray = ["token_tree", "scoped_identifier"]
     private let leafNodeTypes = ["line_comment", "block_comment", "string_literal", "raw_string_literal"]
 
     public func getTokenList() {
@@ -30,8 +32,12 @@ public class RustProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_item" && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = RUSTTOKEN.FUNCTION
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = RUSTTOKEN.FUNCTION
+                                        }
                                     }
                                 }
 

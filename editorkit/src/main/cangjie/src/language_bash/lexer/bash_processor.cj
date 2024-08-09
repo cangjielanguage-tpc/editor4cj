@@ -46,6 +46,13 @@ public class BashProcessor <: LanguageProcessor {
             return
         }
 
+        if (!node.isMissing()) {
+            if (node.getNodeType().toString() == "simple_expansion") {
+                pushTokenList(source, node, parent)
+                return
+            }
+        }
+
         var count: UInt32 = node.getChildCount()
         if (count == 0) {
             let leafIsMissing: Bool = node.isMissing()
