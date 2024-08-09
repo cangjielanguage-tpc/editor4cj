@@ -4,8 +4,11 @@ package editorkit.language_haskell.lexer
 
 internal import editorkit.language_base.common.*
 
+let literalArray = Array<String>(["True", "False"])
+
 let haskellTypeArr = Array<String>(["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified", 
 "as", "hiding", "foreign", "infix", "infixr", "infixl", "family", "representational", "role", "nominal", "export", "phantom", "export", "module", "anyclass", "stock"])
+
 func isHaskellType(str: String): Bool {
     if (haskellTypeArr.contains(str)) {
         return true
@@ -13,9 +16,18 @@ func isHaskellType(str: String): Bool {
     false
 }
 
+func isHaskellLiteralType(str: String): Bool {
+    if (literalArray.contains(str)) {
+        return true
+    }
+    false
+}
+
 func getHaskellTokenFromStr(str: String, name: String): HASKELLTOKEN {
     if (isHaskellType(name)) {
-        return HASKELLTOKEN.PRIMITIVE_TYPE
+        return HASKELLTOKEN.OTHER_KEY
+    } else if (isHaskellLiteralType(name)) {
+        return HASKELLTOKEN.BOOL_LITERAL
     }
 
     var token: HASKELLTOKEN = match (str) {
@@ -62,7 +74,7 @@ func getHaskellTokenFromStr(str: String, name: String): HASKELLTOKEN {
         case "||" => HASKELLTOKEN.OROR
         case "||]" => HASKELLTOKEN.OROR_RBRACK
         case "," => HASKELLTOKEN.COMMA
-        case "operator" | "constructor_operator" => HASKELLTOKEN.OPERATOR
+        case "operator" | "constructor_operator" | "div"=> HASKELLTOKEN.OPERATOR
         case "->" => HASKELLTOKEN.MINUSGT
         case "'" => HASKELLTOKEN.SINGLEQUOTE
         case "`" => HASKELLTOKEN.BACKTICK
@@ -71,7 +83,8 @@ func getHaskellTokenFromStr(str: String, name: String): HASKELLTOKEN {
         case "\\" => HASKELLTOKEN.BACKSLASH
         case "comment" | "haddock" => HASKELLTOKEN.COMMENT
         case "string" | "char" => HASKELLTOKEN.QUOTED_STRING
-        case "constructor" | "e" | "t" | "p" | "d" | "implicit_variable" | "quasiquote_body" => HASKELLTOKEN.IDENTIFIER
+        case "e" | "t" | "p" | "d" | "implicit_variable" | "quasiquote_body" => HASKELLTOKEN.IDENTIFIER
+        case "constructor" => HASKELLTOKEN.FUNCTION
         case "variable" => HASKELLTOKEN.VARIABLE
         case "module_id" => HASKELLTOKEN.IMPORT_ID
         case _ => HASKELLTOKEN.BAD_CHARACTER

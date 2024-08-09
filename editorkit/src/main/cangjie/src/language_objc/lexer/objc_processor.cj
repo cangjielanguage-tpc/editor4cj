@@ -10,8 +10,12 @@ internal import editorkit.treesitter.*
 
 public class ObjCProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<OBJCTOKEN>>()
-    private let methodArray = ["method_declaration", "call_expression"]
-    private let typeArray = ["class_interface", "protocol_declaration", "superclass_reference"]
+    private let methodArray = ["method_declaration", "call_expression", "method_definition",
+                               "function_declarator", "message_expression"]
+    private let attrMethodArray = ["keyword_declarator", "keyword_argument"]
+    private let typeArray = ["class_interface", "protocol_declaration", "superclass_reference",
+                             "class_implementation"]
+    private var typeTokenArray = ArrayList<String>()
     private let leafNodeTypes = ["comment", "string_literal", "char_literal"]
 
     public func getTokenList() {
@@ -34,12 +38,27 @@ public class ObjCProcessor <: LanguageProcessor {
                                 if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = OBJCTOKEN.FUNCTION
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == ":") {
+                                            tsType = OBJCTOKEN.FUNCTION
+                                        }
                                     } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = OBJCTOKEN.TYPE_IDENTIFIER
+                                    } else if (pNode.getNodeType().toString() == "message_expression" && nodeType == "type_identifier") {
+                                        tsType = OBJCTOKEN.IDENTIFIER
                                     }
                                 }
             case None => "none"
         }
+
+        if (printObjCTOKEN(tsType) == "TYPE_IDENTIFIER") {
+            this.typeTokenArray.append(nameStr)
+        } else if (printObjCTOKEN(tsType) == "IDENTIFIER") {
+            if (this.typeTokenArray.contains(nameStr)) {
+                tsType = OBJCTOKEN.TYPE_IDENTIFIER
+            }
+        }
+
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
@@ -87,6 +106,7 @@ public class ObjCProcessor <: LanguageProcessor {
             let rootNode: Node = tree.getRootNode()
 
             this.tokenList.clear()
+            this.typeTokenArray.clear()
             getTokenInfoList(pContent, rootNode, Option<Node>.None)
             oldTree.setTree(tree.clone())
             tree.close()

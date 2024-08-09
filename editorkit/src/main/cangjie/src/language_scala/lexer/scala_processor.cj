@@ -10,6 +10,8 @@ internal import editorkit.treesitter.*
 
 public class ScalaProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<SCALATOKEN>>()
+    private let methodArray = ["call_expression", "function_definition"]
+    private let typeNameArray = ["class_definition", "trait_definition"]
     private let leafNodeTypes = ["comment", "block_comment", "interpolated_string", "character_literal"]
     public func getTokenList() {
         this.tokenList
@@ -29,12 +31,18 @@ public class ScalaProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (["call_expression", "function_definition"].contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = SCALATOKEN.METHOD
+                                    } else if (pNode.getNodeType().toString() == "field_expression" && nodeType == "identifier") {
+                                        if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = SCALATOKEN.METHOD
+                                        }
                                     } else if (pNode.getNodeType().toString() == "annotation") {
                                         tsType = SCALATOKEN.ANNOTATION
                                     } else if (pNode.getNodeType().toString() == "self_type" && nodeType == "identifier") {
                                         tsType = SCALATOKEN.SELF
+                                    } else if (typeNameArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = SCALATOKEN.TYPE_IDENTIFIER
                                     }
                                 }
             case None => "none"

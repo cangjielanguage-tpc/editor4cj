@@ -43,6 +43,7 @@ public class PerlStyler <: LanguageStyler {
                     | PERLTOKEN.RETURN
                     | PERLTOKEN.GOTO
                     | PERLTOKEN.WHEN
+                    | PERLTOKEN.CONTINUE
                     | PERLTOKEN.REGEX_OPTION
                     | PERLTOKEN.KEYWORD => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                               syntaxHighlightResults.append(syntaxHighlightResult)
@@ -112,17 +113,22 @@ public class PerlStyler <: LanguageStyler {
                     | PERLTOKEN.SOPERATOR
                     | PERLTOKEN.FAT_COMMA
                     | PERLTOKEN.TILDA_TILDA
-                    | PERLTOKEN.SLASH_SLASH => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
+                    | PERLTOKEN.SLASH_SLASH
+                    | PERLTOKEN.QUEST => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
                                               syntaxHighlightResults.append(syntaxHighlightResult)
                 case PERLTOKEN.FUNCTION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.METHOD, tokenInfo.getStart(), tokenInfo.getEnd())
                                             syntaxHighlightResults.append(syntaxHighlightResult)
-                case PERLTOKEN.PRIMITIVE_TYPE
-                     | PERLTOKEN.TYPE_IDENTIFIER=> var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+                case PERLTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                 syntaxHighlightResults.append(syntaxHighlightResult)
+                case PERLTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.ENTITY_REF, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                  syntaxHighlightResults.append(syntaxHighlightResult)
                 case PERLTOKEN.QUOTED_STRING => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
                                         syntaxHighlightResults.append(syntaxHighlightResult)
                 case PERLTOKEN.COMMENT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.COMMENT, tokenInfo.getStart(), tokenInfo.getEnd())
                                         syntaxHighlightResults.append(syntaxHighlightResult)
+                case PERLTOKEN.TRUE
+                     | PERLTOKEN.FALSE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
+                                             syntaxHighlightResults.append(syntaxHighlightResult)
                 case PERLTOKEN.SEMICOLON
                      | PERLTOKEN.COMMA
                      | PERLTOKEN.DOT

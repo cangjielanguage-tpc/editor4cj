@@ -61,7 +61,6 @@ func getObjCppTokenFromStr(str: String, name: String): OBJCPPTOKEN {
         case "@throw" => OBJCPPTOKEN.THROW
         case "@autoreleasepool" => OBJCPPTOKEN.AUTORELEASEPOOL
         case "@synchronized" => OBJCPPTOKEN.SYNCCHRONIZED
-        case "#import" => OBJCPPTOKEN.IMPORT
         case "new" => OBJCPPTOKEN.NEW
         case "catch" => OBJCPPTOKEN.CATCH
         case "try" => OBJCPPTOKEN.TRY
@@ -143,7 +142,7 @@ func getObjCppTokenFromStr(str: String, name: String): OBJCPPTOKEN {
         case "not" => OBJCPPTOKEN.SNOT
         case "<=>" => OBJCPPTOKEN.THREE_WAY_COMPARE
 
-        case "#include" | "#define" | "#if" | "#endif" | "#ifdef" | "#ifndef" | "#else" | "#elif" | "preproc_directive" | "defined" => OBJCPPTOKEN.PREPROCESSOR
+        case "#import" | "#include" | "#define" | "#if" | "#endif" | "#ifdef" | "#ifndef" | "#else" | "#elif" | "preproc_directive" | "defined" => OBJCPPTOKEN.PREPROCESSOR
 
         case "comment" => OBJCPPTOKEN.COMMENT
 

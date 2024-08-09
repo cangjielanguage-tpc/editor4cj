@@ -10,6 +10,9 @@ internal import editorkit.treesitter.*
 
 public class CSharpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CSHARPTOKEN>>()
+    private let methodArray = ["constructor_declaration", "local_function_statement", "method_declaration",
+                               "object_creation_expression"]
+    private let attrMethodArray = ["member_access_expression", "qualified_name"]
     private let leafNodeTypes = ["string_literal", "character_literal", "comment"]
 
     public func getTokenList() {
@@ -35,10 +38,14 @@ public class CSharpProcessor <: LanguageProcessor {
                                     let isElifProcessor: Bool = pNode.getNodeType().toString() == "elif_directive" && nodeType == "elif"
                                     if (isIfProcessor || isElseProcessor || isElifProcessor) {
                                         tsType = CSHARPTOKEN.PREPROCESSOR
-                                    } else if (pNode.getNodeType().toString() == "local_function_statement" && nodeType == "identifier") {
+                                    } else if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CSHARPTOKEN.FUNCTION
                                     } else if (["array_type", "variable_declaration"].contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CSHARPTOKEN.PREDEFINED_TYPE
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = CSHARPTOKEN.FUNCTION
+                                        }
                                     }
                                 }
 

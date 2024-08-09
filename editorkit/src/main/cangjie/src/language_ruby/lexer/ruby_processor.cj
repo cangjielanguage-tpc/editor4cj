@@ -10,7 +10,7 @@ internal import editorkit.treesitter.*
 
 public class RubyProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUBYTOKEN>>()
-    private let methodList = ["method", "call"]
+    private let methodList = ["method"]
     private let leafNodeList = ["string", "comment"]
 
     public func getTokenList() {
@@ -31,8 +31,15 @@ public class RubyProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (methodList.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (pNode.getNodeType().toString() == "method" && nodeType == "identifier") {
                                         tsType = RUBYTOKEN.METHOD
+                                    } else if (pNode.getNodeType().toString() == "call" && nodeType == "identifier") {
+                                        let specificMethodArray = ["(", " "]
+                                        if (specificMethodArray.contains(source[Int64(endByte)..Int64(endByte+1)])) {
+                                            tsType = RUBYTOKEN.METHOD
+                                        } else if (startByte >= 1 && source[Int64(startByte-1)..Int64(startByte)] == ".") {
+                                            tsType = RUBYTOKEN.METHOD
+                                        }
                                     }
                                     if (pNode.getNodeType().toString() == "block_parameters" && nodeType == "identifier") {
                                         tsType = RUBYTOKEN.BLOCK
@@ -43,6 +50,9 @@ public class RubyProcessor <: LanguageProcessor {
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 
+        if (nameStr == "a") {
+            AppLog.info("a: ${printRubyTOKEN(tsType)}")
+        }
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {

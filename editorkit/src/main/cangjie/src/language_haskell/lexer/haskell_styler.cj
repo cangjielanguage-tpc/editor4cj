@@ -33,7 +33,8 @@ public class HaskellStyler <: LanguageStyler {
                     | HASKELLTOKEN.ELSE
                     | HASKELLTOKEN.THEN
                     | HASKELLTOKEN.MDO
-                    | HASKELLTOKEN.BY => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                    | HASKELLTOKEN.BY
+                    | HASKELLTOKEN.OTHER_KEY => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.LBRACE
                     | HASKELLTOKEN.RBRACE
@@ -75,12 +76,16 @@ public class HaskellStyler <: LanguageStyler {
                                                             syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
+                case HASKELLTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.ENTITY_REF, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.QUOTED_STRING => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.COMMENT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.COMMENT, tokenInfo.getStart(), tokenInfo.getEnd())
                                             syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.IMPORT_ID => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TAG, tokenInfo.getStart(), tokenInfo.getEnd())
                                             syntaxHighlightResults.append(syntaxHighlightResult)
+                case HASKELLTOKEN.BOOL_LITERAL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                            syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.SEMICOLON
                      | HASKELLTOKEN.COMMA
                      | HASKELLTOKEN.DOT

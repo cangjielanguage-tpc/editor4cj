@@ -39,7 +39,6 @@ public enum OBJCPPTOKEN {
     | THROW
     | AUTORELEASEPOOL
     | SYNCCHRONIZED
-    | IMPORT
     | NEW
     | DELETE
     | USING
@@ -173,7 +172,6 @@ public func printObjCppTOKEN(objcppToken: OBJCPPTOKEN) {
         case OBJCPPTOKEN.THROW => "THROW"
         case OBJCPPTOKEN.AUTORELEASEPOOL => "AUTORELEASEPOOL"
         case OBJCPPTOKEN.SYNCCHRONIZED => "SYNCCHRONIZED"
-        case OBJCPPTOKEN.IMPORT => "IMPORT"
         case OBJCPPTOKEN.NEW => "NEW"
         case OBJCPPTOKEN.DELETE => "DELETE"
         case OBJCPPTOKEN.USING => "USING"

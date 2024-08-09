@@ -10,7 +10,8 @@ internal import editorkit.treesitter.*
 
 public class DartProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<DARTTOKEN>>()
-    private let methodArray = ["function_signature", "expression_statement"]
+    private let methodArray = ["function_signature", "constructor_signature"]
+    private let attrMethodArray = ["unconditional_assignable_selector", "expression_statement", "initialized_variable_definition"]
     private let leafNodeTypes = ["documentation_comment", "comment", "string_literal", "script_tag", "nullable_type"]
 
     public func getTokenList() {
@@ -34,6 +35,10 @@ public class DartProcessor <: LanguageProcessor {
                                 if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = DARTTOKEN.METHOD
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = DARTTOKEN.METHOD
+                                        }
                                     } else if (pNode.getNodeType().toString() == "annotation" && isAnnotation) {
                                         tsType = DARTTOKEN.ANNOTATION
                                     }
