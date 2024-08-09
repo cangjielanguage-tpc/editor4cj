@@ -32,6 +32,10 @@ public class ElixirProcessor <: LanguageProcessor {
                                 if (!pNodeIsMissing) {
                                     if (pNode.getNodeType().toString() == "call" && nodeType == "identifier") {
                                         tsType = ELIXIRTOKEN.METHOD
+                                    } else if (pNode.getNodeType().toString() == "dot" && nodeType == "identifier") {
+                                        if (Int64(endByte+1) < source.size && ["(", " "].contains(source[Int64(endByte)..Int64(endByte+1)])) {
+                                            tsType = ELIXIRTOKEN.METHOD
+                                        }
                                     }
                                 }
             case None => "none"

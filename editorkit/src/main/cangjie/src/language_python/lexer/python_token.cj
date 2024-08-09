@@ -44,6 +44,7 @@ public enum PYTHONTOKEN {
     | NONLOCAL
     | MATCH
     | CASE
+    | OTHER_KEY
 
     | FUNCTION
 
@@ -157,6 +158,7 @@ public func printPythonTOKEN(pythonToken: PYTHONTOKEN): String {
         case PYTHONTOKEN.NONLOCAL => "NONLOCAL"
         case PYTHONTOKEN.MATCH => "MATCH"
         case PYTHONTOKEN.CASE => "CASE"
+        case PYTHONTOKEN.OTHER_KEY => "OTHER_KEY"
         case PYTHONTOKEN.FUNCTION => "FUNCTION"
         case PYTHONTOKEN.TRUE => "TRUE"
         case PYTHONTOKEN.FALSE => "FALSE"

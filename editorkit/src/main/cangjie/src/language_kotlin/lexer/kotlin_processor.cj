@@ -10,6 +10,7 @@ internal import editorkit.treesitter.*
 
 public class KotlinProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<KOTLINTOKEN>>()
+    private let methodArray = ["function_declaration", "call_expression"]
     private let leafNodeTypes = ["character_literal", "shebang_line", "multiline_comment"]
 
     public func getTokenList() {
@@ -30,7 +31,7 @@ public class KotlinProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "simple_identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "simple_identifier") {
                                         tsType = KOTLINTOKEN.FUNCTION
                                     } else if(pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
                                         tsType = KOTLINTOKEN.IDENTIFIER

@@ -11,7 +11,7 @@ internal import editorkit.treesitter.*
 public class TypescriptProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<TYPESCRIPTTOKEN>>()
     private let leafNodeTypes = ["string", "predefined_type", "comment"]
-    private let parentTypes = ["call_expression", "function_declaration"]
+    private let parentTypes = ["call_expression", "function_declaration", "new_expression"]
 
     public func getTokenList() {
         this.tokenList
@@ -33,6 +33,12 @@ public class TypescriptProcessor <: LanguageProcessor {
                                 if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (parentTypes.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = TYPESCRIPTTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "method_definition" && nodeType == "property_identifier") {
+                                        tsType = TYPESCRIPTTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "member_expression" && nodeType == "property_identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = TYPESCRIPTTOKEN.FUNCTION
+                                        }
                                     }
                                 }
 

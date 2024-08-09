@@ -10,7 +10,8 @@ internal import editorkit.treesitter.*
 
 public class PhpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PHPTOKEN>>()
-    private var methodList = ["function_call_expression", "method_declaration","function_definition",  "qualified_name"]
+    private var methodList = ["function_call_expression", "method_declaration","function_definition",  "qualified_name",
+                              "object_creation_expression", "member_call_expression"]
     private var leafNodeList = ["comment", "variable_name"]
 
     public func getTokenList() {
@@ -74,8 +75,8 @@ public class PhpProcessor <: LanguageProcessor {
             let parser = Parser()
             let language = getLanguageFromStr("Php")
             parser.setLanguage(language)
-            var pContent = getProcessedContent(spansValue)
-            pContent = "<?php\n\n" + spansValue + "\n?>"
+            var pContent = "<?php\n\n" + spansValue + "\n?>"
+            pContent = getProcessedContent(pContent)
             var tree: Tree
             if (oldTree.isNull()) {
                 tree = parser.parseString(pContent)

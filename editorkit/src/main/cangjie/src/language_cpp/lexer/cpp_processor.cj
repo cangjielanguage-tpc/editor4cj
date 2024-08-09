@@ -10,6 +10,8 @@ internal import editorkit.treesitter.*
 
 public class CppProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CPPTOKEN>>()
+    private let methodArray = ["function_declarator", "call_expression"]
+    private let attrMethodArray = ["field_initializer", "field_expression"]
     private let leafNodeTypes = ["raw_string_literal", "string_literal", "comment"]
 
     public func getTokenList() {
@@ -30,8 +32,18 @@ public class CppProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_declarator" && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CPPTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "function_declarator" && nodeType == "field_identifier") {
+                                        tsType = CPPTOKEN.FUNCTION
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "field_identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = CPPTOKEN.FUNCTION
+                                        }
+                                    } else if (pNode.getNodeType().toString() == "init_declarator" && nodeType == "identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = CPPTOKEN.FUNCTION
+                                        }
                                     }
                                 }
 

@@ -30,7 +30,11 @@ public class JavaProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "method_declaration" && nodeType == "identifier") {
+                                    if (pNode.getNodeType().toString() == "method_invocation" && nodeType == "identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = JAVATOKEN.FUNCTION
+                                        }
+                                    } else if (pNode.getNodeType().toString() == "method_declaration" && nodeType == "identifier") {
                                         tsType = JAVATOKEN.FUNCTION
                                     }
                                 }

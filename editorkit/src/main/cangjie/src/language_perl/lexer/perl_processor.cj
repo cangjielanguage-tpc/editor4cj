@@ -10,11 +10,13 @@ internal import editorkit.treesitter.*
 
 public class PerlProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PERLTOKEN>>()
-    private let methodArray = ["call_expression", "function_definition", "call_expression_with_bareword"]
+    private let methodArray = ["call_expression", "function_definition", "method_invocation"]
     // such as: class name TYPE_IDENTIFIER
     private let typeArray = ["hash_variable", "array_variable"]
     private let leafNodeTypes = ["comments", "scalar_variable", "special_scalar_variable", "string_single_quoted", "string_double_quoted", "word_list_qw", "string_q_quoted", 
-    "string_qq_quoted", "command_qx_quoted", "backtick_quoted", "heredoc_initializer"]
+    "string_qq_quoted", "command_qx_quoted", "backtick_quoted", "heredoc_initializer", "pod_statement"]
+    private var typeTokenArray = ArrayList<String>()
+    private var methodTokenArray = ArrayList<String>()
 
     public func getTokenList() {
         this.tokenList
@@ -38,10 +40,25 @@ public class PerlProcessor <: LanguageProcessor {
                                         tsType = PERLTOKEN.FUNCTION
                                     } else if (pNode.getNodeType().toString() == "variable_declaration" && typeArray.contains(nodeType)) {
                                         tsType = PERLTOKEN.TYPE_IDENTIFIER
+                                    } else if (pNode.getNodeType().toString() == "package_name" && nodeType == "identifier") {
+                                        tsType = PERLTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
             case None => "none"
         }
+
+        if (printPerlTOKEN(tsType) == "TYPE_IDENTIFIER") {
+            this.typeTokenArray.append(nameStr)
+        } else if (this.typeTokenArray.contains(nameStr)) {
+            tsType = PERLTOKEN.TYPE_IDENTIFIER
+        }
+
+        if (printPerlTOKEN(tsType) == "FUNCTION") {
+            this.methodTokenArray.append(nameStr)
+        } else if (this.methodTokenArray.contains(nameStr)) {
+            tsType = PERLTOKEN.FUNCTION
+        }
+
         if (nameStr == "die") {
             tsType = PERLTOKEN.KEYWORD
         }

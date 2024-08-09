@@ -93,6 +93,8 @@ public class BashStyler <: LanguageStyler {
                                            syntaxHighlightResults.append(syntaxHighlightResult)
                 case BASHTOKEN.QUOTED_STRING => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
                                              syntaxHighlightResults.append(syntaxHighlightResult)
+                case BASHTOKEN.QUANTIFIED_VARIABLES => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.VARIABLE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                       syntaxHighlightResults.append(syntaxHighlightResult)
                 case BASHTOKEN.TRUE
                      | BASHTOKEN.FALSE
                      | BASHTOKEN.NULL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())

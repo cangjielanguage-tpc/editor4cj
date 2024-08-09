@@ -11,6 +11,7 @@ internal import editorkit.treesitter.*
 public class GoProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<GOTOKEN>>()
     private let leafNodeTypes = ["interpreted_string_literal", "comment"]
+    private let methodArray = ["function_declaration", "call_expression"]
 
     public func getTokenList() {
         this.tokenList
@@ -31,7 +32,7 @@ public class GoProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_declaration" && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = GOTOKEN.FUNCTION
                                     }
                                 }

@@ -1,4 +1,4 @@
-/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+ /* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
 
 package editorkit.language_objcpp.lexer
 
@@ -10,9 +10,13 @@ internal import editorkit.treesitter.*
 
 public class ObjCppProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<OBJCPPTOKEN>>()
-    private let methodArray = ["method_declaration", "call_expression"]
-    private let typeArray = ["class_interface", "protocol_declaration", "superclass_reference"]
+    private let methodArray = ["method_declaration", "call_expression", "qualified_identifier",
+                               "method_definition", "function_declarator"]
+    private let attrMethodArray = ["field_expression", "qualified_identifier"]
+    private let typeArray = ["class_interface", "protocol_declaration", "superclass_reference",
+                             "class_implementation"]
     private let leafNodeTypes = ["comment", "string_literal", "char_literal", "user_defined_literal"]
+    private var typeTokenArray = ArrayList<String>()
 
     public func getTokenList() {
         this.tokenList
@@ -34,12 +38,26 @@ public class ObjCppProcessor <: LanguageProcessor {
                                 if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = OBJCPPTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "function_declarator" && nodeType == "field_identifier") {
+                                        tsType = OBJCPPTOKEN.FUNCTION
+                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "field_identifier") {
+                                        if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = OBJCPPTOKEN.FUNCTION
+                                        }
                                     } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = OBJCPPTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
             case None => "none"
         }
+        if (printObjCppTOKEN(tsType) == "TYPE_IDENTIFIER") {
+            this.typeTokenArray.append(nameStr)
+        } else if (printObjCppTOKEN(tsType) == "IDENTIFIER") {
+            if (this.typeTokenArray.contains(nameStr)) {
+                tsType = OBJCPPTOKEN.TYPE_IDENTIFIER
+            }
+        }
+
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 

@@ -10,6 +10,7 @@ internal import editorkit.treesitter.*
 
 public class CProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CTOKEN>>()
+    private let methodArray = ["function_declarator", "call_expression"]
 
     public func getTokenList() {
         this.tokenList
@@ -29,7 +30,7 @@ public class CProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_declarator" && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CTOKEN.FUNCTION
                                     }
                                 }

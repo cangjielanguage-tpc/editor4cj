@@ -10,6 +10,7 @@ internal import editorkit.treesitter.*
 
 public class PythonProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PYTHONTOKEN>>()
+    private let methodArray = ["function_definition", "call"]
     private let leafNodeTypes = ["string", "comment"]
 
     public func getTokenList() {
@@ -30,8 +31,15 @@ public class PythonProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if(pNode.getNodeType().toString() == "function_definition" && nodeType == "identifier") {
+                                    if(methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                        tsType = PYTHONTOKEN.FUNCTION
+                                    } else if (pNode.getNodeType().toString() == "attribute" && nodeType == "identifier") {
+                                        if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                            tsType = PYTHONTOKEN.FUNCTION
+                                        }
+                                        if (nameStr == "self") {
+                                            tsType = PYTHONTOKEN.OTHER_KEY
+                                        }
                                     } else if(pNode.getNodeType().toString() == "type" && nodeType == "identifier") {
                                         tsType = PYTHONTOKEN.TYPE_IDENTIFIER
                                     }
