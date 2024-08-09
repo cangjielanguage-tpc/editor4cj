@@ -26,23 +26,23 @@ public class RacketProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getRacketTokenFromStr(nodeType, nameStr)
+        var tsType = getRacketTokenFromStr(nodeType)
         if (nameStr != "case") {
             match(parent) {
                 case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                     if (!pNodeIsMissing) {
-                                        if (pNode.getNodeType().toString() == "list" && nodeType == "symbol" && this.tokenList.size > 0) {
-                                            if (this.tokenList[this.tokenList.size-1].getName() == "(") {
-                                                tsType = RACKETTOKEN.METHOD
-                                            }
-                                        } 
+                                        if (pNode.getNodeType().toString() == "list" && nodeType == "symbol"
+                                            && this.tokenList.size > 0
+                                            && this.tokenList[this.tokenList.size-1].getName() == "(") {
+                                            tsType = RACKETTOKEN.METHOD
+                                        }
                                     }
                 case None => "none"
             }
         }
-        if (racketKeyArray.contains(nameStr)) {
+        if (RACKET_KEY_ARRAY.contains(nameStr)) {
             tsType = RACKETTOKEN.OTHER_KEY
-        } else if (racketSpecificArray.contains(nameStr)) {
+        } else if (RACKET_SPECIFIC_ARRAY.contains(nameStr)) {
             tsType = RACKETTOKEN.SPECIFIC_CHAR
         } else if (defineNameTypes.contains(nameStr)) {
             tsType = RACKETTOKEN.IDENTIFIER

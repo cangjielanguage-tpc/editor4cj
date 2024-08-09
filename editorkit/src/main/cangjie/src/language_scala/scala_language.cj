@@ -13,7 +13,7 @@ public class ScalaLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): ScalaStyler {
         ScalaStyler(this.languageName)
     }
 }

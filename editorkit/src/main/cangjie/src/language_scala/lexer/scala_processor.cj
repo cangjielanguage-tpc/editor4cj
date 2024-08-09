@@ -27,7 +27,7 @@ public class ScalaProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getScalaTokenFromStr(nodeType, nameStr)
+        var tsType = getScalaTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {

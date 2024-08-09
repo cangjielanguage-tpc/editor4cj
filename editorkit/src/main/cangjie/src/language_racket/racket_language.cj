@@ -13,7 +13,7 @@ public class RacketLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): RacketStyler {
         RacketStyler(this.languageName)
     }
 }

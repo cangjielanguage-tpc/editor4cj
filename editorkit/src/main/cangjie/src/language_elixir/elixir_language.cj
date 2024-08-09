@@ -13,7 +13,7 @@ public class ElixirLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): ElixirStyler {
         ElixirStyler(this.languageName)
     }
 }

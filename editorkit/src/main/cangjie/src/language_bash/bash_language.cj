@@ -13,7 +13,7 @@ public class BashLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): BashStyler {
         BashStyler(this.languageName)
     }
 }

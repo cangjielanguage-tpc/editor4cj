@@ -13,7 +13,7 @@ public class PerlLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): PerlStyler {
         PerlStyler(this.languageName)
     }
 }

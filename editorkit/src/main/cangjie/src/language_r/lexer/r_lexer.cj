@@ -4,7 +4,7 @@ package editorkit.language_r.lexer
 
 internal import editorkit.language_base.common.*
 
-func getRTokenFromStr(str: String, name: String): RTOKEN {
+func getRTokenFromStr(str: String): RTOKEN {
 
     var token: RTOKEN = match (str) {
         // NUMBER

@@ -13,7 +13,7 @@ public class KotlinLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): KotlinStyler {
         return KotlinStyler(this.languageName)
     }
 }

@@ -28,7 +28,7 @@ public class DartProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getDartTokenFromStr(nodeType, nameStr)
+        var tsType = getDartTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 let isAnnotation: Bool = nodeType == "@" || nodeType == "identifier"

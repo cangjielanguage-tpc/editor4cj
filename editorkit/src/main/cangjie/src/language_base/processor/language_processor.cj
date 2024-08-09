@@ -9,25 +9,7 @@ public abstract class LanguageProcessor {
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit
 
-    public open func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
-        if (node.isNull()) {
-            return
-        }
-
-        var count: UInt32 = node.getChildCount()
-        if (count == 0) {
-            let leafIsMissing: Bool = node.isMissing()
-            if (!node.hasError() && !leafIsMissing) {
-                pushTokenList(source, node, parent)
-            }
-            return
-        }
-
-        for (i in 0..count) {
-            var child: Node = node.getChild(i)
-            getTokenInfoList(source, child, node)
-        }
-    }
+    public func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit
 
     public func execute(spansValue: String, oldTree: Tree): Unit
 }

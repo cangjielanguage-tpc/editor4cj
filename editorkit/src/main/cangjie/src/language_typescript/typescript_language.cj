@@ -13,7 +13,7 @@ public class TypescriptLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): TypescriptStyler {
         return TypescriptStyler(this.languageName)
     }
 }

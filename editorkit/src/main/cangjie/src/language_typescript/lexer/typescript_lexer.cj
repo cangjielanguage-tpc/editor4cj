@@ -6,7 +6,6 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
     let typescriptTypeStr: String = str
     var token: TYPESCRIPTTOKEN = match (typescriptTypeStr) {
         case "number" => TYPESCRIPTTOKEN.NUMBER_LITERAL
-
         case "function" => TYPESCRIPTTOKEN.FUNC
         case "prototype" => TYPESCRIPTTOKEN.PROTOTYPE
         case "debugger" => TYPESCRIPTTOKEN.DEBUGGER
@@ -70,7 +69,6 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
         case "abstract" => TYPESCRIPTTOKEN.ABSTRACT
         case "infer" => TYPESCRIPTTOKEN.INFER
         case "satisfies" => TYPESCRIPTTOKEN.SATISFIES
-
         case "class" => TYPESCRIPTTOKEN.CLASS
         case "interface" => TYPESCRIPTTOKEN.INTERFACE
         case "enum" => TYPESCRIPTTOKEN.ENUM
@@ -80,34 +78,28 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
         case "var" => TYPESCRIPTTOKEN.VAR
         case "let" => TYPESCRIPTTOKEN.LET
         case "predefined_type" => TYPESCRIPTTOKEN.PREDEFINED_TYPE
-
         case "true" => TYPESCRIPTTOKEN.TRUE
         case "false" => TYPESCRIPTTOKEN.FALSE
         case "null" => TYPESCRIPTTOKEN.NULL
         case "NaN" => TYPESCRIPTTOKEN.NAN
         case "undefined" => TYPESCRIPTTOKEN.UNDEFINED
-
         case "==" => TYPESCRIPTTOKEN.EQEQ
         case "!=" => TYPESCRIPTTOKEN.NOTEQ
         case "||" => TYPESCRIPTTOKEN.OROR
         case "++" => TYPESCRIPTTOKEN.PLUSPLUS
         case "--" => TYPESCRIPTTOKEN.MINUSMINUS
-
         case "<" => TYPESCRIPTTOKEN.LT
         case "<<" => TYPESCRIPTTOKEN.LTLT
         case "<=" => TYPESCRIPTTOKEN.LTEQ
         case "<<=" => TYPESCRIPTTOKEN.LTLTEQ
-
         case ">" => TYPESCRIPTTOKEN.GT
         case ">>" => TYPESCRIPTTOKEN.GTGT
         case ">>>" => TYPESCRIPTTOKEN.GTGTGT
         case ">=" => TYPESCRIPTTOKEN.GTEQ
         case ">>=" => TYPESCRIPTTOKEN.GTGTEQ
         case ">>>=" => TYPESCRIPTTOKEN.GTGTGTEQ
-
         case "&" => TYPESCRIPTTOKEN.AND
         case "&&" => TYPESCRIPTTOKEN.ANDAND
-
         case "+=" => TYPESCRIPTTOKEN.PLUSEQ
         case "-=" => TYPESCRIPTTOKEN.MINUSEQ
         case "*=" => TYPESCRIPTTOKEN.MULTEQ
@@ -116,7 +108,6 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
         case "|=" => TYPESCRIPTTOKEN.OREQ
         case "^=" => TYPESCRIPTTOKEN.XOREQ
         case "%=" => TYPESCRIPTTOKEN.MODEQ
-
         case "(" => TYPESCRIPTTOKEN.LPAREN
         case ")" => TYPESCRIPTTOKEN.RPAREN
         case "{" => TYPESCRIPTTOKEN.LBRACE
@@ -127,7 +118,6 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
         case "," => TYPESCRIPTTOKEN.COMMA
         case "." => TYPESCRIPTTOKEN.DOT
         case "..." => TYPESCRIPTTOKEN.ELLIPSIS
-
         case "=" => TYPESCRIPTTOKEN.EQ
         case "!" => TYPESCRIPTTOKEN.NOT
         case "~" => TYPESCRIPTTOKEN.TILDE
@@ -152,18 +142,12 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
         case "@" =>  TYPESCRIPTTOKEN.AT
         case "optional_chain" => TYPESCRIPTTOKEN.QUEST_DOT
         case "{|" | "|}" => TYPESCRIPTTOKEN.FLOW_TYPE
-
         case "require" => TYPESCRIPTTOKEN.REQUIRE
-
         case "hash_bang_line" => TYPESCRIPTTOKEN.SHEBANG
-
         case "comment" => TYPESCRIPTTOKEN.COMMENT
-
         case "'" | "\"" | "string_fragment" | "string" => TYPESCRIPTTOKEN.QUOTED_STRING
-
         case "identifier" | "property_identifier" | "<template>" | "</template>" | "target" | "_glimmer_template_content" | "regex_pattern" | "regex_flags" | "_automatic_semicolon" | "html_comment" | "type_identifier" | "global" | "shorthand_property_identifier_pattern" | "nested_identifier" | "unique symbol" => TYPESCRIPTTOKEN.IDENTIFIER
         case "escape_sequence" => TYPESCRIPTTOKEN.WHITESPACE
-
         case _ => TYPESCRIPTTOKEN.BAD_CHARACTER
     }
     token

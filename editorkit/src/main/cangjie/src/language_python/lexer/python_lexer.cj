@@ -2,17 +2,17 @@
 
 package editorkit.language_python.lexer
 
-let pythonTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short", "signed", "size_t", "unsigned", "void", "wchar_t"])
+let PYTHON_TYPE_ARRAY = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short", "signed", "size_t", "unsigned", "void", "wchar_t"])
 func isPythonType(name: String): Bool {
-    if (pythonTypeArr.contains(name)) {
+    if (PYTHON_TYPE_ARRAY.contains(name)) {
         return true
     }
     return false
 }
 
-let pythonFuncArr = Array<String>(["abs", "apply", "bool", "buffer", "callable", "chr", "classmethod", "cmp", "coerce", "compile", "complex", "delattr", "dict", "dir", "divmod", "enumerate", "eval", "execfile", "file", "filter", "getattr", "globals", "hasattr", "hash", "hex", "id", "input", "intern", "isinstance", "issubclass", "iter", "len", "list", "locals", "map", "max", "min", "object", "oct", "open", "ord", "pow", "property", "range", "raw_input", "reduce", "reload", "repr", "round", "setattr", "slice", "staticmethod", "str", "sum", "super", "tuple", "type", "unichr", "unicode", "vars", "xrange", "zip", "print"])
+let PYTHON_FUNC_ARRAY = Array<String>(["abs", "apply", "bool", "buffer", "callable", "chr", "classmethod", "cmp", "coerce", "compile", "complex", "delattr", "dict", "dir", "divmod", "enumerate", "eval", "execfile", "file", "filter", "getattr", "globals", "hasattr", "hash", "hex", "id", "input", "intern", "isinstance", "issubclass", "iter", "len", "list", "locals", "map", "max", "min", "object", "oct", "open", "ord", "pow", "property", "range", "raw_input", "reduce", "reload", "repr", "round", "setattr", "slice", "staticmethod", "str", "sum", "super", "tuple", "type", "unichr", "unicode", "vars", "xrange", "zip", "print"])
 func isPythonFunction(name: String): Bool {
-    if (pythonFuncArr.contains(name)) {
+    if (PYTHON_FUNC_ARRAY.contains(name)) {
         return true
     }
     return false

@@ -13,7 +13,7 @@ public class DartLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): DartStyler {
         DartStyler(this.languageName)
     }
 }

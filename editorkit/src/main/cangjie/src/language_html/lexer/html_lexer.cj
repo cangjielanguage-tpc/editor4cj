@@ -2,7 +2,7 @@
 
 package editorkit.language_html.lexer
 
-func getHtmlTOKENFromStr(str: String, name: String): HTMLTOKEN {
+func getHtmlTOKENFromStr(str: String): HTMLTOKEN {
     let htmlTypeStr: String = str
 
     var token: HTMLTOKEN = match (htmlTypeStr) {

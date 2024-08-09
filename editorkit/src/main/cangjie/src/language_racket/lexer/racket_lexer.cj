@@ -4,10 +4,10 @@ package editorkit.language_racket.lexer
 
 internal import editorkit.language_base.common.*
 
-let racketKeyArray = ["define", "struct", "lambda", "define-syntax"]
-let racketSpecificArray = ["+", "=", "`", "#'", "#`", "#,", "box", "list", "vector", "quasiquote", "unquote", "unsyntax", "unquote-splicing", "unsyntax-splicing"]
+let RACKET_KEY_ARRAY = ["define", "struct", "lambda", "define-syntax"]
+let RACKET_SPECIFIC_ARRAY = ["+", "=", "`", "#'", "#`", "#,", "box", "list", "vector", "quasiquote", "unquote", "unsyntax", "unquote-splicing", "unsyntax-splicing"]
 
-func getRacketTokenFromStr(str: String, name: String): RACKETTOKEN {
+func getRacketTokenFromStr(str: String): RACKETTOKEN {
 
     var token: RACKETTOKEN = match (str) {
         // NUMBER
