@@ -13,7 +13,7 @@ public class HaskellLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): HaskellStyler {
         HaskellStyler(this.languageName)
     }
 }

@@ -13,7 +13,7 @@ public class PythonLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): PythonStyler {
         return PythonStyler(this.languageName)
     }
 }

@@ -13,7 +13,7 @@ public class SqlLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): SqlStyler {
         SqlStyler(this.languageName)
     }
 }

@@ -24,7 +24,7 @@ public class BashProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getBashTokenFromStr(nodeType, nameStr)
+        var tsType = getBashTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {

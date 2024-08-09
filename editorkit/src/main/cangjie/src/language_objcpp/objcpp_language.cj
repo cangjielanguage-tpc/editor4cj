@@ -13,7 +13,7 @@ public class ObjCppLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): ObjCppStyler {
         ObjCppStyler(this.languageName)
     }
 }

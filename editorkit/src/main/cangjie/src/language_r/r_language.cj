@@ -13,7 +13,7 @@ public class RLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): RStyler {
         RStyler(this.languageName)
     }
 }

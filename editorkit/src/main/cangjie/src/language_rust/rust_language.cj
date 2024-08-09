@@ -13,7 +13,7 @@ public class RustLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): RustStyler {
         return RustStyler(this.languageName)
     }
 }

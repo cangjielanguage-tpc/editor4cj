@@ -13,7 +13,7 @@ public class JavaLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): JavaStyler {
         return JavaStyler(this.languageName)
     }
 }

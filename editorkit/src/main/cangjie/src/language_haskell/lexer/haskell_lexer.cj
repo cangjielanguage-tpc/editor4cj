@@ -4,20 +4,19 @@ package editorkit.language_haskell.lexer
 
 internal import editorkit.language_base.common.*
 
-let literalArray = Array<String>(["True", "False"])
-
-let haskellTypeArr = Array<String>(["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified", 
+let LITERAL_ARRAY= Array<String>(["True", "False"])
+let HASKELL_TYPE_ARRAY = Array<String>(["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified",
 "as", "hiding", "foreign", "infix", "infixr", "infixl", "family", "representational", "role", "nominal", "export", "phantom", "export", "module", "anyclass", "stock"])
 
 func isHaskellType(str: String): Bool {
-    if (haskellTypeArr.contains(str)) {
+    if (HASKELL_TYPE_ARRAY.contains(str)) {
         return true
     }
     false
 }
 
 func isHaskellLiteralType(str: String): Bool {
-    if (literalArray.contains(str)) {
+    if (LITERAL_ARRAY.contains(str)) {
         return true
     }
     false

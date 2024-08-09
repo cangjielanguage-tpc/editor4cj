@@ -13,7 +13,7 @@ public class RubyLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): RubyStyler {
         RubyStyler(this.languageName)
     }
 }

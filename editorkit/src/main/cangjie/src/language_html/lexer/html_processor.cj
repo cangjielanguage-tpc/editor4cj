@@ -26,7 +26,7 @@ public class HtmlProcessor <: LanguageProcessor {
             return
         }
 
-        var tsType = getHtmlTOKENFromStr(nodeType, nameStr)
+        var tsType = getHtmlTOKENFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {

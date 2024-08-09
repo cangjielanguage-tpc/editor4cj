@@ -4,7 +4,7 @@ package editorkit.language_c.lexer
 
 internal import editorkit.language_base.common.*
 
-let cFunctionNames = [
+let C_FUNCTION_NAMES = [
     "abort",
     "abs",
     "acos",
@@ -214,16 +214,16 @@ func isCTRIGRAPH(str: String): Bool {
 }
 
 func isCFunctionNames(str: String): Bool {
-    if (cFunctionNames.contains(str)) {
+    if (C_FUNCTION_NAMES.contains(str)) {
         return true
     }
     return false
 }
 
-let cTypeArr = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
+let C_TYPE_ARRAY = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
 "signed", "size_t", "unsigned", "void", "wchar_t"])
 func isCType(str: String): Bool {
-    if (cTypeArr.contains(str)) {
+    if (C_TYPE_ARRAY.contains(str)) {
         return true
     }
     false

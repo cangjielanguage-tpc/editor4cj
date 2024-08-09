@@ -13,7 +13,7 @@ public class LuaLanguage <: Language {
         this.languageName = languageName
     }
 
-    public func getStyler(): LanguageStyler {
+    public func getStyler(): LuaStyler {
         LuaStyler(this.languageName)
     }
 }

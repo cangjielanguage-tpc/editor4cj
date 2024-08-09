@@ -2,25 +2,25 @@
 
 package editorkit.language_cpp.lexer
 
-let trigraphArr = Array<String>(["??=", "??(", "??)", "??/", "??'", "??<", "??>", "??!", "??-"])
+let TRIGRAPH_ARRAY = Array<String>(["??=", "??(", "??)", "??/", "??'", "??<", "??>", "??!", "??-"])
 func isTrigraph(name: String): Bool {
-    if (trigraphArr.contains(name)) {
+    if (TRIGRAPH_ARRAY.contains(name)) {
         return true
     }
     return false
 }
 
-let typeArr = Array<String>(["div_t", "ldiv_t", "size_t", "wchar_t"])
+let TYPE_ARRAY = Array<String>(["div_t", "ldiv_t", "size_t", "wchar_t"])
 func isInternalType(name: String): Bool {
-    if (typeArr.contains(name)) {
+    if (TYPE_ARRAY.contains(name)) {
         return true
     }
     return false
 }
 
-let functionArr = Array<String>(["abort" , "abs" , "acos" , "asctime" , "asin" , "assert" , "atan2" , "atan" , "atexit" , "atof" , "atoi" , "atol" , "bsearch" , "btowc" , "calloc" , "ceil" , "clearerr" , "clock" , "cosh" , "cos" , "ctime" , "difftime" , "div" , "errno" , "exit" , "exp" , "fabs" , "fclose" , "feof" , "ferror" , "fflush" , "fgetc" , "fgetpos" , "fgetwc" , "fgets" , "fgetws" , "floor" , "fmod" , "fopen" , "fprintf" , "fputc" , "fputs" , "fputwc" , "fputws" , "fread" , "free" , "freopen" , "frexp" , "fscanf" , "fseek" , "fsetpos" , "ftell" , "fwprintf" , "fwrite" , "fwscanf" , "getchar" , "getc" , "getenv" , "gets" , "getwc" , "getwchar" , "gmtime" , "isalnum" , "isalpha" , "iscntrl" , "isdigit" , "isgraph" , "islower" , "isprint" , "ispunct" , "isspace" , "isupper" , "isxdigit" , "labs" , "ldexp" , "ldiv" , "localeconv" , "localtime" , "log10" , "log" , "longjmp" , "malloc" , "mblen" , "mbrlen" , "mbrtowc" , "mbsinit" , "mbsrtowcs" , "mbstowcs" , "mbtowc" , "memchr" , "memcmp" , "memcpy" , "memmove" , "memset" , "mktime" , "modf" , "offsetof" , "perror" , "pow" , "printf" , "putchar" , "putc" , "puts" , "putwc" , "putwchar" , "qsort" , "raise" , "rand" , "realloc" , "remove" , "rename" , "rewind" , "scanf" , "setbuf" , "setjmp" , "setlocale" , "setvbuf" , "signal" , "sinh" , "sin" , "sprintf" , "sqrt" , "srand" , "sscanf" , "strcat" , "strchr" , "strcmp" , "strcoll" , "strcpy" , "strcspn" , "strerror" , "strftime" , "strlen" , "strncat" , "strncmp" , "strncpy" , "strpbrk" , "strrchr" , "strspn" , "strstr" , "strtod" , "strtok" , "strtol" , "strtoul" , "strxfrm" , "swprintf" , "swscanf" , "system" , "tanh" , "tan" , "time" , "tmpfile" , "tmpnam" , "tolower" , "toupper" , "ungetc" , "ungetwc" , "va_arg" , "va_end" , "va_start" , "vfprintf" , "vfwprintf" , "vprintf" , "vsprintf" , "vswprintf" , "vwprintf" , "wcrtomb" , "wcscat" , "wcschr" , "wcscmp" , "wcscoll" , "wcscpy" , "wcscspn" , "wcsftime" , "wcslen" , "wcsncat" , "wcsncmp" , "wcsncpy" , "wcspbrk" , "wcsrchr" , "wcsrtombs" , "wcsspn" , "wcsstr" , "wcstod" , "wcstok" , "wcstol" , "wcstombs" , "wcstoul" , "wcsxfrm" , "wctob" , "wctomb" , "wmemchr" , "wmemcmp" , "wmemcpy" , "wmemmove" , "wmemset" , "wprintf" , "wscanf"])
+let FUNCTION_ARRAY = Array<String>(["abort" , "abs" , "acos" , "asctime" , "asin" , "assert" , "atan2" , "atan" , "atexit" , "atof" , "atoi" , "atol" , "bsearch" , "btowc" , "calloc" , "ceil" , "clearerr" , "clock" , "cosh" , "cos" , "ctime" , "difftime" , "div" , "errno" , "exit" , "exp" , "fabs" , "fclose" , "feof" , "ferror" , "fflush" , "fgetc" , "fgetpos" , "fgetwc" , "fgets" , "fgetws" , "floor" , "fmod" , "fopen" , "fprintf" , "fputc" , "fputs" , "fputwc" , "fputws" , "fread" , "free" , "freopen" , "frexp" , "fscanf" , "fseek" , "fsetpos" , "ftell" , "fwprintf" , "fwrite" , "fwscanf" , "getchar" , "getc" , "getenv" , "gets" , "getwc" , "getwchar" , "gmtime" , "isalnum" , "isalpha" , "iscntrl" , "isdigit" , "isgraph" , "islower" , "isprint" , "ispunct" , "isspace" , "isupper" , "isxdigit" , "labs" , "ldexp" , "ldiv" , "localeconv" , "localtime" , "log10" , "log" , "longjmp" , "malloc" , "mblen" , "mbrlen" , "mbrtowc" , "mbsinit" , "mbsrtowcs" , "mbstowcs" , "mbtowc" , "memchr" , "memcmp" , "memcpy" , "memmove" , "memset" , "mktime" , "modf" , "offsetof" , "perror" , "pow" , "printf" , "putchar" , "putc" , "puts" , "putwc" , "putwchar" , "qsort" , "raise" , "rand" , "realloc" , "remove" , "rename" , "rewind" , "scanf" , "setbuf" , "setjmp" , "setlocale" , "setvbuf" , "signal" , "sinh" , "sin" , "sprintf" , "sqrt" , "srand" , "sscanf" , "strcat" , "strchr" , "strcmp" , "strcoll" , "strcpy" , "strcspn" , "strerror" , "strftime" , "strlen" , "strncat" , "strncmp" , "strncpy" , "strpbrk" , "strrchr" , "strspn" , "strstr" , "strtod" , "strtok" , "strtol" , "strtoul" , "strxfrm" , "swprintf" , "swscanf" , "system" , "tanh" , "tan" , "time" , "tmpfile" , "tmpnam" , "tolower" , "toupper" , "ungetc" , "ungetwc" , "va_arg" , "va_end" , "va_start" , "vfprintf" , "vfwprintf" , "vprintf" , "vsprintf" , "vswprintf" , "vwprintf" , "wcrtomb" , "wcscat" , "wcschr" , "wcscmp" , "wcscoll" , "wcscpy" , "wcscspn" , "wcsftime" , "wcslen" , "wcsncat" , "wcsncmp" , "wcsncpy" , "wcspbrk" , "wcsrchr" , "wcsrtombs" , "wcsspn" , "wcsstr" , "wcstod" , "wcstok" , "wcstol" , "wcstombs" , "wcstoul" , "wcsxfrm" , "wctob" , "wctomb" , "wmemchr" , "wmemcmp" , "wmemcpy" , "wmemmove" , "wmemset" , "wprintf" , "wscanf"])
 func isFunction(name: String): Bool {
-    if (functionArr.contains(name)) {
+    if (FUNCTION_ARRAY.contains(name)) {
         return true
     }
     return false

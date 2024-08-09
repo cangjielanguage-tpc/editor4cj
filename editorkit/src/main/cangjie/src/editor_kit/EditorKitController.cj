@@ -139,10 +139,10 @@ public class EditorKitController {
                 let preLineIndentation = getIndentationForLine(curLine - 1)
                 let lang = convertLanguage(this.language) == "Python" || convertLanguage(this.language) == "Python3"
                 let lastValue = getPreLineEnd(this.lines[curLine-1].getStart(), start-1)
-                if (!lang && start > 0 && start <= this.runeArray.size && "{" == lastValue) {
+                if (!lang && start > 0 && start <= this.runeArray.size && lastValue == "{") {
                     indent = (" " * this.tabLen) + preLineIndentation
                 }
-                if (lang && start > 0 && start <= this.runeArray.size && ":" == lastValue) {
+                if (lang && start > 0 && start <= this.runeArray.size && lastValue == ":") {
                     indent = (" " * this.tabLen) + preLineIndentation
                 }
                 // 光标前空格 > 缩进，增加部分空格（与当前tabLen相关）
@@ -406,7 +406,7 @@ public class EditorKitController {
     }
 
     // 用户输入完成后调用此方法，刷新组件
-    func updateEditorSpanStyle(index!: Int32 = -1): Unit {
+    func updateEditorSpanStyle(): Unit {
         if (this.editorKit.isNone()) {
             return
         }
@@ -452,7 +452,7 @@ public class EditorKitController {
         return (start, end)
     }
 
-    func updateAutoComplete(popup!:Bool = false, index!: Int32 = -1, suffix!: String = "", scrollY!: Float64 = 0.0): Unit {
+    func updateAutoComplete(popup!:Bool = false, index!: Int32 = -1, scrollY!: Float64 = 0.0): Unit {
         if (this.editorKit.isNone()) {
             return
         }
@@ -685,7 +685,7 @@ public class EditorKitController {
         )
         getFullText()
         getLines(idx: Int64(tempOffset) - this.suffix.toRuneArray().size)
-        updateEditorSpanStyle(index: this.tempIndex)
+        updateEditorSpanStyle()
         updateAutoComplete(index: this.tempIndex)
         this.editorKit.getOrThrow().controller.setCaretOffset(Int64(tempOffset) + item.size - this.suffix.size)
         setPopWindowHidden()
