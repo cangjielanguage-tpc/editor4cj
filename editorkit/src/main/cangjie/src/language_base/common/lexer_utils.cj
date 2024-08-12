@@ -5,10 +5,6 @@ package editorkit.language_base.common
 internal import std.collection.*
 internal import editorkit.treesitter.*
 
-public func CJFree(name: CString): Unit {
-    unsafe { LibC.free(name) }
-}
-
 public func getLanguageFromStr(str: String): CPointer<Unit> {
     match(str) {
         case "C" => Languages.c()
