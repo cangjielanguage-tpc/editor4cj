@@ -2,8 +2,7 @@
 
 package editorkit.language_base.common
 
-internal import std.collection.*
-internal import editorkit.treesitter.*
+internal import editorkit.treesitter.Languages
 
 public func getLanguageFromStr(str: String): CPointer<Unit> {
     match(str) {
@@ -15,10 +14,10 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Swift" => Languages.swift()
         case "C#" => Languages.csharp()
         case "C++" => Languages.cpp()
-        case "Javascript" => Languages.javascript()
-        case "Typescript" => Languages.typescript()
+        case "JavaScript" => Languages.javascript()
+        case "TypeScript" => Languages.typescript()
         case "Rust" => Languages.rust()
-        case "Python" => Languages.python()
+        case "Python" | "Python3" => Languages.python()
         case "Php" => Languages.php()
         case "Ruby" => Languages.ruby()
         case "Sql" => Languages.sql()
@@ -30,8 +29,8 @@ public func getLanguageFromStr(str: String): CPointer<Unit> {
         case "Html" => Languages.html()
         case "Bash" => Languages.bash()
         case "Racket" => Languages.racket()
-        case "Objective-C" => Languages.objc()
-        case "Objective-C++" => Languages.objcpp()
+        case "Objc" => Languages.objc()
+        case "Objcpp" => Languages.objcpp()
         case "Haskell" => Languages.haskell()
         case "Perl" => Languages.perl()
         case "R" => Languages.r()

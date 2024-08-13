@@ -2,10 +2,11 @@
 
 package editorkit.language_haskell.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.model.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.treesitter.*
+internal import std.collection.ArrayList
+internal import editorkit.language_base.model.SyntaxHighlightResult
+internal import editorkit.language_base.model.TokenType
+internal import editorkit.language_base.styler.LanguageStyler
+internal import editorkit.treesitter.Tree
 
 public class HaskellStyler <: LanguageStyler {
     private var languageName: String
@@ -17,7 +18,7 @@ public class HaskellStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let haskellProcessor = HaskellProcessor()
-        haskellProcessor.execute(spansValue, oldTree)
+        haskellProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = haskellProcessor.getTokenList()
 
         for (tokenInfo in lexer) {
