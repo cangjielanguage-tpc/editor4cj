@@ -2,13 +2,11 @@
 
 package editorkit.language_typescript.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.model.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_base.processor.*
-internal import editorkit.treesitter.*
-internal import ohos.base.*
-internal import ohos.component.*
+internal import std.collection.ArrayList
+internal import editorkit.language_base.model.SyntaxHighlightResult
+internal import editorkit.language_base.model.TokenType
+internal import editorkit.language_base.styler.LanguageStyler
+internal import editorkit.treesitter.Tree
 
 public class TypescriptStyler <: LanguageStyler {
     private var languageName: String
@@ -20,7 +18,7 @@ public class TypescriptStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let TypescriptProcessor = TypescriptProcessor()
-        TypescriptProcessor.execute(spansValue, oldTree)
+        TypescriptProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = TypescriptProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

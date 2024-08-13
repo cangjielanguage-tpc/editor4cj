@@ -2,11 +2,10 @@
 
 package editorkit.language_ruby.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.processor.*
-internal import editorkit.language_base.common.*
-internal import editorkit.language_base.model.*
-internal import editorkit.treesitter.*
+internal import editorkit.language_base.processor.LanguageProcessor
+internal import editorkit.language_base.model.TokenInfo
+internal import editorkit.treesitter.Node
+internal import editorkit.treesitter.Parser
 
 public class RubyProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUBYTOKEN>>()
@@ -49,10 +48,6 @@ public class RubyProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-
-        if (nameStr == "a") {
-            AppLog.info("a: ${printRubyTOKEN(tsType)}")
-        }
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -82,26 +77,9 @@ public class RubyProcessor <: LanguageProcessor {
         }
     }
 
-    public func execute(spansValue: String, oldTree: Tree): Unit {
-        try {
-            let parser = Parser()
-            let language = getLanguageFromStr("Ruby")
-            parser.setLanguage(language)
-            let pContent = getProcessedContent(spansValue)
-            var tree: Tree
-            if (oldTree.isNull()) {
-                tree = parser.parseString(pContent)
-            } else {
-                tree = parser.parseStringWithOldtree(pContent, oldTree)
-            }
-            let rootNode: Node = tree.getRootNode()
-
-            this.tokenList.clear()
-            getTokenInfoList(pContent, rootNode, Option<Node>.None)
-            oldTree.setTree(tree.clone())
-            tree.close()
-            parser.close()
-        } catch (e: Exception) {
+    public func lexer(spansValue: String, oldTree: Tree, languageName: String): Unit {
+        this.tokenList.clear()
+        if (!super.execute(spansValue, oldTree, languageName)) {
             this.tokenList.clear()
         }
     }

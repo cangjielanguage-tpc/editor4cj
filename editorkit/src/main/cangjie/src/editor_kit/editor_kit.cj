@@ -2,20 +2,21 @@
 
 package editorkit.editor_kit
 
-internal import ohos.base.*
-internal import ohos.concurrency.*
+internal import ohos.base.Color
+internal import ohos.base.Main
+internal import ohos.base.LengthProp
 internal import ohos.component.*
-internal import ohos.measure.*
-internal import ohos.state_manage.*
-import ohos.state_macro_manage.*
-internal import std.collection.*
-internal import std.math.*
-internal import std.sync.*
-internal import std.time.*
-internal import editorkit.editor_kit.widget.*
-internal import editorkit.editor_kit.editorKitUtils.*
-internal import editorkit.treesitter.*
-internal import editorkit.editor_kit.utils.*
+internal import ohos.state_manage.ObservedArrayList
+internal import ohos.state_manage.SubscriberManager
+internal import ohos.state_manage.ObservedProperty
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.State
+import ohos.state_macro_manage.r
+internal import std.collection.ArrayList
+internal import std.math.abs
+internal import std.sync.Timer
+internal import std.time.Duration
 
 @Component
 public class EditorKit {
@@ -178,8 +179,8 @@ public class EditorKit {
                             curTimer.cancel()
                         }
 
-                        deleteTimer.value = Timer.once(350 * Duration.millisecond) {
-                            launch {
+                        deleteTimer.value = Timer.once(Duration.millisecond * 350) {
+                            spawn(Main) {
                                 deleteComplete()
                                 deleteTimer.value = None
                             }
@@ -190,8 +191,8 @@ public class EditorKit {
                         if (let Some(myTimer) <- pasteTimer.value) {
                             myTimer.cancel()
                         }
-                        pasteTimer.value = Timer.once(200 * Duration.millisecond) {
-                            launch {
+                        pasteTimer.value = Timer.once(Duration.millisecond * 200) {
+                            spawn(Main) {
                                 editorKitController.isUpdate = true
                                 paste()
                                 isPaste = false
@@ -226,8 +227,8 @@ public class EditorKit {
                 curTimer.cancel()
             }
 
-            scrollTimer.value = Timer.once(50 * Duration.millisecond) {
-                launch {
+            scrollTimer.value = Timer.once(Duration.millisecond * 50) {
+                spawn(Main) {
                     if (abs(scrollY - editorKitController.tempScrollY) >= height / 2.0 && !isDelete) {
 
                         editorKitController.isUpdate = true

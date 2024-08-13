@@ -2,13 +2,11 @@
 
 package editorkit.language_java.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.model.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_base.processor.*
-internal import editorkit.treesitter.*
-internal import ohos.base.*
-internal import ohos.component.*
+internal import std.collection.ArrayList
+internal import editorkit.language_base.model.SyntaxHighlightResult
+internal import editorkit.language_base.model.TokenType
+internal import editorkit.language_base.styler.LanguageStyler
+internal import editorkit.treesitter.Tree
 
 public class JavaStyler <: LanguageStyler {
     private var languageName: String
@@ -20,7 +18,7 @@ public class JavaStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let javaProcessor = JavaProcessor()
-        javaProcessor.execute(spansValue, oldTree)
+        javaProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = javaProcessor.getTokenList()
 
         for (tokenInfo in lexer) {
