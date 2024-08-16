@@ -2,12 +2,11 @@
 
 package editorkit.language_lua.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.model.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.treesitter.*
-internal import ohos.base.*
-internal import ohos.component.*
+internal import std.collection.ArrayList
+internal import editorkit.language_base.model.SyntaxHighlightResult
+internal import editorkit.language_base.model.TokenType
+internal import editorkit.language_base.styler.LanguageStyler
+internal import editorkit.treesitter.Tree
 
 public class LuaStyler <: LanguageStyler {
     private var languageName: String
@@ -19,7 +18,7 @@ public class LuaStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let luaProcessor = LuaProcessor()
-        luaProcessor.execute(spansValue, oldTree)
+        luaProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = luaProcessor.getTokenList()
 
         for (tokenInfo in lexer) {
