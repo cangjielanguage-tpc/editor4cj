@@ -38,8 +38,7 @@ public class ElixirStyler <: LanguageStyler {
                     | ELIXIRTOKEN.IN
                     | ELIXIRTOKEN.FN
                     | ELIXIRTOKEN.QUOTE
-                    | ELIXIRTOKEN.NOT_IN
-                    | ELIXIRTOKEN.KEYWORD => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                    | ELIXIRTOKEN.NOT_IN => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                          syntaxHighlightResults.append(syntaxHighlightResult)
                 case ELIXIRTOKEN.LPAREN
                     | ELIXIRTOKEN.RPAREN
@@ -99,17 +98,16 @@ public class ElixirStyler <: LanguageStyler {
                     | ELIXIRTOKEN.MINUS_MINUS_MINUS
                     | ELIXIRTOKEN.LTGT
                     | ELIXIRTOKEN.MULTMULT
-                    | ELIXIRTOKEN.EQGT
-                    | ELIXIRTOKEN.ATOM => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
+                    | ELIXIRTOKEN.EQGT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
                                            syntaxHighlightResults.append(syntaxHighlightResult)
                 case ELIXIRTOKEN.TRUE
                      | ELIXIRTOKEN.FALSE
                      | ELIXIRTOKEN.NULL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
                                            syntaxHighlightResults.append(syntaxHighlightResult)
-                case ELIXIRTOKEN.ALIAS => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                          syntaxHighlightResults.append(syntaxHighlightResult)
-                case ELIXIRTOKEN.PREDEFINED
-                     | ELIXIRTOKEN.ANNOTATION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.PREPROCESSOR, tokenInfo.getStart(), tokenInfo.getEnd())
+                case ELIXIRTOKEN.ALIAS
+                     | ELIXIRTOKEN.ANNOTATION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                 syntaxHighlightResults.append(syntaxHighlightResult)
+                case ELIXIRTOKEN.PREDEFINED => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.PREPROCESSOR, tokenInfo.getStart(), tokenInfo.getEnd())
                                                syntaxHighlightResults.append(syntaxHighlightResult)
                 case ELIXIRTOKEN.QUOTED_CHAR
                      | ELIXIRTOKEN.QUOTED_STRING=> var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
@@ -122,6 +120,8 @@ public class ElixirStyler <: LanguageStyler {
                      | ELIXIRTOKEN.WHITESPACE
                      | ELIXIRTOKEN.COMMA
                      | ELIXIRTOKEN.SEMICOLON
+                     | ELIXIRTOKEN.KEYWORD
+                     | ELIXIRTOKEN.ATOM
                      | ELIXIRTOKEN.DOT
                      | ELIXIRTOKEN.BAD_CHARACTER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.DEFAULT, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)

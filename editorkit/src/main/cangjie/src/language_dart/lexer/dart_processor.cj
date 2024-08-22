@@ -9,9 +9,10 @@ internal import editorkit.treesitter.Parser
 
 public class DartProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<DARTTOKEN>>()
-    private let methodArray = ["function_signature", "constructor_signature"]
+    private let methodArray = ["function_signature", "constructor_signature", "constant_constructor_signature"]
     private let attrMethodArray = ["unconditional_assignable_selector", "expression_statement", "initialized_variable_definition"]
     private let leafNodeTypes = ["documentation_comment", "comment", "string_literal", "script_tag", "nullable_type"]
+    private let typeArray = ["class_definition", "enum_declaration"]
 
     public func getTokenList() {
         this.tokenList
@@ -40,6 +41,8 @@ public class DartProcessor <: LanguageProcessor {
                                         }
                                     } else if (pNode.getNodeType().toString() == "annotation" && isAnnotation) {
                                         tsType = DARTTOKEN.ANNOTATION
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = DARTTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
             case None => "none"

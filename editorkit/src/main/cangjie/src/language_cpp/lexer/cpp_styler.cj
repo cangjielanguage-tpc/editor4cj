@@ -100,7 +100,6 @@ public class CppStyler <: LanguageStyler {
                      | CPPTOKEN.IF
                      | CPPTOKEN.INLINE
                      | CPPTOKEN.MUTABLE
-                     | CPPTOKEN.NAMESPACE
                      | CPPTOKEN.NEW
                      | CPPTOKEN.OPERATOR
                      | CPPTOKEN.PRIVATE
@@ -152,12 +151,14 @@ public class CppStyler <: LanguageStyler {
                      | CPPTOKEN.UNSIGNED
                      | CPPTOKEN.LONG
                      | CPPTOKEN.SHORT
-                     | CPPTOKEN.SIGNED => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                     | CPPTOKEN.SIGNED
+                     | CPPTOKEN.TYPE_IDENTIFIER
+                     | CPPTOKEN.NAMESPACE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                             syntaxHighlightResults.append(syntaxHighlightResult)
                 case CPPTOKEN.TRUE
                      | CPPTOKEN.FALSE
                      | CPPTOKEN.NULL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
-                                          syntaxHighlightResults.append(syntaxHighlightResult)
+                                        syntaxHighlightResults.append(syntaxHighlightResult)
                 case CPPTOKEN.__DATE__
                      | CPPTOKEN.__TIME__
                      | CPPTOKEN.__FILE__

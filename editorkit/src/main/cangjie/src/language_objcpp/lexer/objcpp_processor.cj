@@ -13,7 +13,7 @@ public class ObjCppProcessor <: LanguageProcessor {
                                "method_definition", "function_declarator"]
     private let attrMethodArray = ["field_expression", "qualified_identifier"]
     private let typeArray = ["class_interface", "protocol_declaration", "superclass_reference",
-                             "class_implementation"]
+                             "class_implementation", "protocol_qualifiers"]
     private let leafNodeTypes = ["comment", "string_literal", "char_literal", "user_defined_literal"]
     private var typeTokenArray = ArrayList<String>()
 

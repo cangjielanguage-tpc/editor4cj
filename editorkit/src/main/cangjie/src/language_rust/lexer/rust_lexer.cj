@@ -107,7 +107,8 @@ func getRustTokenFromStr(str: String): RUSTTOKEN {
         case "'" => RUSTTOKEN.SINGLE_QUOTED
         case "_" => RUSTTOKEN.UNDERLINE
 
-        case "primitive_type" | "type_identifier" => RUSTTOKEN.PRIMITIVE_TYPE
+        case "primitive_type" => RUSTTOKEN.PRIMITIVE_TYPE
+        case "type_identifier" => RUSTTOKEN.TYPE_IDENTIFIER
 
         case "string_literal" | "string_content" | "\"" | "raw_string_literal" | "_raw_string_literal_start" | "_raw_string_literal_end"=> RUSTTOKEN.DOUBLE_QUOTED_STRING
         case "char_literal"  => RUSTTOKEN.SINGLE_QUOTED_STRING

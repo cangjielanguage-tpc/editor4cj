@@ -91,8 +91,9 @@ public class CJStyler <: LanguageStyler {
                      | CJTOKEN.NOTHING
                      | CJTOKEN.UNIT
                      | CJTOKEN.VARRAY
-                     | CJTOKEN.INOUT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                          syntaxHighlightResults.append(syntaxHighlightResult)
+                     | CJTOKEN.INOUT
+                     | CJTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                  syntaxHighlightResults.append(syntaxHighlightResult)
                 case CJTOKEN.TRUE
                      | CJTOKEN.FALSE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)

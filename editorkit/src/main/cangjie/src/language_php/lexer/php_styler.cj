@@ -147,8 +147,7 @@ public class PhpStyler <: LanguageStyler {
                      | PHPTOKEN.WITH
                      | PHPTOKEN.FUNCTION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                         syntaxHighlightResults.append(syntaxHighlightResult)
-                case PHPTOKEN.ARRAY
-                    | PHPTOKEN.DIE
+                case PHPTOKEN.DIE
                     | PHPTOKEN.ECHO
                     | PHPTOKEN.EMPTY
                     | PHPTOKEN.ESCAPE
@@ -174,8 +173,10 @@ public class PhpStyler <: LanguageStyler {
                      | PHPTOKEN.LONG
                      | PHPTOKEN.SHORT
                      | PHPTOKEN.STRING
-                     | PHPTOKEN.MIXED => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                        syntaxHighlightResults.append(syntaxHighlightResult)
+                     | PHPTOKEN.MIXED
+                     | PHPTOKEN.ARRAY
+                     | PHPTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                   syntaxHighlightResults.append(syntaxHighlightResult)
                 case PHPTOKEN.TRUE
                     | PHPTOKEN.FALSE
                     | PHPTOKEN.NULL

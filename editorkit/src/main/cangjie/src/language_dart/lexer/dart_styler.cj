@@ -142,15 +142,14 @@ public class DartStyler <: LanguageStyler {
                     | DARTTOKEN.POUND
                     | DARTTOKEN.DOLLAR
                     | DARTTOKEN.NULL_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
-                                           syntaxHighlightResults.append(syntaxHighlightResult)
-                case DARTTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                                             syntaxHighlightResults.append(syntaxHighlightResult)
+                case DARTTOKEN.TYPE_IDENTIFIER
+                     | DARTTOKEN.ANNOTATION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                               syntaxHighlightResults.append(syntaxHighlightResult)
                 case DARTTOKEN.TRUE
                      | DARTTOKEN.FALSE
                      | DARTTOKEN.NULL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)
-                case DARTTOKEN.ANNOTATION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.PREPROCESSOR, tokenInfo.getStart(), tokenInfo.getEnd())
-                                             syntaxHighlightResults.append(syntaxHighlightResult)
                 case DARTTOKEN.QUOTED_STRING => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
                                              syntaxHighlightResults.append(syntaxHighlightResult)
                 case DARTTOKEN.METHOD => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.METHOD, tokenInfo.getStart(), tokenInfo.getEnd())

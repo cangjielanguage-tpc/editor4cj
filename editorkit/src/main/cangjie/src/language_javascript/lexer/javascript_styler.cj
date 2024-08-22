@@ -133,13 +133,13 @@ public class JavascriptStyler <: LanguageStyler {
                      | JAVASCRIPTTOKEN.AS
                      | JAVASCRIPTTOKEN.STATIC_GET
                      | JAVASCRIPTTOKEN.CONST
-                     | JAVASCRIPTTOKEN.VAR
-                     | JAVASCRIPTTOKEN.LET => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
-                case JAVASCRIPTTOKEN.CLASS
+                     | JAVASCRIPTTOKEN.CLASS
                      | JAVASCRIPTTOKEN.INTERFACE
-                     | JAVASCRIPTTOKEN.ENUM
-                     | JAVASCRIPTTOKEN.BOOLEAN
+                     | JAVASCRIPTTOKEN.VAR
+                     | JAVASCRIPTTOKEN.LET
+                     | JAVASCRIPTTOKEN.ENUM => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                                               syntaxHighlightResults.append(syntaxHighlightResult)
+                case JAVASCRIPTTOKEN.BOOLEAN
                      | JAVASCRIPTTOKEN.BYTE
                      | JAVASCRIPTTOKEN.CHAR
                      | JAVASCRIPTTOKEN.DOUBLE
@@ -147,8 +147,9 @@ public class JavascriptStyler <: LanguageStyler {
                      | JAVASCRIPTTOKEN.INT
                      | JAVASCRIPTTOKEN.LONG
                      | JAVASCRIPTTOKEN.SHORT
-                     | JAVASCRIPTTOKEN.VOID => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                     | JAVASCRIPTTOKEN.VOID
+                     | JAVASCRIPTTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                          syntaxHighlightResults.append(syntaxHighlightResult)
                 case JAVASCRIPTTOKEN.TRUE
                      | JAVASCRIPTTOKEN.FALSE
                      | JAVASCRIPTTOKEN.NULL

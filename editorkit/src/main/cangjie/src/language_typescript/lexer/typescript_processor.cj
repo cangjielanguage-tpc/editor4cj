@@ -11,6 +11,7 @@ public class TypescriptProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<TYPESCRIPTTOKEN>>()
     private let leafNodeTypes = ["string", "predefined_type", "comment"]
     private let parentTypes = ["call_expression", "function_declaration", "new_expression"]
+    private let typeArray = ["enum_declaration", "decorator"]
 
     public func getTokenList() {
         this.tokenList
@@ -38,6 +39,8 @@ public class TypescriptProcessor <: LanguageProcessor {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = TYPESCRIPTTOKEN.FUNCTION
                                         }
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = TYPESCRIPTTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
 

@@ -119,8 +119,9 @@ public class RustStyler <: LanguageStyler {
                      | RUSTTOKEN.SINGLE_QUOTED
                      | RUSTTOKEN.UNDERLINE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.OPERATOR, tokenInfo.getStart(), tokenInfo.getEnd())
                                            syntaxHighlightResults.append(syntaxHighlightResult)
-                case RUSTTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                case RUSTTOKEN.PRIMITIVE_TYPE
+                     | RUSTTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
                 case RUSTTOKEN.TRUE
                      | RUSTTOKEN.FALSE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)

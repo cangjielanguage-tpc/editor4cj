@@ -29,11 +29,15 @@ public class LuaProcessor <: LanguageProcessor {
         var tsType = getLuaTOKENFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                if (!pNodeIsMissing) {
                                     if (methodList.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = LUATOKEN.METHOD
                                     } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
-                                        if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
+                                        var curEndByte = endByte
+                                        while (Int64(curEndByte+1) < source.size && source[Int64(curEndByte)..Int64(curEndByte+1)] == " ") {
+                                            curEndByte ++
+                                        }
+                                        if (Int64(curEndByte+1) < source.size && source[Int64(curEndByte)..Int64(curEndByte+1)] == "(") {
                                             tsType = LUATOKEN.METHOD
                                         }
                                     }

@@ -114,6 +114,7 @@ public enum CSHARPTOKEN {
     | FALSE
 
     | PREDEFINED_TYPE
+    | TYPE_IDENTIFIER
 
     | PLUS
     | MINUSMINUS
@@ -295,6 +296,7 @@ public func printCSharpTOKEN(cSharpToken: CSHARPTOKEN): String {
         case CSHARPTOKEN.TRUE => "TRUE"
         case CSHARPTOKEN.FALSE => "FALSE"
         case CSHARPTOKEN.PREDEFINED_TYPE => "PREDEFINED_TYPE"
+        case CSHARPTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case CSHARPTOKEN.PLUS => "PLUS"
         case CSHARPTOKEN.MINUSMINUS => "MINUSMINUS"
         case CSHARPTOKEN.DIV => "DIV"

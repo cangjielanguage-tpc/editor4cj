@@ -77,6 +77,7 @@ public class RubyStyler <: LanguageStyler {
                                        syntaxHighlightResults.append(syntaxHighlightResult)
                 case RUBYTOKEN.IDENTIFIER
                     | RUBYTOKEN.WHITESPACE
+                    | RUBYTOKEN.CONSTANT
                     | RUBYTOKEN.BAD_CHARACTER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.DEFAULT, tokenInfo.getStart(), tokenInfo.getEnd())
                                               syntaxHighlightResults.append(syntaxHighlightResult)
                 case RUBYTOKEN.ALIAS
@@ -111,7 +112,6 @@ public class RubyStyler <: LanguageStyler {
                      | RUBYTOKEN.ELSIF
                      | RUBYTOKEN.UNTIL
                      | RUBYTOKEN.RETURN
-                     | RUBYTOKEN.CONSTANT
                      | RUBYTOKEN.BLOCK => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                         syntaxHighlightResults.append(syntaxHighlightResult)
                 case RUBYTOKEN.METHOD => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.METHOD, tokenInfo.getStart(), tokenInfo.getEnd())
@@ -121,8 +121,9 @@ public class RubyStyler <: LanguageStyler {
                     | RUBYTOKEN._LINE
                     | RUBYTOKEN.DEFINED => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.PREPROCESSOR, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
-                case RUBYTOKEN.INSTANCE_VARIABLE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                        syntaxHighlightResults.append(syntaxHighlightResult)
+                case RUBYTOKEN.INSTANCE_VARIABLE
+                     | RUBYTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                    syntaxHighlightResults.append(syntaxHighlightResult)
                 case RUBYTOKEN.TRUE
                     | RUBYTOKEN.FALSE
                     | RUBYTOKEN.NIL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())

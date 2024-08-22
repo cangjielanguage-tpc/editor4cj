@@ -9,12 +9,12 @@ internal import editorkit.treesitter.Parser
 
 public class HaskellProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<HASKELLTOKEN>>()
-    private let methodArray = ["import_name", "export", "function", "signature", "apply"] // yellow
+    private let methodArray = ["import_name", "export", "function", "signature"] // yellow
     private let typeArray = ["class", "instance", "data_type"]
     private let operatorArray = ["prefix_id"] // yellow
-    private let variableArray = ["prefix", "quantified_variables", "annotated", "list"] // qingse
+    private let variableArray = ["quantified_variables", "annotated", "list"] // qingse
     private let leafNodeTypes = ["comment", "string"]
-    
+    private var defineNameTypes = ArrayList<String>()
 
     public func getTokenList() {
         this.tokenList
@@ -50,6 +50,16 @@ public class HaskellProcessor <: LanguageProcessor {
                                 }
             case None => "none"
         }
+
+        let curTypeStr = printHaskellTOKEN(tsType)
+        if (curTypeStr == "TYPE_IDENTIFIER") {
+            defineNameTypes.append(nameStr)
+        } else if (curTypeStr == "IDENTIFIER") {
+            if (defineNameTypes.contains(nameStr)) {
+                tsType = HASKELLTOKEN.TYPE_IDENTIFIER
+            }
+        }
+
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
     }

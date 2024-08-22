@@ -72,6 +72,7 @@ public enum JAVASCRIPTTOKEN {
     | CONST
     | VAR
     | LET
+    | TYPE_IDENTIFIER
 
     | TRUE
     | FALSE
@@ -227,6 +228,7 @@ public func printJavascriptTOKEN(javascriptToken: JAVASCRIPTTOKEN): String {
         case JAVASCRIPTTOKEN.CONST => "CONST"
         case JAVASCRIPTTOKEN.VAR => "VAR"
         case JAVASCRIPTTOKEN.LET => "LET"
+        case JAVASCRIPTTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case JAVASCRIPTTOKEN.TRUE => "TRUE"
         case JAVASCRIPTTOKEN.FALSE => "FALSE"
         case JAVASCRIPTTOKEN.NULL => "NULL"

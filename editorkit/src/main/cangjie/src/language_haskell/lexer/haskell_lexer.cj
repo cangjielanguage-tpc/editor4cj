@@ -80,8 +80,7 @@ func getHaskellTokenFromStr(str: String, name: String): HASKELLTOKEN {
         case "\\" => HASKELLTOKEN.BACKSLASH
         case "comment" | "haddock" => HASKELLTOKEN.COMMENT
         case "string" | "char" => HASKELLTOKEN.QUOTED_STRING
-        case "e" | "t" | "p" | "d" | "implicit_variable" | "quasiquote_body" => HASKELLTOKEN.IDENTIFIER
-        case "constructor" => HASKELLTOKEN.FUNCTION
+        case "constructor" | "e" | "t" | "p" | "d" | "implicit_variable" | "quasiquote_body" => HASKELLTOKEN.IDENTIFIER
         case "variable" => HASKELLTOKEN.VARIABLE
         case "module_id" => HASKELLTOKEN.IMPORT_ID
         case _ => HASKELLTOKEN.BAD_CHARACTER
