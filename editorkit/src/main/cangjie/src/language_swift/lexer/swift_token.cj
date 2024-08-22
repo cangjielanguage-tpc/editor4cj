@@ -92,6 +92,7 @@ public enum SWIFTTOKEN {
     | LET
     | VAR
     | EXTERNAL_TYPE
+    | TYPE_IDENTIFIER
 
     // Symbol
     | EQEQ
@@ -198,6 +199,7 @@ public func printSwiftTOKEN(swiftToken: SWIFTTOKEN): String {
         case SWIFTTOKEN.LET => "LET"
         case SWIFTTOKEN.VAR => "VAR"
         case SWIFTTOKEN.EXTERNAL_TYPE => "EXTERNAL_TYPE"
+        case SWIFTTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case SWIFTTOKEN.FUNC => "FUNC"
         case SWIFTTOKEN.LAZY => "LAZY"
         case SWIFTTOKEN.REPEAT => "REPEAT"

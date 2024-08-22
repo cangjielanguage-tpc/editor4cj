@@ -75,10 +75,9 @@ public class HaskellStyler <: LanguageStyler {
                 case HASKELLTOKEN.FUNCTION
                      | HASKELLTOKEN.SPECIFIED_OPERATORS => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.METHOD, tokenInfo.getStart(), tokenInfo.getEnd())
                                                             syntaxHighlightResults.append(syntaxHighlightResult)
-                case HASKELLTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
-                case HASKELLTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.ENTITY_REF, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+                case HASKELLTOKEN.PRIMITIVE_TYPE
+                     | HASKELLTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                       syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.QUOTED_STRING => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.STRING, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
                 case HASKELLTOKEN.COMMENT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.COMMENT, tokenInfo.getStart(), tokenInfo.getEnd())

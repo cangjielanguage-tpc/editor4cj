@@ -11,9 +11,10 @@ internal import editorkit.treesitter.Parser
 
 public class PhpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PHPTOKEN>>()
-    private var methodList = ["function_call_expression", "method_declaration","function_definition",  "qualified_name",
+    private let methodList = ["function_call_expression", "method_declaration","function_definition",  "qualified_name",
                               "object_creation_expression", "member_call_expression"]
-    private var leafNodeList = ["comment", "variable_name"]
+    private let leafNodeList = ["comment", "variable_name"]
+    private let typeArray = ["class_declaration", "interface_declaration", "class_interface_clause", "enum_declaration", "attribute"]
 
     public func getTokenList() {
         this.tokenList
@@ -31,10 +32,11 @@ public class PhpProcessor <: LanguageProcessor {
 
         var tsType = getPhpTOKENFromStr(nodeType)
         match(parent) {
-            case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                if (!pNode.hasError() && !pNodeIsMissing) {
+            case Some(pNode) => if (!pNode.isMissing()) {
                                     if (methodList.contains(pNode.getNodeType().toString()) && nodeType == "name") {
                                         tsType = PHPTOKEN.METHOD
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "name") {
+                                        tsType = PHPTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
             case None => "none"

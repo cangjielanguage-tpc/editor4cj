@@ -43,6 +43,8 @@ public class CppProcessor <: LanguageProcessor {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = CPPTOKEN.FUNCTION
                                         }
+                                    } else if (pNode.getNodeType().toString() == "attribute" && nodeType == "identifier") {
+                                        tsType = CPPTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
 

@@ -75,6 +75,7 @@ public enum CJTOKEN {
     | UNIT
     | VARRAY
     | INOUT
+    | TYPE_IDENTIFIER
 
     | TRUE
     | FALSE
@@ -229,6 +230,7 @@ public func printCJTOKEN(cjToken: CJTOKEN): String {
         case CJTOKEN.UNIT => "UNIT"
         case CJTOKEN.VARRAY => "VARRAY"
         case CJTOKEN.INOUT => "INOUT"
+        case CJTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case CJTOKEN.TRUE => "TRUE"
         case CJTOKEN.FALSE => "FALSE"
         case CJTOKEN.EQEQ => "EQEQ"

@@ -13,6 +13,8 @@ public class CSharpProcessor <: LanguageProcessor {
                                "object_creation_expression"]
     private let attrMethodArray = ["member_access_expression", "qualified_name"]
     private let leafNodeTypes = ["string_literal", "character_literal", "comment"]
+    private let typeArray = ["class_declaration", "interface_declaration", "base_list", "struct_declaration",
+                             "enum_declaration", "generic_name", "attribute"]
 
     public func getTokenList() {
         this.tokenList
@@ -31,7 +33,7 @@ public class CSharpProcessor <: LanguageProcessor {
         var tsType = getCSharpTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                if (!pNodeIsMissing) {
                                     let isIfProcessor: Bool = pNode.getNodeType().toString() == "if_directive" && nodeType == "if"
                                     let isElseProcessor: Bool = pNode.getNodeType().toString() == "else_directive" && nodeType == "else"
                                     let isElifProcessor: Bool = pNode.getNodeType().toString() == "elif_directive" && nodeType == "elif"
@@ -45,11 +47,14 @@ public class CSharpProcessor <: LanguageProcessor {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = CSHARPTOKEN.FUNCTION
                                         }
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = CSHARPTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
 
             case None => "none"
         }
+
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
 

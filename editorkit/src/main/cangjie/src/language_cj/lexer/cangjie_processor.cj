@@ -10,7 +10,8 @@ internal import editorkit.treesitter.Parser
 public class CangjieProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<CJTOKEN>>()
     private let leafNodeTypes = ["character_literal", "shebang_line", "lineStringLiteral", "multiLineStringLiteral", "stringLiteral", "comment"]
-    private let methodArray = ["macroExpression", "functionDefinition", "callExpression"]
+    private let typeArray = ["classDefinition", "structDefinition", "enumDefinition", "interfaceDefinition", "userType", "macroExpression"]
+    private let methodArray = ["functionDefinition", "callExpression"]
 
     public func getTokenList() {
         this.tokenList
@@ -32,6 +33,8 @@ public class CangjieProcessor <: LanguageProcessor {
                                 if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = CJTOKEN.FUNCTION
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = CJTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
 

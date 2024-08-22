@@ -13,7 +13,7 @@ public class ObjCProcessor <: LanguageProcessor {
                                "function_declarator", "message_expression"]
     private let attrMethodArray = ["keyword_declarator", "keyword_argument"]
     private let typeArray = ["class_interface", "protocol_declaration", "superclass_reference",
-                             "class_implementation"]
+                             "class_implementation", "protocol_qualifiers"]
     private var typeTokenArray = ArrayList<String>()
     private let leafNodeTypes = ["comment", "string_literal", "char_literal"]
 

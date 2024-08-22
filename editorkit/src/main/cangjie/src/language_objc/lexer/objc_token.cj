@@ -40,6 +40,7 @@ public enum OBJCTOKEN {
     | AUTORELEASEPOOL
     | SYNCCHRONIZED
     | IMPORT
+    | OTHER_KEY
     
 
     | NULL
@@ -154,6 +155,7 @@ public func printObjCTOKEN(objcToken: OBJCTOKEN) {
         case OBJCTOKEN.AUTORELEASEPOOL => "AUTORELEASEPOOL"
         case OBJCTOKEN.SYNCCHRONIZED => "SYNCCHRONIZED"
         case OBJCTOKEN.IMPORT => "IMPORT"
+        case OBJCTOKEN.OTHER_KEY => "OTHER_KEY"
         case OBJCTOKEN.NULL => "NULL"
         case OBJCTOKEN.TRUE => "TRUE"
         case OBJCTOKEN.FALSE => "FALSE"

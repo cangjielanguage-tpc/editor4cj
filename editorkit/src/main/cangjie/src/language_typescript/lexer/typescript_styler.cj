@@ -146,16 +146,17 @@ public class TypescriptStyler <: LanguageStyler {
                      | TYPESCRIPTTOKEN.INFER
                      | TYPESCRIPTTOKEN.SATISFIES
                      | TYPESCRIPTTOKEN.CONST
-                     | TYPESCRIPTTOKEN.VAR
-                     | TYPESCRIPTTOKEN.LET => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
-                case TYPESCRIPTTOKEN.CLASS
+                     | TYPESCRIPTTOKEN.CLASS
                      | TYPESCRIPTTOKEN.INTERFACE
                      | TYPESCRIPTTOKEN.ENUM
-                     | TYPESCRIPTTOKEN.MODULE
-                     | TYPESCRIPTTOKEN.BIGINT
-                     | TYPESCRIPTTOKEN.PREDEFINED_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                     | TYPESCRIPTTOKEN.VAR
+                     | TYPESCRIPTTOKEN.LET
+                     | TYPESCRIPTTOKEN.MODULE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                 syntaxHighlightResults.append(syntaxHighlightResult)
+                case TYPESCRIPTTOKEN.BIGINT
+                     | TYPESCRIPTTOKEN.PREDEFINED_TYPE
+                     | TYPESCRIPTTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                          syntaxHighlightResults.append(syntaxHighlightResult)
                 case TYPESCRIPTTOKEN.TRUE
                      | TYPESCRIPTTOKEN.FALSE
                      | TYPESCRIPTTOKEN.NULL

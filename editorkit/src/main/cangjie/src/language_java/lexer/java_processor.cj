@@ -10,6 +10,8 @@ internal import editorkit.treesitter.Parser
 public class JavaProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<JAVATOKEN>>()
     private let leafNodeTypes = ["string_literal", "block_comment"]
+    private let typeArray = ["class_declaration", "interface_declaration", "enum_declaration", "marker_annotation", "annotation"]
+    private let methodArray = ["method_declaration", "constructor_declaration", "record_declaration"]
 
     public func getTokenList() {
         this.tokenList
@@ -33,7 +35,11 @@ public class JavaProcessor <: LanguageProcessor {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = JAVATOKEN.FUNCTION
                                         }
-                                    } else if (pNode.getNodeType().toString() == "method_declaration" && nodeType == "identifier") {
+                                    } else if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = JAVATOKEN.FUNCTION
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = JAVATOKEN.TYPE_IDENTIFIER
+                                    } else if (pNode.getNodeType().toString() == "object_creation_expression" && nodeType == "type_identifier") {
                                         tsType = JAVATOKEN.FUNCTION
                                     }
                                 }

@@ -128,6 +128,7 @@ func getCppTokenFromStr(str: String, name: String): CPPTOKEN {
         case "signed" => CPPTOKEN.SIGNED
         case "unsigned" => CPPTOKEN.UNSIGNED
         case "primitive_type" => CPPTOKEN.PRIMITIVE_TYPE
+        case "type_identifier" => CPPTOKEN.TYPE_IDENTIFIER
 
         // Compiler-dependent extension keywords colorize independently
         case "__try" | "__except" | "__finally" | "__leave" | "__unaligned" | "__inline" | "__inline__" | "__forceinline" | "__thread" | "ms_restrict_modifier" | "ms_unsigned_ptr_modifier" | "ms_signed_ptr_modifier" | "__restrict__" | "_unaligned" | "_Noreturn" => CPPTOKEN.EXTERNAL_KEYWORD

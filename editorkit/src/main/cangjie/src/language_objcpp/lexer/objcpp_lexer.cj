@@ -2,24 +2,21 @@
 
 package editorkit.language_objcpp.lexer
 
-let OBJCPP_TYPE_ARRAY = Array<String>(["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "signed", "unsigned", "long", "short", "@defs",
-"@protocol", "@class", "@interface", "@end", "private", "public", "protected", "package", "@property", "NS_AVAILABLE", "NS_AVAILABLE_IOS", "API_AVAILABLE", 
+let OBJCPP_KEY_ARRAY = Array<String>(["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "@defs",
+"@protocol", "@class", "@interface", "@end", "private", "public", "protected", "package", "@property", "NS_AVAILABLE", "NS_AVAILABLE_IOS", "API_AVAILABLE",
 "API_UNAVAILABLE", "API_DEPRECATED", "NS_DEPRECATED_IOS", "NS_SWIFT_NAME", "nonnull", "nullable", "null_resettable", "unsafe_unretained", "null_unspecified",
 "direct", "readwrite", "readonly", "strong", "weak", "copy", "assign", "retain", "atomic", "nonatomic", "class", "@implementation", "@synthesize", "@dynamic",
-"self", "super", "id", "instancetype", "Class", "Method", "SEL", "IMP", "BOOL", "@selector", "@encode", "YES", "NO", "__has_include", "public", "private", 
-"protected", "class", "override", "final", "virtual", "explicit", "typename", "template", "friend", "noexcept", "namespace", "this", "thread_local", "_Complex", 
+"self", "super", "@selector", "@encode", "YES", "NO", "__has_include", "public", "private",
+"protected", "class", "override", "final", "virtual", "explicit", "typename", "template", "friend", "noexcept", "namespace", "this", "thread_local",
 "mutable", "constexpr", "nullptr", "noexcept"])
 
-func isObjCppType(str: String): Bool {
-    if (OBJCPP_TYPE_ARRAY.contains(str)) {
-        return true
-    }
-    false
-}
+let OBJCPP_TYPE_ARRAY = Array<String>(["signed", "unsigned", "long", "short", "id", "instancetype", "Class", "Method", "SEL", "IMP", "BOOL", "_Complex"])
 
 func getObjCppTokenFromStr(str: String, name: String): OBJCPPTOKEN {
-    if (isObjCppType(name)) {
+    if (OBJCPP_TYPE_ARRAY.contains(name)) {
         return OBJCPPTOKEN.PRIMITIVE_TYPE
+    } else if (OBJCPP_KEY_ARRAY.contains(name)) {
+        return OBJCPPTOKEN.OTHER_KEY
     }
 
     var token: OBJCPPTOKEN = match (str) {

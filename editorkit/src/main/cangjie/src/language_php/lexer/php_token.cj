@@ -89,6 +89,7 @@ public enum PHPTOKEN {
     | SHORT
     | STRING
     | MIXED
+    | TYPE_IDENTIFIER
 
     // LANG_CONST
     | TRUE
@@ -262,6 +263,7 @@ public func printPhpTOKEN(phpToken: PHPTOKEN) {
         case PHPTOKEN.SHORT => "SHORT"
         case PHPTOKEN.STRING => "STRING"
         case PHPTOKEN.MIXED => "MIXED"
+        case PHPTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case PHPTOKEN.TRUE => "TRUE"
         case PHPTOKEN.FALSE => "FALSE"
         case PHPTOKEN.NULL => "NULL"

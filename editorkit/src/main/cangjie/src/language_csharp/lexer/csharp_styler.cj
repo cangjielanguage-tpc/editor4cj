@@ -180,7 +180,8 @@ public class CSharpStyler <: LanguageStyler {
                      | CSHARPTOKEN.WITH
                      | CSHARPTOKEN.HIDDEN => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
-                case CSHARPTOKEN.PREDEFINED_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                case CSHARPTOKEN.PREDEFINED_TYPE
+                     | CSHARPTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
                                                       syntaxHighlightResults.append(syntaxHighlightResult)
                 case CSHARPTOKEN.TRUE
                      | CSHARPTOKEN.FALSE

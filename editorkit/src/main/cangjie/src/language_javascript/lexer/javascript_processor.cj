@@ -9,8 +9,9 @@ internal import editorkit.treesitter.Parser
 
 public class JavascriptProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<JAVASCRIPTTOKEN>>()
-    private let methodArray = ["function_declaration", "call_expression"]
+    private let methodArray = ["function_declaration", "call_expression", "new_expression"]
     private let leafNodeTypes = ["string", "regex", "comment"]
+    private let typeArray = ["class_declaration", "variable_declarator", "decorator"]
 
     public func getTokenList() {
         this.tokenList
@@ -29,7 +30,7 @@ public class JavascriptProcessor <: LanguageProcessor {
         var tsType = getJavascriptTokenFromStr(nodeType)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                if (!pNode.hasError() && !pNodeIsMissing) {
+                                if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = JAVASCRIPTTOKEN.FUNCTION
                                     } else if (pNode.getNodeType().toString() == "method_definition" && nodeType == "property_identifier") {
@@ -38,6 +39,8 @@ public class JavascriptProcessor <: LanguageProcessor {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = JAVASCRIPTTOKEN.FUNCTION
                                         }
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                        tsType = JAVASCRIPTTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
 

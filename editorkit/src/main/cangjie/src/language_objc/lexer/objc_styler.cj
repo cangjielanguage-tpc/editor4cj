@@ -57,11 +57,11 @@ public class ObjCStyler <: LanguageStyler {
                     | OBJCTOKEN.THROW
                     | OBJCTOKEN.AUTORELEASEPOOL
                     | OBJCTOKEN.SYNCCHRONIZED
-                    | OBJCTOKEN.IMPORT => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
-                                          syntaxHighlightResults.append(syntaxHighlightResult)
-                case OBJCTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
-                case OBJCTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.ENTITY_REF, tokenInfo.getStart(), tokenInfo.getEnd())
+                    | OBJCTOKEN.IMPORT
+                    | OBJCTOKEN.OTHER_KEY => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                                             syntaxHighlightResults.append(syntaxHighlightResult)
+                case OBJCTOKEN.PRIMITIVE_TYPE
+                     | OBJCTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
                                                     syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCTOKEN.PLATFORM_VERSION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TAG, tokenInfo.getStart(), tokenInfo.getEnd())
                                           syntaxHighlightResults.append(syntaxHighlightResult)

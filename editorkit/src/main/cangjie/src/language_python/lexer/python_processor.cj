@@ -11,6 +11,7 @@ public class PythonProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PYTHONTOKEN>>()
     private let methodArray = ["function_definition", "call"]
     private let leafNodeTypes = ["string", "comment"]
+    private let typeArray = ["type", "class_definition", "generic_type", "decorator"]
 
     public func getTokenList() {
         this.tokenList
@@ -39,7 +40,7 @@ public class PythonProcessor <: LanguageProcessor {
                                         if (nameStr == "self") {
                                             tsType = PYTHONTOKEN.OTHER_KEY
                                         }
-                                    } else if(pNode.getNodeType().toString() == "type" && nodeType == "identifier") {
+                                    } else if(typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = PYTHONTOKEN.TYPE_IDENTIFIER
                                     }
                                 }

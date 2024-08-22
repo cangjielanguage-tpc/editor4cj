@@ -74,6 +74,7 @@ func getCJTokenFromStr(str: String): CJTOKEN {
         case "UNIT" => CJTOKEN.UNIT
         case "VARRAY" => CJTOKEN.VARRAY
         case "INOUT" => CJTOKEN.INOUT
+        case "typeIdentifier" => CJTOKEN.TYPE_IDENTIFIER
 
         case "TRUE" => CJTOKEN.TRUE
         case "FALSE" => CJTOKEN.FALSE
