@@ -6,6 +6,7 @@ internal import ohos.base.Color
 internal import ohos.base.Main
 internal import ohos.base.LengthProp
 internal import ohos.component.*
+internal import ohos.state_manage.LocalStorage
 internal import ohos.state_manage.ObservedArrayList
 internal import ohos.state_manage.SubscriberManager
 internal import ohos.state_manage.ObservedProperty
