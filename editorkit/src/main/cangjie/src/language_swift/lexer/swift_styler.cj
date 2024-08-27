@@ -148,8 +148,9 @@ public class SwiftStyler <: LanguageStyler {
                                                         syntaxHighlightResults.append(syntaxHighlightResult)
                 case SWIFTTOKEN.LET
                      | SWIFTTOKEN.VAR
-                     | SWIFTTOKEN.EXTERNAL_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                      syntaxHighlightResults.append(syntaxHighlightResult)
+                     | SWIFTTOKEN.EXTERNAL_TYPE
+                     | SWIFTTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                     syntaxHighlightResults.append(syntaxHighlightResult)
                 case SWIFTTOKEN.TRUE
                      | SWIFTTOKEN.FALSE
                      | SWIFTTOKEN.NIL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())

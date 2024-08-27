@@ -32,8 +32,6 @@ public class KotlinProcessor <: LanguageProcessor {
                                 if (!pNode.hasError() && !pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "simple_identifier") {
                                         tsType = KOTLINTOKEN.FUNCTION
-                                    } else if(pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
-                                        tsType = KOTLINTOKEN.IDENTIFIER
                                     }
                                 }
 

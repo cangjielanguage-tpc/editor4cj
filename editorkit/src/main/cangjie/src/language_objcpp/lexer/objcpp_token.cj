@@ -43,6 +43,7 @@ public enum OBJCPPTOKEN {
     | DELETE
     | USING
     | PROGRAMA
+    | OTHER_KEY
 
     | NULL
     | TRUE
@@ -176,6 +177,7 @@ public func printObjCppTOKEN(objcppToken: OBJCPPTOKEN) {
         case OBJCPPTOKEN.DELETE => "DELETE"
         case OBJCPPTOKEN.USING => "USING"
         case OBJCPPTOKEN.PROGRAMA => "PROGRAMA"
+        case OBJCPPTOKEN.OTHER_KEY => "OTHER_KEY"
         case OBJCPPTOKEN.SOR => "SOR"
         case OBJCPPTOKEN.SAND => "SAND"
         case OBJCPPTOKEN.SBITOR => "SBITOR"

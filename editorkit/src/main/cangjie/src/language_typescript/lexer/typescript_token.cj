@@ -75,9 +75,11 @@ public enum TYPESCRIPTTOKEN {
     | MODULE
     | BIGINT
     | CONST
+
     | VAR
     | LET
     | PREDEFINED_TYPE
+    | TYPE_IDENTIFIER
 
     | TRUE
     | FALSE
@@ -242,6 +244,7 @@ public func printTypescriptTOKEN(typescriptToken: TYPESCRIPTTOKEN): String {
         case TYPESCRIPTTOKEN.VAR => "VAR"
         case TYPESCRIPTTOKEN.LET => "LET"
         case TYPESCRIPTTOKEN.PREDEFINED_TYPE => "PREDEFINED_TYPE"
+        case TYPESCRIPTTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case TYPESCRIPTTOKEN.TRUE => "TRUE"
         case TYPESCRIPTTOKEN.FALSE => "FALSE"
         case TYPESCRIPTTOKEN.NULL => "NULL"

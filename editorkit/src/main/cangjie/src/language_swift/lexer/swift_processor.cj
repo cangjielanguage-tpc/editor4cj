@@ -34,8 +34,6 @@ public class SwiftProcessor <: LanguageProcessor {
                                         tsType = SWIFTTOKEN.FUNCTION
                                     } else if (pNode.getNodeType().toString() == "raw_str_interpolation" && nodeType == ")") {
                                         tsType = SWIFTTOKEN.DOUBLE_QUOTED_STRING
-                                    } else if (pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
-                                        tsType = SWIFTTOKEN.IDENTIFIER
                                     }
                                 }
 

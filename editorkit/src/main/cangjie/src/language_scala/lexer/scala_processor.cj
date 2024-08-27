@@ -10,7 +10,7 @@ internal import editorkit.treesitter.Parser
 public class ScalaProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<SCALATOKEN>>()
     private let methodArray = ["call_expression", "function_definition"]
-    private let typeNameArray = ["class_definition", "trait_definition"]
+    private let typeNameArray = ["class_definition", "trait_definition", "object_definition", "enum_definition", "type_parameters"]
     private let leafNodeTypes = ["comment", "block_comment", "interpolated_string", "character_literal"]
     public func getTokenList() {
         this.tokenList

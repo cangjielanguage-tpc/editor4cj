@@ -78,6 +78,7 @@ func getTypescriptTokenFromStr(str: String): TYPESCRIPTTOKEN {
         case "var" => TYPESCRIPTTOKEN.VAR
         case "let" => TYPESCRIPTTOKEN.LET
         case "predefined_type" => TYPESCRIPTTOKEN.PREDEFINED_TYPE
+        case "type_identifier" => TYPESCRIPTTOKEN.TYPE_IDENTIFIER
         case "true" => TYPESCRIPTTOKEN.TRUE
         case "false" => TYPESCRIPTTOKEN.FALSE
         case "null" => TYPESCRIPTTOKEN.NULL

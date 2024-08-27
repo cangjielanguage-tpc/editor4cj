@@ -60,8 +60,9 @@ public class ObjCppStyler <: LanguageStyler {
                     | OBJCPPTOKEN.NEW
                     | OBJCPPTOKEN.DELETE
                     | OBJCPPTOKEN.USING
-                    | OBJCPPTOKEN.PROGRAMA => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
-                                              syntaxHighlightResults.append(syntaxHighlightResult)
+                    | OBJCPPTOKEN.PROGRAMA
+                    | OBJCPPTOKEN.OTHER_KEY => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.KEYWORD, tokenInfo.getStart(), tokenInfo.getEnd())
+                                               syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCPPTOKEN.NOT
                     | OBJCPPTOKEN.TILDA
                     | OBJCPPTOKEN.MINUS
@@ -130,10 +131,9 @@ public class ObjCppStyler <: LanguageStyler {
                                                 syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCPPTOKEN.PLATFORM_VERSION => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TAG, tokenInfo.getStart(), tokenInfo.getEnd())
                                                 syntaxHighlightResults.append(syntaxHighlightResult)
-                case OBJCPPTOKEN.PRIMITIVE_TYPE => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
-                case OBJCPPTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.ENTITY_REF, tokenInfo.getStart(), tokenInfo.getEnd())
-                                                    syntaxHighlightResults.append(syntaxHighlightResult)
+                case OBJCPPTOKEN.PRIMITIVE_TYPE
+                     | OBJCPPTOKEN.TYPE_IDENTIFIER => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.TYPE, tokenInfo.getStart(), tokenInfo.getEnd())
+                                                      syntaxHighlightResults.append(syntaxHighlightResult)
                 case OBJCPPTOKEN.TRUE
                      | OBJCPPTOKEN.FALSE
                      | OBJCPPTOKEN.NULL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.LANG_CONST, tokenInfo.getStart(), tokenInfo.getEnd())

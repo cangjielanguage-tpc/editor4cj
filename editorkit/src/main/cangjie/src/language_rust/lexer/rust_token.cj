@@ -49,6 +49,7 @@ public enum RUSTTOKEN {
     | TRY
 
     | PRIMITIVE_TYPE
+    | TYPE_IDENTIFIER
 
     | TRUE
     | FALSE
@@ -172,6 +173,7 @@ public func printRustTOKEN(rustToken: RUSTTOKEN): String {
         case RUSTTOKEN.UNION => "UNION"
         case RUSTTOKEN.TRY => "TRY"
         case RUSTTOKEN.PRIMITIVE_TYPE => "PRIMITIVE_TYPE"
+        case RUSTTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case RUSTTOKEN.TRUE => "TRUE"
         case RUSTTOKEN.FALSE => "FALSE"
         case RUSTTOKEN.LBRACE => "LBRACE"

@@ -151,6 +151,8 @@ func getSwiftTokenFromStr(str: String, name: String): SWIFTTOKEN {
         case "wildcard_pattern" => SWIFTTOKEN.WILDCARD
         case "bang" => SWIFTTOKEN.BANG
 
+        case "type_identifier" => SWIFTTOKEN.TYPE_IDENTIFIER
+
         case "shebang_line" => SWIFTTOKEN.SHEBANG
 
         case "#selector" | "#file" | "#fileID" | "#filePath" | "#line" | "#column" | "#function" | "#dsohandle" | "#colorLiteral" | "#fileLiteral" | "#imageLiteral" | "#keyPath" | "#available" | "#unavailable" | "#externalMacro" => SWIFTTOKEN.PREPROCESSOR
@@ -161,7 +163,7 @@ func getSwiftTokenFromStr(str: String, name: String): SWIFTTOKEN {
         case "comment" | "multiline_comment" => SWIFTTOKEN.COMMENT
         case "init" => SWIFTTOKEN.FUNCTION
 
-        case "identifier" | "raw_string_literal" | "field_identifier" | "getter:" | "setter:" | "package_identifier" | "label_name" | "simple_identifier" | "_modify" | "type_identifier" => SWIFTTOKEN.IDENTIFIER
+        case "identifier" | "raw_string_literal" | "field_identifier" | "getter:" | "setter:" | "package_identifier" | "label_name" | "simple_identifier" | "_modify" => SWIFTTOKEN.IDENTIFIER
 
         case "escape_sequence" | "\\" | "_escaped_identifier" => SWIFTTOKEN.WHITESPACE
         case _ => SWIFTTOKEN.BAD_CHARACTER

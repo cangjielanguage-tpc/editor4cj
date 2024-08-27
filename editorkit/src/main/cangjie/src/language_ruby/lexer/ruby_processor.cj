@@ -11,6 +11,7 @@ public class RubyProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUBYTOKEN>>()
     private let methodList = ["method"]
     private let leafNodeList = ["string", "comment"]
+    private let typeArray = ["class", "call", "module", "argument_list"]
 
     public func getTokenList() {
         this.tokenList
@@ -39,9 +40,10 @@ public class RubyProcessor <: LanguageProcessor {
                                         } else if (startByte >= 1 && source[Int64(startByte-1)..Int64(startByte)] == ".") {
                                             tsType = RUBYTOKEN.METHOD
                                         }
-                                    }
-                                    if (pNode.getNodeType().toString() == "block_parameters" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType().toString() == "block_parameters" && nodeType == "identifier") {
                                         tsType = RUBYTOKEN.BLOCK
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "constant") {
+                                        tsType = RUBYTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
             case None => "none"

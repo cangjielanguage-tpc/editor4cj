@@ -8,6 +8,7 @@ public enum RUBYTOKEN {
 
     //TYPE
     | INSTANCE_VARIABLE
+    | TYPE_IDENTIFIER
 
     // operator
     | LPAREN
@@ -127,6 +128,7 @@ public func printRubyTOKEN(rubyToken: RUBYTOKEN) {
     match (rubyToken) {
         case RUBYTOKEN.NUMBER_LITERAL => "NUMBER_LITERAL"
         case RUBYTOKEN.INSTANCE_VARIABLE => "INSTANCE_VARIABLE"
+        case RUBYTOKEN.TYPE_IDENTIFIER => "TYPE_IDENTIFIER"
         case RUBYTOKEN.LPAREN => "LPAREN"
         case RUBYTOKEN.RPAREN => "RPAREN"
         case RUBYTOKEN.LBRACE => "LBRACE"
