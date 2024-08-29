@@ -6,6 +6,7 @@ internal import ohos.base.Color
 internal import ohos.base.Main
 internal import ohos.base.LengthProp
 internal import ohos.component.*
+internal import ohos.concurrency.launch
 internal import ohos.state_manage.LocalStorage
 internal import ohos.state_manage.ObservedArrayList
 internal import ohos.state_manage.SubscriberManager
@@ -181,7 +182,7 @@ public class EditorKit {
                         }
 
                         deleteTimer.value = Timer.once(Duration.millisecond * 350) {
-                            spawn(Main) {
+                            launch {
                                 deleteComplete()
                                 deleteTimer.value = None
                             }
@@ -193,7 +194,7 @@ public class EditorKit {
                             myTimer.cancel()
                         }
                         pasteTimer.value = Timer.once(Duration.millisecond * 200) {
-                            spawn(Main) {
+                            launch {
                                 editorKitController.isUpdate = true
                                 paste()
                                 isPaste = false
@@ -229,7 +230,7 @@ public class EditorKit {
             }
 
             scrollTimer.value = Timer.once(Duration.millisecond * 50) {
-                spawn(Main) {
+                launch {
                     if (abs(scrollY - editorKitController.tempScrollY) >= height / 2.0 && !isDelete) {
 
                         editorKitController.isUpdate = true

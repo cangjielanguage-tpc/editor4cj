@@ -2,6 +2,7 @@
 
 package editorkit.editor_kit
 
+internal import ohos.concurrency.launch
 internal import ohos.measure.MeasureOptions
 internal import ohos.measure.Measure
 internal import std.math.ceil
@@ -228,7 +229,7 @@ public class EditorKitController {
         getLines()
         this.isUpdate = true
         timer.value = Timer.once(Duration.millisecond * 150) {
-            spawn(Main) {
+            launch {
                 this.editorKit.getOrThrow().flushScrollY()
                 updateEditorSpanStyle()
                 timer.value = None
@@ -268,7 +269,7 @@ public class EditorKitController {
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
         timer1.value = Timer.once(Duration.millisecond * 100) {
-            spawn(Main) {
+            launch {
                 this.editorKit.getOrThrow().setCursorInView()
                 timer1.value = None
             }
