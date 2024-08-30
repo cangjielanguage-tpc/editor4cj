@@ -179,7 +179,7 @@ public class EditorKit {
                         }
 
                         deleteTimer.value = Timer.once(350 * Duration.millisecond) {
-                            spawn(Main) {
+                            launch {
                                 deleteComplete()
                                 deleteTimer.value = None
                             }
@@ -191,7 +191,7 @@ public class EditorKit {
                             myTimer.cancel()
                         }
                         pasteTimer.value = Timer.once(200 * Duration.millisecond) {
-                            spawn(Main) {
+                            launch {
                                 editorKitController.isUpdate = true
                                 paste()
                                 isPaste = false
@@ -227,7 +227,7 @@ public class EditorKit {
             }
 
             scrollTimer.value = Timer.once(50 * Duration.millisecond) {
-                spawn(Main) {
+                launch {
                     if (abs(scrollY - editorKitController.tempScrollY) >= height / 2.0 && !isDelete) {
 
                         editorKitController.isUpdate = true

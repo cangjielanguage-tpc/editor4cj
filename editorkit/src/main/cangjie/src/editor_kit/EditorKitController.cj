@@ -233,7 +233,7 @@ public class EditorKitController {
         getLines()
         this.isUpdate = true
         timer.value = Timer.once(150 * Duration.millisecond) {
-            spawn(Main) {
+            launch {
                 this.editorKit.getOrThrow().flushScrollY()
                 updateEditorSpanStyle()
                 timer.value = None
@@ -273,7 +273,7 @@ public class EditorKitController {
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
         timer1.value = Timer.once(100 * Duration.millisecond) {
-            spawn(Main) {
+            launch {
                 this.editorKit.getOrThrow().setCursorInView()
                 timer1.value = None
             }
