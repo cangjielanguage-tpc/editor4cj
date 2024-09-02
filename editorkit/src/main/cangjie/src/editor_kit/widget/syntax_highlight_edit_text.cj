@@ -58,6 +58,7 @@ public class SyntaxHighlightEditText {
     // Tokenlist recording when sliding the screen, bufferMutex is to protect the bufferTokenlist
     private var bufferTokenlist: ArrayList<SyntaxHighlightResult>
     private let bufferMutex: ReentrantMutex
+    private var bufferSpanValue: String
 
     public init() {
         this.languageName = "C"
@@ -68,6 +69,7 @@ public class SyntaxHighlightEditText {
         this.treeMutex = ReentrantMutex()
         this.bufferTokenlist = ArrayList<SyntaxHighlightResult>()
         this.bufferMutex = ReentrantMutex()
+        this.bufferSpanValue = String()
     }
 
     private func onLanguageChanged(languageName: String) {
@@ -282,12 +284,13 @@ public class SyntaxHighlightEditText {
                 // highlightResults is tokenlist that intersect with the highlighted area
                 // processedResults is the tokenlist after the merge
                 var curBufferTokenlist: ArrayList<SyntaxHighlightResult>
-                if (isUpdate) {
+                if (isUpdate && this.bufferSpanValue == curText) {
                     this.bufferMutex.lock()
                     curBufferTokenlist = this.bufferTokenlist.clone()
                     this.bufferMutex.unlock()
                 } else {
                     this.treeMutex.lock()
+                    this.bufferSpanValue = curText
                     curBufferTokenlist = language.getStyler().execute(curText, this.tree)
                     this.treeMutex.unlock()
 
