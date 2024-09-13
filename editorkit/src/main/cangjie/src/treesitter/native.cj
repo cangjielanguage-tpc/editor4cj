@@ -61,7 +61,7 @@ foreign {
 
 @C
 public struct TSNode {
-    var context = VArray<UInt32, $4>(item: 0)
+    var context = VArray<UInt32, $4>(repeat: 0)
     let id = CPointer<Unit>()
     let tree = CPointer<Unit>()
 }
@@ -70,7 +70,7 @@ public struct TSNode {
 public struct TSTreeCursor {
     let tree = CPointer<Unit>()
     let id = CPointer<Unit>()
-    var context = VArray<UInt32, $2>(item: 0)
+    var context = VArray<UInt32, $2>(repeat: 0)
 }
 
 @C

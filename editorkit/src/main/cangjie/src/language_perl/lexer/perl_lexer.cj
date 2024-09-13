@@ -2,7 +2,7 @@
 
 package editorkit.language_perl.lexer
 
-let PERL_TYPE_ARRAY = Array<String>(["__FILE__", "__LINE__", "__PACKAGE__", "__SUB__", "__END__", "__DATA__", "my", "our", "local", "sub"])
+let PERL_TYPE_ARRAY: Array<String> = ["__FILE__", "__LINE__", "__PACKAGE__", "__SUB__", "__END__", "__DATA__", "my", "our", "local", "sub"]
 
 func isPerlType(str: String): Bool {
     if (PERL_TYPE_ARRAY.contains(str)) {

@@ -2,15 +2,15 @@
 
 package editorkit.language_objc.lexer
 
-let OBJC_TYPE_ARRAY = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
-"signed", "size_t", "unsigned", "void", "wchar_t", "id", "instancetype", "Class", "Method", "SEL", "IMP", "BOOL"])
+let OBJC_TYPE_ARRAY: Array<String> = ["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
+"signed", "size_t", "unsigned", "void", "wchar_t", "id", "instancetype", "Class", "Method", "SEL", "IMP", "BOOL"]
 
-let OBJC_KEY_ARRAY = Array<String>(["@protocol", "@end", "@class", "@interface", "@property",
+let OBJC_KEY_ARRAY: Array<String> = ["@protocol", "@end", "@class", "@interface", "@property",
 "self", "inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "strong", "nonatomic", "direct", "readwrite", "readonly", "weak", "copy", "class", "assign", "retain",
 "atomic", "nonnull", "nullable", "null_resettable", "null_unspecified", "private", "public", "protected", "package",
 "super", "unsafe_unretained", "API_AVAILABLE", "YES", "NO", "NS_AVAILABLE", "NS_AVAILABLE_IOS",
 "API_UNAVAILABLE", "API_DEPRECATED", "NS_SWIFT_NAME", "NS_DEPRECATED_IOS", "__objc_no", "__objc_yes", "@selector", 
-"@encode", "@implementation", "@synthesize", "@dynamic", "@defs", "__has_include"])
+"@encode", "@implementation", "@synthesize", "@dynamic", "@defs", "__has_include"]
 
 func getObjCTokenFromStr(str: String, name: String): OBJCTOKEN {
     if (OBJC_TYPE_ARRAY.contains(str)) {

@@ -2,7 +2,7 @@
 
 package editorkit.language_swift.lexer
 
-var swiftTypeArr = Array<String>(["Int", "UInt", "Float", "Double", "Bool", "String", "Character", "Optional", "Dictionay", "Set", "Array", "Any", "AnyObject"])
+var swiftTypeArr: Array<String> = ["Int", "UInt", "Float", "Double", "Bool", "String", "Character", "Optional", "Dictionay", "Set", "Array", "Any", "AnyObject"]
 func isSwiftType(name: String) {
     if (swiftTypeArr.contains(name)) {
         return true

@@ -18,7 +18,6 @@ import ohos.state_macro_manage.r
 internal import std.collection.ArrayList
 internal import std.math.abs
 internal import std.sync.Timer
-internal import std.time.Duration
 
 @Component
 public class EditorKit {
@@ -73,7 +72,7 @@ public class EditorKit {
 
     // 获取长度是 num，元素为 0 的数组
     private func createArray(num: Int64) {
-        return ArrayList<Int64>(Array(num, item: 0))
+        return ArrayList<Int64>(Array(num, repeat: 0))
     }
 
     protected override func aboutToAppear() {
