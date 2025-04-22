@@ -4,6 +4,10 @@
     [target.aarch64-linux-ohos.bin-dependencies]
       path-option = [ "${AARCH64_LIBS}", "${AARCH64_MACRO_LIBS}" ]
       [target.aarch64-linux-ohos.bin-dependencies.package-option]
+  [target.x86_64-linux-ohos]
+    compile-option = "-B \"${DEVECO_CANGJIE_HOME}/compiler/third_party/llvm/bin\" -B \"${DEVECO_CANGJIE_HOME}/musl/usr/lib/x86_64-linux-ohos\" -L \"${DEVECO_CANGJIE_HOME}/musl/usr/lib/x86_64-linux-ohos\" -L \"${DEVECO_CANGJIE_HOME}/build/linux_ohos_x86_64_llvm/openssl\" --sysroot \"${DEVECO_CANGJIE_HOME}/musl\""
+    [target.x86_64-linux-ohos.bin-dependencies]
+      path-option = [ "${X86_64_OHOS_LIBS}", "${X86_64_OHOS_MACRO_LIBS}" ]
 
 [dependencies]
   [dependencies.cj_res_editorkit]
@@ -35,60 +39,60 @@
 [ffi]
   [ffi.c]
     [ffi.c.tree_sitter]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.c_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.cj_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.java_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.go_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.kotlin_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.swift_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.cpp_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.csharp_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.javascript_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.python_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.rust_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.typescript_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.php_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.ruby_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.sql_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.lua_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.dart_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.elixir_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.erlang_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.scala_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.html_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.racket_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.objc_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.objcpp_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.bash_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.haskell_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.perl_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
     [ffi.c.r_parser]
-      path = "../../../third_party"
+      path = "../../../libs/${ABI}"
