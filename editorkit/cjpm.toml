@@ -30,3 +30,64 @@
 [target.x86_64-unknown-windows-gnu.bin-dependencies]
   path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}"]
   package-option = {}
+
+[ffi]
+  [ffi.c]
+    [ffi.c.tree_sitter]
+      path = "./libs/${ABI}"
+    [ffi.c.c_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.cj_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.java_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.go_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.kotlin_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.swift_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.cpp_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.csharp_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.javascript_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.python_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.rust_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.typescript_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.php_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.ruby_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.sql_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.lua_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.dart_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.elixir_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.erlang_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.scala_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.html_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.racket_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.objc_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.objcpp_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.bash_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.haskell_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.perl_parser]
+      path = "./libs/${ABI}"
+    [ffi.c.r_parser]
+      path = "./libs/${ABI}"
