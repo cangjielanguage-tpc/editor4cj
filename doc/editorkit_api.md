@@ -1126,7 +1126,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}
 	var lineInfo = LineInfo(0)
 	lineInfo.setValue("int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}")
 	var lines = ArrayList<LineInfo>()
-	lines.append(lineInfo)
+	lines.add(lineInfo)
 	wordsManager.processAllLines(lines)
 	var suffix = "t"
 	var completeList: HashSet<String> = wordsManager.getFilter(suffix)
@@ -1239,7 +1239,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}
 	var lineInfo = LineInfo(0)
 	lineInfo.setValue("int* twoSum(int* nums, int numsSize, int target, int* returnSize) {}")
 	var lines = ArrayList<LineInfo>()
-	lines.append(lineInfo)
+	lines.add(lineInfo)
 	var suffix = "t"
 	var completeList = autoComplete.autoComplete(true, spanValue, "C"), 0, spanValue.size, suffix, lines, 0)
 	println("completeList size is ${completeList.size}")
