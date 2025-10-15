@@ -2,7 +2,7 @@
   "apiType": "stageMode",
   "buildOption": {
     "cangjieOptions": {
-      "path": "./cjpm.toml"
+      "path": "./src/main/cangjie/cjpm.toml"
     }
   },
   "buildOptionSet": [
@@ -10,9 +10,6 @@
   "targets": [
     {
       "name": "default"
-    },
-    {
-      "name": "ohosTest"
     }
   ]
 }

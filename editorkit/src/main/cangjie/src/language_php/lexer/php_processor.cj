@@ -1,0 +1,106 @@
+/* Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved. */
+
+package editorkit.language_php.lexer
+
+internal import editorkit.language_base.processor.LanguageProcessor
+internal import editorkit.language_base.common.getLanguageFromStr
+internal import editorkit.language_base.common.getProcessedContent
+internal import editorkit.language_base.model.TokenInfo
+internal import editorkit.treesitter.Node
+internal import editorkit.treesitter.Parser
+
+public class PhpProcessor <: LanguageProcessor {
+    private var tokenList = ArrayList<TokenInfo<PHPTOKEN>>()
+    private let methodList = ["function_call_expression", "method_declaration","function_definition",  "qualified_name",
+                              "object_creation_expression", "member_call_expression"]
+    private let leafNodeList = ["comment", "variable_name"]
+    private let typeArray = ["class_declaration", "interface_declaration", "class_interface_clause", "enum_declaration", "attribute"]
+
+    public func getTokenList() {
+        this.tokenList
+    }
+
+    public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
+        let nodeType = node.getNodeType().toString()
+        let startByte = UIntNative(node.getStartByte())
+        let endByte = UIntNative(node.getEndByte())
+        let nameStr = source[Int64(startByte)..Int64(endByte)]
+
+        if (endByte - startByte > 0 && nameStr == "\n") {
+            return
+        }
+
+        var tsType = getPhpTOKENFromStr(nodeType)
+        match(parent) {
+            case Some(pNode) => if (!pNode.isMissing()) {
+                                    if (methodList.contains(pNode.getNodeType().toString()) && nodeType == "name") {
+                                        tsType = PHPTOKEN.METHOD
+                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "name") {
+                                        tsType = PHPTOKEN.TYPE_IDENTIFIER
+                                    }
+                                }
+            case None => "none"
+        }
+        let token = TokenInfo(startByte, endByte, nameStr, tsType)
+        this.tokenList.append(token)
+
+    }
+
+    public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
+        if (node.isNull()) {
+            return
+        }
+
+        if (!node.isMissing()) {
+            if (leafNodeList.contains(node.getNodeType().toString())) {
+                pushTokenList(source, node, parent)
+                return
+            }
+        }
+
+        var count: UInt32 = node.getChildCount()
+        if (count == 0) {
+            let leafIsMissing: Bool = node.isMissing()
+            if (!node.hasError() && !leafIsMissing) {
+                pushTokenList(source, node, parent)
+            }
+            return
+        }
+
+        for (i in 0..count) {
+            var child: Node = node.getChild(i)
+            getTokenInfoList(source, child, node)
+        }
+    }
+
+    public func execute(spansValue: String, oldTree: Tree): Unit {
+        try {
+            let parser = Parser()
+            let language = getLanguageFromStr("Php")
+            parser.setLanguage(language)
+            var pContent = "<?php\n\n" + spansValue + "\n?>"
+            pContent = getProcessedContent(pContent)
+            var tree: Tree
+            if (oldTree.isNull()) {
+                tree = parser.parseString(pContent)
+            } else {
+                tree = parser.parseStringWithOldtree(pContent, oldTree)
+            }
+            let rootNode: Node = tree.getRootNode()
+
+            this.tokenList.clear()
+            getTokenInfoList(pContent, rootNode, Option<Node>.None)
+            oldTree.setTree(tree.clone())
+            this.tokenList.remove(this.tokenList.size-1)
+            this.tokenList.remove(0)
+            for (token in this.tokenList) {
+                token.setStart(token.getStart()-7)
+                token.setEnd(token.getEnd()-7)
+            }
+            tree.close()
+            parser.close()
+        } catch (e: Exception) {
+            this.tokenList.clear()
+        }
+    }
+}
