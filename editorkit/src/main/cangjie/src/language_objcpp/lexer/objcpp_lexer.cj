@@ -2,15 +2,15 @@
 
 package editorkit.language_objcpp.lexer
 
-let OBJCPP_KEY_ARRAY: Array<String> = ["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "@defs",
+let OBJCPP_KEY_ARRAY = Array<String>(["inline", "in", "out", "inout", "bycopy", "byref", "oneway", "IBOutlet", "@defs",
 "@protocol", "@class", "@interface", "@end", "private", "public", "protected", "package", "@property", "NS_AVAILABLE", "NS_AVAILABLE_IOS", "API_AVAILABLE",
 "API_UNAVAILABLE", "API_DEPRECATED", "NS_DEPRECATED_IOS", "NS_SWIFT_NAME", "nonnull", "nullable", "null_resettable", "unsafe_unretained", "null_unspecified",
 "direct", "readwrite", "readonly", "strong", "weak", "copy", "assign", "retain", "atomic", "nonatomic", "class", "@implementation", "@synthesize", "@dynamic",
 "self", "super", "@selector", "@encode", "YES", "NO", "__has_include", "public", "private",
 "protected", "class", "override", "final", "virtual", "explicit", "typename", "template", "friend", "noexcept", "namespace", "this", "thread_local",
-"mutable", "constexpr", "nullptr", "noexcept"]
+"mutable", "constexpr", "nullptr", "noexcept"])
 
-let OBJCPP_TYPE_ARRAY: Array<String> = ["signed", "unsigned", "long", "short", "id", "instancetype", "Class", "Method", "SEL", "IMP", "BOOL", "_Complex"]
+let OBJCPP_TYPE_ARRAY = Array<String>(["signed", "unsigned", "long", "short", "id", "instancetype", "Class", "Method", "SEL", "IMP", "BOOL", "_Complex"])
 
 func getObjCppTokenFromStr(str: String, name: String): OBJCPPTOKEN {
     if (OBJCPP_TYPE_ARRAY.contains(name)) {

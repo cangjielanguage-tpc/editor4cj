@@ -2,9 +2,9 @@
 
 package editorkit.language_haskell.lexer
 
-let LITERAL_ARRAY: Array<String> = ["True", "False"]
-let HASKELL_TYPE_ARRAY: Array<String> = ["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified",
-"as", "hiding", "foreign", "infix", "infixr", "infixl", "family", "representational", "role", "nominal", "export", "phantom", "export", "module", "anyclass", "stock"]
+let LITERAL_ARRAY= Array<String>(["True", "False"])
+let HASKELL_TYPE_ARRAY = Array<String>(["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified",
+"as", "hiding", "foreign", "infix", "infixr", "infixl", "family", "representational", "role", "nominal", "export", "phantom", "export", "module", "anyclass", "stock"])
 
 func isHaskellType(str: String): Bool {
     if (HASKELL_TYPE_ARRAY.contains(str)) {

@@ -1,24 +1,13 @@
 {
   "app": {
     "signingConfigs": [
-      {
-        "name": "default",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "C:\\Users\\Jerome\\.ohos\\config\\default_editor4cj_EyVSnEG516sSLgc_wUM82X7SQCG-L7c3PZy42dlKAdo=.cer",
-          "storePassword": "0000001BCE9E5E4083277C9A5BA81886D7EBD42586FC14D3B601045F14EC08F4B245D9F1A952D40BDB505E",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001B802F00FF9C3049C0D227C58A933EA8A1881C3DC49ACEDEA1E0E94817B0EA69D705FB00570796E3",
-          "profile": "C:\\Users\\Jerome\\.ohos\\config\\default_editor4cj_EyVSnEG516sSLgc_wUM82X7SQCG-L7c3PZy42dlKAdo=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\Jerome\\.ohos\\config\\default_editor4cj_EyVSnEG516sSLgc_wUM82X7SQCG-L7c3PZy42dlKAdo=.p12"
-        }
-      }
+
     ],
     "products": [
       {
         "name": "default",
         "signingConfig": "default",
+        "targetSdkVersion": "5.0.5(17)",
         "compatibleSdkVersion": "5.0.0(12)",
         "runtimeOS": "HarmonyOS",
       }

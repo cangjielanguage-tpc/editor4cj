@@ -36,6 +36,9 @@
 │   └─src
 │      └─main
 │          ├─cangjie                         # 源码目录
+│          │  ├─libs                         # 词法解析三方库封装 依赖so
+│          │  │  ├─arm64-v8a                 # ARM 架构
+│          │  │  ├─x86_64                    # x86 架构
 │          │  ├─src
 │          │  │  ├─editor_kit                # 支持多语言的代码编辑库，为开发者提供便携代码的界面
 │          │  │  ├─language_base             # 语言词法高亮基类
@@ -68,7 +71,6 @@
 │          │  │  ├─language_swift            # Swift语言词法高亮归类
 │          │  │  ├─language_typescript       # Typescript语言词法高亮归类
 │          │  │  └─treesitter                # 语言词法解析库封装
-│   └─third_party                            # 词法解析三方库封装
 ├── entry
 │   └─src
 │      └─main
@@ -87,35 +89,42 @@
 
 ## 编译构建
 
-1. 使用cjpm进行构建
+1. 源码编译
 
 ```shell
-cjpm build --target=aarch64-linux-ohos
+   1.下载源码 
+   git clone git@gitcode.com:Cangjie-TPC/editor4cj.git
+   
+   2.引用源码
+   复制editorkit模块,粘贴到自身项目根级目录,并在cjpm.toml中添加依赖
+   
+    [dependencies.editorkit]
+       path = "../../../../editorkit/src/main/cangjie"
+       version = "1.0.0"
+      
+   3.使用源码
+   import editorkit.editor_kit.*
+   
 ```
 
-2. 使用cangjie studio构建
+2. har包编译
 
-执行命令 build / Build Hap(s)/APP(s) / Build Hap(s)
+```shell
+   1.下载源码 
+   git clone git@gitcode.com:Cangjie-TPC/editor4cj.git
+   
+   2.har包编译
+   选中editorkit模块,点击 Build -> Make Module 'editorkit' 等待编译完成
+   
+   3.使用har包
+   获取har包 editorkit\build\default\outputs\default\editorkit.har 复制到自身项目/libs下,并在entry/oh-package.json5中添加依赖
+     "dependencies": {
+       "editorkit": "file:./libs/editorkit.har"
+     }
 
-## 三方库导入与使用
-
-### 导入
-
-1. 请确保当前环境安装了python3，在Cangjie-EditorKit文件文件夹下执行命令，生成Cangjie-EditorKit\editorkit 文件夹
-   ```shell
-   python build.py
-
-   # or
-
-   python3 build.py
-   ```
-2. 将 editorkit 文件夹放在工程目录"{cangjie_project_name}\entry\libs"
-3. 配置打包文件路径：{cangjie_project_name}\entry\src\main\cangjie\module.json 文件中 pakage_requires/path_option 添加 editorkit 文件夹路径
-
-### 使用
-
-```
-from editorkit import editor_kit.*
+   4.使用源码
+   import editorkit.editor_kit.*
+   
 ```
 
 ## 功能示例
@@ -127,6 +136,7 @@ from editorkit import editor_kit.*
 定义示例代码如下：
 
 ```
+
 package ohos_app_cangjie_entry
 
 import ohos.base.*
@@ -138,9 +148,10 @@ import editorkit.editor_kit.*
 import editorkit.editor_kit.editorKitUtils.*
 import editorkit.editor_kit.utils.*
 
+
 @Entry
 @Component
-class MyView {
+class EntryView {
     var height: Float64 = 300.0
 
     var width: Float64 = 380.0
@@ -148,8 +159,6 @@ class MyView {
     var language: LANGUAGETYPE = LANGUAGETYPE.C
 
     var fontSize: Int64 = 13
-
-    var themeName: THEMENAMETYPE = THEMENAMETYPE.DARCULA
 
     var tabLen: Int64 = 4
 
@@ -171,6 +180,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
         }
     }
 }
+
 ```
 
 上面代码中通过设置变量实现相关功能，使用方法如下：
@@ -180,10 +190,9 @@ editorKitController.setWidth(width)
 editorKitController.setHeight(height)
 editorKitController.setLanguageAndText(language, text)
 editorKitController.setText(text)
-editorKitController.insertTextOnCursor(text, offset)
+editorKitController.insertTextOnCursor(text, offset: offset)
 editorKitController.setFontSize(fontSize)
 editorKitController.setTabLen(tabLen)
-editorKitController.setThemeName(theme)
 ```
 
 上面代码中通过使用方法获取 editorKit 中文本，使用方法如下：
@@ -196,11 +205,13 @@ editorKitController.getText()
 
 ## 约束与限制
 
-当前基于  [OpenHarmony Cangjie Mobile1.1.0.B100](https://cmc-szv.clouddragon.huawei.com/cmcversion/index/releaseView?deltaId=10344368806823168&isSelect=Software)版本实现的
+DevEco Studio 5.0.5 Release
+
+Cangjie Support Plugin 5.0.13.230
 
 ## 开源协议
 
-Apache-2.0 license，具体细节请参照License文件
+本项目基于 [Apache-2.0 License](./LICENSE)，请自由的享受和参与开源。
 
 ## 参与贡献
 

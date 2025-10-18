@@ -218,8 +218,8 @@ func isCFunctionNames(str: String): Bool {
     return false
 }
 
-let C_TYPE_ARRAY: Array<String> = ["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
-"signed", "size_t", "unsigned", "void", "wchar_t"]
+let C_TYPE_ARRAY = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
+"signed", "size_t", "unsigned", "void", "wchar_t"])
 func isCType(str: String): Bool {
     if (C_TYPE_ARRAY.contains(str)) {
         return true
