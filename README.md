@@ -205,9 +205,7 @@ editorKitController.getText()
 
 ## 约束与限制
 
-DevEco Studio 5.0.5 Release
-
-Cangjie Support Plugin 5.0.13.230
+Cangjie Support Plugin 5.1.1.840
 
 ## 开源协议
 
