@@ -1,3 +1,17 @@
+# 1.0.0
+1. 适配Cangjie Support Plugin 5.0.13.230
+
+
+# tag_v0.0.17
+1.  add 16 languages;
+2. ci修复;
+3. bug fix: incorrectly highlight & delete duplicate code & fix editorkit's size.
+
+
+# tag_v0.0.16
+1. CI 修复。 2. 高亮显色不正确修复。
+
+
 # tag_v0.0.15.B001
 
 1. 修复语言高亮问题
