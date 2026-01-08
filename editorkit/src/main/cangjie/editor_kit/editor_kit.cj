@@ -3,24 +3,63 @@
 package editorkit.editor_kit
 
 internal import ohos.base.Color
-internal import ohos.base.Main
 internal import ohos.base.LengthProp
-internal import ohos.component.*
-internal import ohos.concurrency.launch
-internal import ohos.state_manage.LocalStorage
-internal import ohos.state_manage.ObservedArrayList
-internal import ohos.state_manage.SubscriberManager
-internal import ohos.state_manage.ObservedProperty
-import ohos.state_macro_manage.Entry
-import ohos.state_macro_manage.Component
-import ohos.state_macro_manage.State
-import ohos.state_macro_manage.r
+
 internal import std.collection.ArrayList
 internal import std.math.abs
 internal import std.sync.Timer
 
+import ohos.arkui.state_macro_manage.Component
+import ohos.arkui.component.rich_editor.RichEditorController
+import ohos.arkui.component.scroll.Scroll
+
+import ohos.arkui.state_macro_manage.State
+import ohos.arkui.state_management.SubscriberManager
+import ohos.arkui.state_management.LocalStorage
+import ohos.arkui.component.custom_component.CustomView
+import ohos.arkui.component.scroll.Scroller
+import ohos.arkui.state_management.ObservedArrayList
+import ohos.arkui.component.flex.Flex
+import ohos.arkui.component.common.ItemAlign
+import ohos.arkui.component.text.Text
+import ohos.arkui.component.for_each.ForEach
+import ohos.arkui.component.span.Span
+import ohos.arkui.component.common.TextAlign
+import ohos.arkui.component.divider.Divider
+import ohos.arkui.component.common.Alignment
+import ohos.arkui.component.rich_editor.RichEditor
+import ohos.arkui.component.rich_editor.RichEditorSelection
+import ohos.arkui.component.rich_editor.RichEditorInsertValue
+import ohos.arkui.component.rich_editor.RichEditorTextSpanResult
+import ohos.arkui.component.rich_editor.RichEditorDeleteValue
+import ohos.arkui.component.rich_editor.PasteEvent
+import ohos.arkui.component.ifcomponent.If
+import ohos.arkui.component.list.List
+import ohos.arkui.component.common.TextOverflow
+import ohos.arkui.component.list_item_group.ListDividerOptions
+import ohos.arkui.component.common.Axis
+import ohos.arkui.component.common.ScrollDirection
+import ohos.arkui.component.common.BarState
+import ohos.arkui.component.common.ScrollState
+import ohos.arkui.ui_context.UIContext
+import ohos.base.launch
+import kit.ArkUI.*
+import ohos.arkui.state_management.ObservedProperty
+
+import ohos.arkui.component.custom_component.CustomView
+import ohos.arkui.component.ifcomponent.If
+import ohos.arkui.state_macro_manage.State
+import ohos.arkui.component.list.List
+import ohos.arkui.component.for_each.ForEach
+import ohos.arkui.component.list_item.ListItem
+
+
+import kit.ArkUI.*
+
 @Component
 public class EditorKit {
+    var uiContext: UIContext = getUIContext()
+
     var editorKitController: EditorKitController = EditorKitController(width: 0.0, height: 0.0)
 
     // 初始化 richEditor 控制器
@@ -81,7 +120,7 @@ public class EditorKit {
 
     public func build() {
         Scroll(this.scroller) {
-            Flex(FlexParams(alignItems: ItemAlign.Start)) {
+            Flex(alignItems: ItemAlign.Start) {
                 if (valid) {
                     List() {
                         ForEach(suggestionList, itemGeneratorFunc: {item: String, index: Int64 =>
@@ -95,7 +134,7 @@ public class EditorKit {
                                     .onClick({ event =>
                                         editorKitController.insertSuggestWord(item)
                                     })
-                            }.editable(false)
+                            }.selectable(false)
                         })
                     }
                         .position(x: popX, y: popY)
@@ -103,13 +142,13 @@ public class EditorKit {
                         .padding(8.0)
                         .width(width / 2.0)
                         .zIndex(999)
-                        .shadow(radius: 30)
+                        .shadow(radius: 30.0)
                         .borderRadius(10)
-                        .backgroundColor(Color.WHITE)
-                        .divider(strokeWidth: 6.vp, color: Color.WHITE)
+                        .backgroundColor(Color.White)
+                        .divider(ListDividerOptions(strokeWidth: 6.vp, color: Color.White))
                         .listDirection(Axis.Vertical)
                         .chainAnimation(false)
-                        .editMode(false)
+//                        .editMode(false)
                 }
                 Text() {
                     ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
@@ -153,13 +192,13 @@ public class EditorKit {
                         start = value.selection[0]
                         end = value.selection[1]
                     })
-                    .aboutToIMEInput({value: RichEditorInsertValue =>
+                    .aboutToImeInput({value: RichEditorInsertValue =>
                         editorKitController.setPopWindowHidden()
                         insertValue = value.insertValue
                         insertOffset = value.insertOffset
                         return true
                     })
-                    .onIMEInputComplete({ value: RichEditorTextSpanResult =>
+                    .onImeInputComplete({ value: RichEditorTextSpanResult =>
                         inputComplete(value.value)
                     })
                     .aboutToDelete({ value: RichEditorDeleteValue =>
@@ -210,17 +249,17 @@ public class EditorKit {
         .scrollBar(BarState.On)
         .height(height)
         .width(width)
-        .onScroll({ offset =>
+        .onDidScroll({x: Float64, y: Float64, s: ScrollState => // 修改
             editorKitController.setPopWindowHidden()
-            scrollY = scroller.currentOffset().yOffset
+            scrollY = scroller.currentOffset().getOrThrow().yOffset
 
             // Record the vertical slide offset in which the scroller slides, if offset.yOffset is greater than 0, it will slide down
             // otherwise, it will slide up.
             // If offset.yOffset is greater than or equal to 0, the color display area is [scrollY-this.height, scrollY+3*this.height] (<- 1, -> 3)
             // If offset.yOffset is less than 0, the color display area is [scrollY-2*this.height, scrollY+2*this.height] (<- 3, -> 1)
             // this.height is the screen height, scrollY is current screen top position
-            if (offset.yOffset != 0.0) {
-                this.scrollOffset = offset.yOffset
+            if (y != 0.0) {
+                this.scrollOffset = y
             }
 
             // Add stabilization to the scroller, swipe more than half of the current screen to trigger the updateEditorSpanStyle function
@@ -280,11 +319,11 @@ public class EditorKit {
     }
 
     func flushScrollY() {
-        scrollY = scroller.currentOffset().yOffset
+        scrollY = scroller.currentOffset().getOrThrow().yOffset
     }
 
     func setCursorInView() {
-        scrollY = scroller.currentOffset().yOffset
+        scrollY = scroller.currentOffset().getOrThrow().yOffset
         var caretHeight: Float64
         var spanHeight: Float64
         (caretHeight, spanHeight) = editorKitController.getCaretHeight()

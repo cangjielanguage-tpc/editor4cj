@@ -2,15 +2,18 @@
 
 package editorkit.editor_kit
 
-internal import ohos.concurrency.launch
-internal import ohos.measure.MeasureOptions
-internal import ohos.measure.Measure
 internal import std.math.ceil
 internal import std.collection.HashSet
 internal import editorkit.editor_kit.utils.ColorScheme
 internal import editorkit.editor_kit.utils.ColorSchemeBuilder
 internal import editorkit.editor_kit.widget.*
 internal import editorkit.editor_kit.editorKitUtils.*
+import ohos.arkui.state_management.ObservedArrayList
+import ohos.arkui.component.rich_editor.RichEditorTextSpanOptions
+import ohos.arkui.component.rich_editor.RichEditorTextStyle
+import ohos.base.launch
+import kit.ArkUI.*
+
 
 public class EditorKitController {
     public EditorKitController(
@@ -70,7 +73,7 @@ public class EditorKitController {
 
         this.isUpdate = false
         this.editorKit.getOrThrow().controller.addTextSpan(
-            value: this.text,
+            content: this.text,
             options: RichEditorTextSpanOptions(
                 style: RichEditorTextStyle(
                     fontColor: theme.textColor,
@@ -115,7 +118,7 @@ public class EditorKitController {
         this.editorKit.getOrThrow().setScrollTop()
         this.editorKit.getOrThrow().controller.deleteSpans()
         this.editorKit.getOrThrow().controller.addTextSpan(
-            value: this.text,
+            content: this.text,
             options: RichEditorTextSpanOptions(
                 style: RichEditorTextStyle(
                     fontSize: this.fontSize.vp,
@@ -133,11 +136,11 @@ public class EditorKitController {
         if (this.editorKit.isNone()) {
             return
         }
-        let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
+        let cursorOffset = Int64(this.editorKit.getOrThrow().controller.getCaretOffset())
         if (str.isAsciiBlank()) {
-            let curLine = getLineForIndex(pos: cursorOffset)
+            let curLine = getLineForIndex(pos: Int64(cursorOffset))
             let start = this.lines[curLine].getStart()
-            let prefix = String(this.runeArray[start..cursorOffset])
+            let prefix = String(this.runeArray[start..Int64(cursorOffset)])
             var newString = ""
             if (prefix.isAsciiBlank() && curLine == 0) {
                 // 光标前都是空格 && 当前行为首行
@@ -176,14 +179,14 @@ public class EditorKitController {
         }
         getFullText()
         if (let Some(v) <- offset) {
-            this.editorKit.getOrThrow().controller.setCaretOffset(cursorOffset + v)
+            this.editorKit.getOrThrow().controller.setCaretOffset(Int32(cursorOffset + v))
         }
         updateDisplay(idx: cursorOffset)
     }
 
     private func addSpan(str: String, offset: Int64) {
         this.editorKit.getOrThrow().controller.addTextSpan(
-            value: str,
+            content: str,
             options: RichEditorTextSpanOptions(
                 offset: Int32(offset),
                 style: RichEditorTextStyle(
@@ -365,7 +368,8 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.spanHeight = convertUnit(Measure.MeasureTextSize(context).height)
+        let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        this.spanHeight = convertUnit(measure.measureTextSize(context).height.value)
     }
 
     // 获取行号宽度
@@ -383,7 +387,8 @@ public class EditorKitController {
                                                             fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                             fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                             baselineOffset: 0.vp, letterSpacing: 0.vp)
-            let contextWidth = Measure.MeasureText(context)
+            let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+            let contextWidth = measure.measureText(context)
             if (contextWidth > widestWidth) {
                 widestWidth = contextWidth
                 widestNumber = i
@@ -393,7 +398,8 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        this.textCompWidth = ceil(convertUnit(Measure.MeasureText(widestNumberContext))) + 3.0
+let     textMeasure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        this.textCompWidth = ceil(convertUnit(textMeasure.measureText(widestNumberContext))) + 3.0
     }
 
 
@@ -570,7 +576,8 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.constraintWidth.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        let contextHeight = convertUnit(Measure.MeasureTextSize(context).height)
+        let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        let contextHeight = convertUnit(measure.measureTextSize(context).height.value)
         let num = Int64(contextHeight / this.spanHeight)
         if (num == 0) {
             return (1, contextHeight)
@@ -581,7 +588,7 @@ public class EditorKitController {
 
     // 将 px 单位数值转换为 vp 为数值
     private func convertUnit(val: Float64): Float64{
-        let value = px2vp(val.px)
+        let value = this.editorKit.getOrThrow().uiContext.px2vp(val.px)
         if (let Some(len) <- value) {
             return len.value
         }
@@ -605,7 +612,8 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        return Float64(Int64(convertUnit(Measure.MeasureText(context))) % Int64(this.width - getCompWidth() - this.padLen))
+        let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        return Float64(Int64(convertUnit(measure.measureText(context))) % Int64(this.width - getCompWidth() - this.padLen))
     }
 
     public func getText(): String {
@@ -621,10 +629,10 @@ public class EditorKitController {
         let spansValue = this.editorKit.getOrThrow().controller.getSpans()
         var curText = ""
         for(i in 0..spansValue.size) {
-            match(spansValue[i].spanType) {
-                case TEXT =>
-                    curText += spansValue[i].textResult.getOrThrow().value
-                case IMAGE => ()
+            match(spansValue[i]) {
+                case RichEditorTextSpanResult =>
+                    curText += (spansValue[i] as RichEditorTextSpanResult).getOrThrow().value
+                case RichEditorImageSpanResult => ()
                 case _ => ()
             }
         }
@@ -681,7 +689,7 @@ public class EditorKitController {
 
         let tempOffset = Int32(this.position) + 1
         this.editorKit.getOrThrow().controller.addTextSpan(
-            value: item,
+            content: item,
             options: RichEditorTextSpanOptions(
                 offset: tempOffset - Int32(this.suffix.size),
                 style: RichEditorTextStyle(
@@ -697,7 +705,8 @@ public class EditorKitController {
         getLines(idx: Int64(tempOffset) - this.suffix.toRuneArray().size)
         updateEditorSpanStyle()
         updateAutoComplete(index: this.tempIndex)
-        this.editorKit.getOrThrow().controller.setCaretOffset(Int64(tempOffset) + item.size - this.suffix.size)
+        let value = Int32(tempOffset) + Int32(item.size) - Int32(this.suffix.size)
+        this.editorKit.getOrThrow().controller.setCaretOffset(value)
         setPopWindowHidden()
     }
 
@@ -730,7 +739,7 @@ public class EditorKitController {
             newCursorPosition = result[1]
         }
         this.editorKit.getOrThrow().controller.addTextSpan(
-            value: replacementValue,
+            content: replacementValue,
             options: RichEditorTextSpanOptions(
                 offset: insertOffset + 1,
                 style: RichEditorTextStyle(
@@ -738,7 +747,7 @@ public class EditorKitController {
                     ),
                 )
         )
-        this.editorKit.getOrThrow().controller.setCaretOffset(Int64(newCursorPosition))
+        this.editorKit.getOrThrow().controller.setCaretOffset(newCursorPosition)
         getFullText()
         getLines(idx: Int64(insertOffset))
     }
@@ -804,7 +813,7 @@ public class EditorKitController {
         }
 
         let cursorOffset = this.editorKit.getOrThrow().controller.getCaretOffset()
-        let str = String(this.runeArray[0..cursorOffset])
+        let str = String(this.runeArray[0..Int64(cursorOffset)])
         this.constraintWidth = this.width - getCompWidth() - this.padLen
         let ans = calcTextSize(str)
         return (ans[1], this.spanHeight)

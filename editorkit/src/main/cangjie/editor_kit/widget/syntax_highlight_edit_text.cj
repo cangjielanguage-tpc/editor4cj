@@ -42,11 +42,10 @@ internal import std.sync.ReentrantMutex
 internal import std.core.Future
 internal import ohos.base.Length
 internal import ohos.base.Color
-internal import ohos.base.AppLog
-internal import ohos.component.RichEditorController
-internal import ohos.component.RichEditorTextStyle
-internal import ohos.concurrency.launch
 internal import editorkit.treesitter.Tree
+import ohos.arkui.component.rich_editor.RichEditorController
+import ohos.arkui.component.rich_editor.RichEditorTextStyle
+import ohos.base.launch
 
 public class SyntaxHighlightEditText {
     private var languageName: String
@@ -310,7 +309,7 @@ public class SyntaxHighlightEditText {
                     }
                 }
             } catch (e: Exception) {
-                AppLog.info("syntaxHighlight exception: ${e}")
+//                Hil.info("syntaxHighlight exception: ${e}")
             }
         }
         this.task = newThread

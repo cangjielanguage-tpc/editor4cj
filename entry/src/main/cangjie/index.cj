@@ -3,17 +3,42 @@
 package ohos_app_cangjie_entry
 
 import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
-import ohos.state_macro_manage.*
 import std.collection.*
 import editorkit.editor_kit.*
 import editorkit.editor_kit.editorKitUtils.*
 import editorkit.editor_kit.utils.*
 
+import kit.ArkUI.LengthProp
+import kit.ArkUI.Column
+import kit.ArkUI.Row
+import kit.ArkUI.Text
+import kit.ArkUI.CustomView
+import kit.ArkUI.CJEntry
+import kit.ArkUI.loadNativeView
+import kit.ArkUI.FontWeight
+import kit.ArkUI.SubscriberManager
+import kit.ArkUI.ObservedProperty
+import kit.ArkUI.LocalStorage
+import ohos.arkui.state_macro_manage.Entry
+import ohos.arkui.state_macro_manage.Component
+import ohos.arkui.state_macro_manage.State
+import ohos.arkui.component.flex.Flex
+import ohos.arkui.component.common.ItemAlign
+import ohos.arkui.component.common.FlexWrap
+import ohos.arkui.component.button.Button
+import ohos.arkui.component.button.ButtonType
+import ohos.arkui.component.for_each.ForEach
+import ohos.arkui.component.custom_component.ViewBuilder
+import ohos.arkui.state_management.ViewStackProcessor
+
+import ohos.arkui.component.recycle.__Recycle__
+
+import ohos.arkui.component.custom_component.LegalCallCheck
+import kit.ArkUI.*
+
 @Entry
 @Component
-class MyView {
+class EntryView {
     // 子组件高度
     var height: Float64 = 300.0
 
@@ -419,24 +444,22 @@ others"""
     func build() {
         Column() {
             // 调用editorKit组件，并给属性赋初始值。
-            EditorKit(
-                editorKitController: editorKitController,
-            )
+            EditorKit(editorKitController: editorKitController)
 
             Column(){
                 Text("光标位置插入文本")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap) {
                     ForEach(externalKeyboardText, itemGeneratorFunc: {item: String, idx: Int64 =>
                         Button(item)
-                            .shape(ShapeType.Capsule)
+                            .shape(ButtonType.Capsule)
                             .stateEffect(true)
                             .height(25)
                             .width(55)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
-                            .onClick({ =>
+                            .onClick({ evt =>
                                 editorKitController.insertTextOnCursor(item, offset: 1)
                             })
                     })
@@ -446,26 +469,26 @@ others"""
             Column(){
                 Text("高度")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(wrap: FlexWrap.Wrap) {
                     Button("300vp")
-                        .shape(ShapeType.Capsule)
+                        .shape(ButtonType.Capsule)
                         .stateEffect(true)
                         .width(120)
                         .height(25)
                         .backgroundColor(0x317aff)
                         .fontSize(16.fp)
-                        .onClick({ =>
+                        .onClick({ evt =>
                             editorKitController.setHeight(300.0)
                         })
                     Button("600vp")
-                        .shape(ShapeType.Capsule)
+                        .shape(ButtonType.Capsule)
                         .stateEffect(true)
                         .width(120)
                         .height(25)
                         .backgroundColor(0x317aff)
                         .fontSize(16.fp)
-                        .onClick({ =>
+                        .onClick({ evt =>
                             editorKitController.setHeight(600.0)
                         })
                 }
@@ -475,17 +498,17 @@ others"""
             Column(){
                 Text("切换主题")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap) {
                     ForEach(themeNameArray, itemGeneratorFunc: {item: String, idx: Int64 =>
                         Button(item)
-                            .shape(ShapeType.Capsule)
+                            .shape(ButtonType.Capsule)
                             .stateEffect(true)
                             .height(25)
                             .width(110)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
-                            .onClick({ =>
+                            .onClick({ evt =>
                                 let colorScheme = themeMap.get(item)
                                 if (let Some(color) <- colorScheme) {
                                     editorKitController.setTheme(color)
@@ -499,17 +522,17 @@ others"""
             Column(){
                 Text("切换文本")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(wrap: FlexWrap.Wrap) {
                     ForEach(textArray, itemGeneratorFunc: {item: String, idx: Int64 =>
                         Button(idx.toString())
-                            .shape(ShapeType.Capsule)
+                            .shape(ButtonType.Capsule)
                             .stateEffect(true)
                             .width(50)
                             .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
-                            .onClick({ =>
+                            .onClick({ evt =>
                                 editorKitController.setText(item)
                             })
                     })
@@ -520,17 +543,17 @@ others"""
             Column(){
                 Text("切换字体")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap) {
                     ForEach(fontSizeArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Button(item.toString())
-                            .shape(ShapeType.Capsule)
+                            .shape(ButtonType.Capsule)
                             .stateEffect(true)
                             .width(50)
                             .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
-                            .onClick({ =>
+                            .onClick({ evt =>
                                 editorKitController.setFontSize(item)
                             })
                     })
@@ -541,16 +564,16 @@ others"""
             Column(){
                 Text("切换缩进长度")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(alignItems: ItemAlign.Center, wrap: FlexWrap.Wrap) {
                     ForEach(tabLenArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
                         Button(item.toString())
-                            .shape(ShapeType.Capsule)
+                            .shape(ButtonType.Capsule)
                             .stateEffect(true)
                             .height(25)
                             .backgroundColor(0x317aff)
                             .fontSize(14.fp)
-                            .onClick({ =>
+                            .onClick({ evt =>
                                 editorKitController.setTabLen(item)
                             })
                     })
@@ -561,11 +584,11 @@ others"""
             Column(){
                 Text("切换语言")
                     .fontSize(16)
-                    .backgroundColor(Color.GRAY)
-                Flex(FlexParams(wrap: FlexWrap.Wrap)) {
+                    .backgroundColor(Color.Gray)
+                Flex(wrap: FlexWrap.Wrap) {
                     ForEach(languageArray, itemGeneratorFunc: {item: LANGUAGETYPE, idx: Int64 =>
                         Button(convertLanguage(item))
-                            .shape(ShapeType.Capsule)
+                            .shape(ButtonType.Capsule)
                             .stateEffect(true)
                             .width(90)
                             .height(25)
