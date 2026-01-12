@@ -58,7 +58,6 @@ import kit.ArkUI.*
 
 @Component
 public class EditorKit {
-    var uiContext: UIContext = getUIContext()
 
     var editorKitController: EditorKitController = EditorKitController(width: 0.0, height: 0.0)
 

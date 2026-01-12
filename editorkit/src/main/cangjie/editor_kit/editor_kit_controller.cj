@@ -25,7 +25,6 @@ public class EditorKitController {
         private var theme!: ColorScheme = ColorSchemeBuilder.default().build(),
         private var tabLen!: Int64 = 4
     ) {}
-
     private var TOKEN = "!@#$%^&*()_+-={}|[]:;'<>/<.? \r\n\t"
     // 创建editorKit 实例
     private var editorKit: ?EditorKit = None
@@ -53,6 +52,8 @@ public class EditorKitController {
     private let timer = Box<?Timer>(Option<Timer>.None)
     private let timer1 = Box<?Timer>(Option<Timer>.None)
     private var constraintWidth: Float64 = 0.0
+
+    private var uiContext: ?UIContext = None
 
     // 是否滑动
     var isUpdate = false
@@ -105,6 +106,9 @@ public class EditorKitController {
     public func setText(text: String):Unit {
         setPopWindowHidden()
         setTextGeneralProcess(text)
+    }
+    public func setContext(uiContext: UIContext): Unit {
+        this.uiContext = uiContext
     }
 
     private func setTextGeneralProcess(text: String) {
@@ -368,7 +372,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.width.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        let measure = this.uiContext.getOrThrow().getMeasureUtils()
         this.spanHeight = convertUnit(measure.measureTextSize(context).height.value)
     }
 
@@ -387,7 +391,7 @@ public class EditorKitController {
                                                             fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                             fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                             baselineOffset: 0.vp, letterSpacing: 0.vp)
-            let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+            let measure = this.uiContext.getOrThrow().getMeasureUtils()
             let contextWidth = measure.measureText(context)
             if (contextWidth > widestWidth) {
                 widestWidth = contextWidth
@@ -398,7 +402,7 @@ public class EditorKitController {
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-let     textMeasure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+let     textMeasure =this.uiContext.getOrThrow().getMeasureUtils()
         this.textCompWidth = ceil(convertUnit(textMeasure.measureText(widestNumberContext))) + 3.0
     }
 
@@ -576,7 +580,7 @@ let     textMeasure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: this.constraintWidth.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        let measure = this.uiContext.getOrThrow().getMeasureUtils()
         let contextHeight = convertUnit(measure.measureTextSize(context).height.value)
         let num = Int64(contextHeight / this.spanHeight)
         if (num == 0) {
@@ -588,7 +592,7 @@ let     textMeasure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
 
     // 将 px 单位数值转换为 vp 为数值
     private func convertUnit(val: Float64): Float64{
-        let value = this.editorKit.getOrThrow().uiContext.px2vp(val.px)
+        let value = this.uiContext.getOrThrow().px2vp(val.px)
         if (let Some(len) <- value) {
             return len.value
         }
@@ -612,7 +616,7 @@ let     textMeasure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
                                                         fontFamily: "HarmonyOS Sans", constraintWidth: 0.vp,
                                                         fontSize: this.fontSize.vp, lineHeight: 0.vp,
                                                         baselineOffset: 0.vp, letterSpacing: 0.vp)
-        let measure = this.editorKit.getOrThrow().uiContext.getMeasureUtils()
+        let measure = this.uiContext.getOrThrow().getMeasureUtils()
         return Float64(Int64(convertUnit(measure.measureText(context))) % Int64(this.width - getCompWidth() - this.padLen))
     }
 

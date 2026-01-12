@@ -414,7 +414,6 @@ others
 others"""
         }
     }
-
     var editorKitController: EditorKitController = EditorKitController(width: width, height: height, language: language, text: text, theme: theme)
 
     // 测试用户输入不同语言，不同字体大小时候响应情况
@@ -431,6 +430,9 @@ others"""
     let externalKeyboardText = ["{}",".", "#", "+", "<>", "%", "()", "?", "[]", "-", "*", "/"]
 
     protected override func aboutToAppear() {
+        let uiContext: UIContext = this.getUIContext();
+
+        editorKitController.setContext(uiContext)
         editorKitController.setLanguageAndText(LANGUAGETYPE.C, this.text)
         editorKitController.setText(this.text)
         editorKitController.insertTextOnCursor("")
