@@ -205,7 +205,7 @@ editorKitController.getText()
 
 ## 约束与限制
 
-Cangjie Support Plugin 5.1.1.840
+当前基于 DevEco Studio for Windows 6.0.0 和 DevEco Studio Cangjie Plugin Canary for Windows 6.0.0 版本实现的
 
 ## 开源协议
 
