@@ -205,7 +205,12 @@ editorKitController.getText()
 
 ## 约束与限制
 
-Cangjie Support Plugin 5.1.1.840
+ 在下述版本验证通过： 
+
+| 编号 | 依赖构建工具      | 版本号    |
+| ---- | ----------------- | --------- |
+| 1    | **DevEco Studio** | 5.1.1.851 |
+| 2    | **cjc**           | v1.0.5    |
 
 ## 开源协议
 
