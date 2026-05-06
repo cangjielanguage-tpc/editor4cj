@@ -204,8 +204,12 @@ editorKitController.getText()
 当前默认语言为C语言，字体大小为13，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新
 
 ## 约束与限制
+ 在下述版本验证通过：
 
-当前基于 DevEco Studio for Windows 6.0.0 和 DevEco Studio Cangjie Plugin Canary for Windows 6.0.0 版本实现的
+| 编号 | 依赖构建工具      | 版本号         |
+| ---- | ----------------- | -------------- |
+| 1    | **DevEco Studio** | 6.0.0.880      |
+| 2    | **cjc**           | v1.1.0-beta.22 |
 
 ## 开源协议
 
