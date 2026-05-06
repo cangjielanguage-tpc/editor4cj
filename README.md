@@ -211,8 +211,9 @@ editorKitController.getText()
 | ---- | -------------------------------------------- | -------------- |
 | 1    | **DevEco Studio 6.0.2 Release**              | 6.0.2.640      |
 | 2    | **cjc**                                      | v1.1.0-beta.10 |
-| 3    | **DevEco Studio-Cangjie Plugin 6.0.2 Beta2** | 6.1.0.818      |
+| 3    | **DevEco Studio-Cangjie Plugin 6.0.2 Beta2** | 6.0.2.640      |
 | 4    | **compatibility-sdk-6.0.2.636**              | 6.0.2.636      |
+
 
 ## 开源协议
 
