@@ -238,6 +238,31 @@ def create_language_dir(language):
     print(f"      └── parser.h (placeholder)")
 
 
+def clean_all_so_files():
+    """Delete all .so files from all libs directories"""
+    # Clean unified libs
+    unified_libs = os.path.join(SCRIPT_DIR, "libs")
+    for arch in ["arm64-v8a", "x86_64"]:
+        arch_dir = os.path.join(unified_libs, arch)
+        if os.path.exists(arch_dir):
+            for f in os.listdir(arch_dir):
+                if f.endswith('.so'):
+                    os.remove(os.path.join(arch_dir, f))
+                    print(f"Deleted: libs/{arch}/{f}")
+
+    # Clean each language's libs
+    languages = read_languages()
+    for language in languages:
+        lang_libs = os.path.join(SCRIPT_DIR, language, "libs")
+        for arch in ["arm64-v8a", "x86_64"]:
+            arch_dir = os.path.join(lang_libs, arch)
+            if os.path.exists(arch_dir):
+                for f in os.listdir(arch_dir):
+                    if f.endswith('.so'):
+                        os.remove(os.path.join(arch_dir, f))
+                        print(f"Deleted: {language}/libs/{arch}/{f}")
+
+
 def main():
     print("=" * 50)
     print("Batch generating tree-sitter language directories")
@@ -247,6 +272,11 @@ def main():
     if not os.path.exists(LANGUAGES_FILE):
         print(f"Error: {LANGUAGES_FILE} not found")
         sys.exit(1)
+
+    # Clean all .so files first
+    print("\nCleaning all .so files...")
+    clean_all_so_files()
+    print("Clean complete.\n")
 
     # Read languages
     languages = read_languages()
