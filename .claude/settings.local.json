@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python build_cmake.py)",
+      "Bash(where ninja *)",
+      "Bash(cmake *)",
+      "Bash(python *)"
+    ]
+  }
+}

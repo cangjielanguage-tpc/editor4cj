@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "treesitter",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

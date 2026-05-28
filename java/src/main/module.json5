@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "java",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}
