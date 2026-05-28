@@ -3,9 +3,31 @@
 # 例如：html, erlang, python, rust
 # 注释行以 # 开头，会被忽略
 
-javascript
-html
-erlang
-java
+bash
+c
+cj
+cpp
+csharp
+dart
 elixir
+erlang
+go
+haskell
+html
+java
+javascript
+kotlin
+lua
+objc
+objcpp
+perl
+php
+python
+r
 racket
+ruby
+rust
+scala
+sql
+swift
+typescript
