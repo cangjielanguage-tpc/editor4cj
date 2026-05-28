@@ -7,3 +7,5 @@ javascript
 html
 erlang
 java
+elixir
+racket
