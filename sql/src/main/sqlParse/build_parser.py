@@ -93,7 +93,7 @@ def build_parser(arch_name, config):
 
     # Source files
     parser_c = os.path.join(SCRIPT_DIR, "parser.c")
-    scanner_c = os.path.join(SCRIPT_DIR, "scanner.c")  # scanner.c is optional
+    scanner_c = os.path.join(SCRIPT_DIR, "scanner.cc")  # scanner.c is optional
 
     # Check source files exist
     if not os.path.exists(parser_c):
