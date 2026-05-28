@@ -1,0 +1,9 @@
+# Tree-sitter 语言列表
+# 每行一个语言名称，格式：语言名
+# 例如：html, erlang, python, rust
+# 注释行以 # 开头，会被忽略
+
+javascript
+html
+erlang
+java
