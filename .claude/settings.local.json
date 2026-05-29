@@ -4,7 +4,9 @@
       "Bash(python build_cmake.py)",
       "Bash(where ninja *)",
       "Bash(cmake *)",
-      "Bash(python *)"
+      "Bash(python *)",
+      "WebFetch(domain:github.com)",
+      "Bash(gh repo *)"
     ]
   }
 }
