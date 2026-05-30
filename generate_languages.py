@@ -46,7 +46,7 @@ def create_build_parser(language):
 """
 Build script for lib{language}_parser.so ({language} tree-sitter parser)
 
-This script compiles parser.c (and scanner.c if exists) into a shared library
+This script compiles parser.c (and scanner.c/scanner.cc if exists) into a shared library
 for both arm64-v8a and x86_64 architectures using DevEco Studio's clang.
 
 Usage:
@@ -71,18 +71,27 @@ OHOS_SDK = os.path.join(DEVECO_STUDIO, "sdk", "default", "openharmony", "native"
 SYSROOT = os.path.join(OHOS_SDK, "sysroot")
 CLANG_INCLUDE = os.path.join(BISHENG_DIR, "lib", "clang", "15.0.4", "include")
 
+# Check if scanner.cc exists (C++ file)
+scanner_cc = os.path.join(SCRIPT_DIR, "scanner.cc")
+scanner_c = os.path.join(SCRIPT_DIR, "scanner.c")
+has_cpp_scanner = os.path.exists(scanner_cc)
+
+# Use clang++ for C++, clang for C
+compiler = "clang++.exe" if has_cpp_scanner else "clang.exe"
+std_flag = "-std=c++11" if has_cpp_scanner else "-std=c11"
+
 # Architecture configurations
 ARCH_CONFIGS = {{
     "arm64-v8a": {{
         "target": "aarch64-linux-ohos",
-        "clang": os.path.join(BISHENG_BIN, "clang.exe"),
+        "clang": os.path.join(BISHENG_BIN, compiler),
         "output_dir": os.path.join(OUTPUT_DIR, "arm64-v8a"),
         "cflags": [
             "-O2",
             "-fPIC",
             "-shared",
             "-target", "aarch64-linux-ohos",
-            "-std=c11",
+            std_flag,
             "-fno-exceptions",
             "-fno-rtti",
             "-DNDEBUG",
@@ -95,14 +104,14 @@ ARCH_CONFIGS = {{
     }},
     "x86_64": {{
         "target": "x86_64-linux-ohos",
-        "clang": os.path.join(BISHENG_BIN, "clang.exe"),
+        "clang": os.path.join(BISHENG_BIN, compiler),
         "output_dir": os.path.join(OUTPUT_DIR, "x86_64"),
         "cflags": [
             "-O2",
             "-fPIC",
             "-shared",
             "-target", "x86_64-linux-ohos",
-            "-std=c11",
+            std_flag,
             "-fno-exceptions",
             "-fno-rtti",
             "-DNDEBUG",
@@ -136,18 +145,22 @@ def build_parser(arch_name, config):
 
     # Source files
     parser_c = os.path.join(SCRIPT_DIR, "parser.c")
-    scanner_c = os.path.join(SCRIPT_DIR, "scanner.c")  # scanner.c is optional
+    scanner_cc = os.path.join(SCRIPT_DIR, "scanner.cc")  # C++ scanner (optional)
+    scanner_c = os.path.join(SCRIPT_DIR, "scanner.c")    # C scanner (optional)
 
     # Check source files exist
     if not os.path.exists(parser_c):
         print(f"Error: parser.c not found: {{parser_c}}")
         return False
 
-    # Collect source files (parser.c is required, scanner.c is optional)
+    # Collect source files (parser.c is required, scanner is optional)
     source_files = [parser_c]
-    if os.path.exists(scanner_c):
+    if os.path.exists(scanner_cc):
+        source_files.append(scanner_cc)
+        print(f"Found scanner.cc (C++), including in build")
+    elif os.path.exists(scanner_c):
         source_files.append(scanner_c)
-        print(f"Found scanner.c, including in build")
+        print(f"Found scanner.c (C), including in build")
 
     # Output library
     output_lib = os.path.join(config["output_dir"], "lib{language}_parser.so")

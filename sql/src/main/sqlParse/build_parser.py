@@ -32,14 +32,14 @@ CLANG_INCLUDE = os.path.join(BISHENG_DIR, "lib", "clang", "15.0.4", "include")
 ARCH_CONFIGS = {
     "arm64-v8a": {
         "target": "aarch64-linux-ohos",
-        "clang": os.path.join(BISHENG_BIN, "clang.exe"),
+        "clang": os.path.join(BISHENG_BIN, "clang++.exe"),  # C++ 编译器
         "output_dir": os.path.join(OUTPUT_DIR, "arm64-v8a"),
         "cflags": [
             "-O2",
             "-fPIC",
             "-shared",
             "-target", "aarch64-linux-ohos",
-            "-std=c11",
+            "-std=c++11",  # C++ 标准
             "-fno-exceptions",
             "-fno-rtti",
             "-DNDEBUG",
@@ -52,14 +52,14 @@ ARCH_CONFIGS = {
     },
     "x86_64": {
         "target": "x86_64-linux-ohos",
-        "clang": os.path.join(BISHENG_BIN, "clang.exe"),
+        "clang": os.path.join(BISHENG_BIN, "clang++.exe"),  # C++ 编译器
         "output_dir": os.path.join(OUTPUT_DIR, "x86_64"),
         "cflags": [
             "-O2",
             "-fPIC",
             "-shared",
             "-target", "x86_64-linux-ohos",
-            "-std=c11",
+            "-std=c++11",  # C++ 标准
             "-fno-exceptions",
             "-fno-rtti",
             "-DNDEBUG",
