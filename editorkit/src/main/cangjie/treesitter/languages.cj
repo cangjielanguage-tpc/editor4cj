@@ -8,7 +8,7 @@ public class Languages {
     }
 
     public static func cangjie(): CPointer<Unit> {
-        unsafe { tree_sitter_char() }
+        unsafe { tree_sitter_cangjie() }
     }
 
     public static func kotlin(): CPointer<Unit> {
@@ -40,7 +40,7 @@ public class Languages {
     }
 
     public static func typescript(): CPointer<Unit> {
-        unsafe { tree_sitter_tsx() }
+        unsafe { tree_sitter_typescript () }
     }
 
     public static func rust(): CPointer<Unit> {

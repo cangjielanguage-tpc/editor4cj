@@ -6,6 +6,11 @@ public enum CJTOKEN {
     // Number literals
     | INT_LITERAL
     | FLOAT_LITERAL
+    | BOOLEAN_LITERAL
+    | CHAR_LITERAL
+    | BYTE_LITERAL
+    | UNIT_LITERAL
+    | ARRAY_LITERAL
 
     // Keyword
     | ABSTRACT
@@ -165,6 +170,11 @@ public func printCJTOKEN(cjToken: CJTOKEN): String {
     match (cjToken) {
         case CJTOKEN.INT_LITERAL => "INT_LITERAL"
         case CJTOKEN.FLOAT_LITERAL => "FLOAT_LITERAL"
+        case CJTOKEN.BOOLEAN_LITERAL => "BOOLEAN_LITERAL"
+        case CJTOKEN.CHAR_LITERAL => "CHAR_LITERAL"
+        case CJTOKEN.BYTE_LITERAL => "BYTE_LITERAL"
+        case CJTOKEN.UNIT_LITERAL => "UNIT_LITERAL"
+        case CJTOKEN.ARRAY_LITERAL => "ARRAY_LITERAL"
         case CJTOKEN.ABSTRACT => "ABSTRACT"
         case CJTOKEN.BREAK => "BREAK"
         case CJTOKEN.CASE => "CASE"

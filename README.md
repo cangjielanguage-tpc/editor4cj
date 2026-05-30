@@ -203,6 +203,42 @@ editorKitController.getText()
 
 当前默认语言为C语言，字体大小为13，主题为DARCULA，缩进值为4，编辑器高度为300.0，编辑器宽度为380.0，代码编辑器内容实时更新
 
+## 依赖版本
+
+### Tree-sitter Parser 版本
+
+| 编号 | 语言 | 版本号    | 源码地址 |
+| ---- | ---- |--------| -------- |
+| 1 | **tree-sitter** | 0.25.4 | https://github.com/tree-sitter/tree-sitter |
+| 2 | **bash** | 0.23.0 | https://github.com/tree-sitter/tree-sitter-bash |
+| 3 | **c** | 0.23.5 | https://github.com/tree-sitter/tree-sitter-c |
+| 4 | **cj (Cangjie)** | 1.1.0  | https://gitcode.com/Cangjie-SIG/tree-sitter-cangjie |
+| 5 | **cpp** | 0.23.4 | https://github.com/tree-sitter/tree-sitter-cpp |
+| 6 | **csharp** | 0.23.0 | https://github.com/tree-sitter/tree-sitter-c-sharp |
+| 7 | **dart** | 0.2.0  | https://github.com/nielsenko/tree-sitter-dart |
+| 8 | **elixir** | 0.3.0  | https://github.com/elixir-lang/tree-sitter-elixir |
+| 9 | **erlang** | 0.12   | https://github.com/WhatsApp/tree-sitter-erlang |
+| 10 | **go** | 0.23.4 | https://github.com/tree-sitter/tree-sitter-go |
+| 11 | **haskell** | master | https://github.com/tree-sitter/tree-sitter-haskell |
+| 12 | **html** | 0.23.2 | https://github.com/tree-sitter/tree-sitter-html |
+| 13 | **java** | 0.23.5 | https://github.com/tree-sitter/java-tree-sitter |
+| 14 | **javascript** | 0.23.1 | https://github.com/tree-sitter/tree-sitter-javascript |
+| 15 | **kotlin** | 1.1.0  | https://github.com/tree-sitter-grammars/tree-sitter-kotlin |
+| 16 | **lua** | 0.0.18 | https://github.com/tree-sitter-grammars/tree-sitter-lua |
+| 17 | **objc** | 3.0.0  | https://github.com/tree-sitter-grammars/tree-sitter-objc |
+| 18 | **objcpp** | main   | https://github.com/panicinc/tree-sitter-objcpp/tree/main |
+| 19 | **perl** | 1.1.1  | https://github.com/tree-sitter-perl/tree-sitter-perl |
+| 20 | **php** | 0.20.0 | https://github.com/tree-sitter/tree-sitter-php |
+| 21 | **python** | 1.20.3 | https://github.com/tree-sitter/tree-sitter-python |
+| 22 | **r** | 1.2.0  | https://github.com/r-lib/tree-sitter-r |
+| 23 | **racket** | 0.23.0 | https://github.com/6cdh/tree-sitter-racket |
+| 24 | **ruby** | 0.20.1 | https://github.com/tree-sitter/tree-sitter-ruby |
+| 25 | **rust** | 0.20.3 | https://github.com/tree-sitter/tree-sitter-rust |
+| 26 | **scala** | 0.19.1 | https://github.com/tree-sitter/tree-sitter-scala |
+| 27 | **sql** | 0.3.10 | https://github.com/DerekStride/tree-sitter-sql |
+| 28 | **swift** | 0.25.0 | https://github.com/tree-sitter/swift-tree-sitter |
+| 29 | **typescript** | 0.20.3 | https://github.com/tree-sitter/tree-sitter-typescript |
+
 ## 约束与限制
  在下述版本验证通过：
 

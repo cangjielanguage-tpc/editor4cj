@@ -7,77 +7,82 @@ func getCJTokenFromStr(str: String): CJTOKEN {
     var token: CJTOKEN = match (cjTypeStr) {
         case "integerLiteral" => CJTOKEN.INT_LITERAL
         case "floatLiteral" => CJTOKEN.FLOAT_LITERAL
+        case "booleanLiteral" => CJTOKEN.BOOLEAN_LITERAL
+        case "runeLiteral" => CJTOKEN.CHAR_LITERAL
+        case "byteLiteral" => CJTOKEN.BYTE_LITERAL
+        case "unitLiteral" => CJTOKEN.UNIT_LITERAL
+        case "arrayLiteral" => CJTOKEN.ARRAY_LITERAL
 
-        case "ABSTRACT" => CJTOKEN.ABSTRACT
-        case "BREAK" => CJTOKEN.BREAK
-        case "CASE" => CJTOKEN.CASE
-        case "CATCH" => CJTOKEN.CATCH
-        case "CLASS" => CJTOKEN.CLASS
-        case "CONST" => CJTOKEN.CONST
-        case "CONTINUE" => CJTOKEN.CONTINUE
-        case "DO" => CJTOKEN.DO
-        case "ELSE" => CJTOKEN.ELSE
-        case "ENUM" => CJTOKEN.ENUM
-        case "EXTENDS" => CJTOKEN.EXTENDS
-        case "FINALLY" => CJTOKEN.FINALLY
-        case "FOR" => CJTOKEN.FOR
-        case "IF" => CJTOKEN.IF
-        case "IMPLEMENTS" => CJTOKEN.IMPLEMENTS
-        case "IMPORT" => CJTOKEN.IMPORT
-        case "INTERFACE" => CJTOKEN.INTERFACE
-        case "PACKAGE" => CJTOKEN.PACKAGE
-        case "PRIVATE" => CJTOKEN.PRIVATE
-        case "PROTECTED" => CJTOKEN.PROTECTED
-        case "PUBLIC" => CJTOKEN.PUBLIC
-        case "STATIC" => CJTOKEN.STATIC
-        case "SUPER" => CJTOKEN.SUPER
-        case "SYNCHRONIZED" => CJTOKEN.SYNCHRONIZED
-        case "THIS" => CJTOKEN.THIS
-        case "THROW" => CJTOKEN.THROW
-        case "TRY" => CJTOKEN.TRY
-        case "WHILE" => CJTOKEN.WHILE
-        case "RETURN" => CJTOKEN.RETURN
-        case "WHEN" => CJTOKEN.WHEN
-        case "FUNC" => CJTOKEN.FUNC
-        case "TYPE" => CJTOKEN.TYPE
-        case "INIT" => CJTOKEN.INIT
-        case "IS" => CJTOKEN.IS
-        case "AS" => CJTOKEN.AS
-        case "IN" => CJTOKEN.IN
-        case "MATCH" => CJTOKEN.MATCH
-        case "FROM" => CJTOKEN.FROM
-        case "WHERE" => CJTOKEN.WHERE
-        case "EXTEND" => CJTOKEN.EXTEND
-        case "SPAWN" => CJTOKEN.SPAWN
-        case "MACRO" => CJTOKEN.MACRO
-        case "QUOTE" => CJTOKEN.QUOTE
-        case "FOREIGN" => CJTOKEN.FOREIGN
-        case "PROP" => CJTOKEN.PROP
-        case "MUT" => CJTOKEN.MUT
-        case "UNSAFE" => CJTOKEN.UNSAFE
-        case "STRUCT" => CJTOKEN.STRUCT
-        case "OPERATOR" => CJTOKEN.OPERATOR
-        case "OVERRIDE" => CJTOKEN.OVERRIDE
-        case "REDEF" => CJTOKEN.REDEF
-        case "OPEN" => CJTOKEN.OPEN
-        case "SEALED" => CJTOKEN.SEALED
+        case "abstract" => CJTOKEN.ABSTRACT
+        case "break" => CJTOKEN.BREAK
+        case "case" => CJTOKEN.CASE
+        case "catch" => CJTOKEN.CATCH
+        case "class" => CJTOKEN.CLASS
+        case "const" => CJTOKEN.CONST
+        case "continue" => CJTOKEN.CONTINUE
+        case "do" => CJTOKEN.DO
+        case "else" => CJTOKEN.ELSE
+        case "enum" => CJTOKEN.ENUM
+        case "extends" => CJTOKEN.EXTENDS
+        case "finally" => CJTOKEN.FINALLY
+        case "for" => CJTOKEN.FOR
+        case "if" => CJTOKEN.IF
+        case "implements" => CJTOKEN.IMPLEMENTS
+        case "import" => CJTOKEN.IMPORT
+        case "interface" => CJTOKEN.INTERFACE
+        case "package" => CJTOKEN.PACKAGE
+        case "private" => CJTOKEN.PRIVATE
+        case "protected" => CJTOKEN.PROTECTED
+        case "public" => CJTOKEN.PUBLIC
+        case "static" => CJTOKEN.STATIC
+        case "super" => CJTOKEN.SUPER
+        case "synchronized" => CJTOKEN.SYNCHRONIZED
+        case "this" => CJTOKEN.THIS
+        case "throw" => CJTOKEN.THROW
+        case "try" => CJTOKEN.TRY
+        case "while" => CJTOKEN.WHILE
+        case "return" => CJTOKEN.RETURN
+        case "when" => CJTOKEN.WHEN
+        case "func" => CJTOKEN.FUNC
+        case "type" => CJTOKEN.TYPE
+        case "init" => CJTOKEN.INIT
+        case "is" => CJTOKEN.IS
+        case "as" => CJTOKEN.AS
+        case "in" => CJTOKEN.IN
+        case "match" => CJTOKEN.MATCH
+        case "from" => CJTOKEN.FROM
+        case "where" => CJTOKEN.WHERE
+        case "extend" => CJTOKEN.EXTEND
+        case "spawn" => CJTOKEN.SPAWN
+        case "macro" => CJTOKEN.MACRO
+        case "quote" => CJTOKEN.QUOTE
+        case "foreign" => CJTOKEN.FOREIGN
+        case "prop" => CJTOKEN.PROP
+        case "mut" => CJTOKEN.MUT
+        case "unsafe" => CJTOKEN.UNSAFE
+        case "struct" => CJTOKEN.STRUCT
+        case "operator" => CJTOKEN.OPERATOR
+        case "override" => CJTOKEN.OVERRIDE
+        case "redef" => CJTOKEN.REDEF
+        case "open" => CJTOKEN.OPEN
+        case "sealed" => CJTOKEN.SEALED
 
-        case "LET" => CJTOKEN.LET
-        case "VAR" => CJTOKEN.VAR
-        case "BOOLEAN" => CJTOKEN.BOOLEAN
-        case "CHAR" => CJTOKEN.CHAR
+        case "let" => CJTOKEN.LET
+        case "var" => CJTOKEN.VAR
+        case "boolean" => CJTOKEN.BOOLEAN
+        case "char" => CJTOKEN.CHAR
         case "Int8" | "Int16" | "Int32" | "Int64" | "UInt8" | "UInt16" | "UInt32" | "UInt64" | "Float16" | "Float32" | "Float64" => CJTOKEN.NUMBER
         case "String" => CJTOKEN.STRING
-        case "INTNATIVE" => CJTOKEN.INTNATIVE
-        case "UINTNATIVE" => CJTOKEN.UINTNATIVE
-        case "NOTHING" => CJTOKEN.NOTHING
-        case "UNIT" => CJTOKEN.UNIT
-        case "VARRAY" => CJTOKEN.VARRAY
-        case "INOUT" => CJTOKEN.INOUT
+        case "intnative" => CJTOKEN.INTNATIVE
+        case "uintnative" => CJTOKEN.UINTNATIVE
+        case "nothing" => CJTOKEN.NOTHING
+        case "unit" => CJTOKEN.UNIT
+        case "varray" => CJTOKEN.VARRAY
+        case "inout" => CJTOKEN.INOUT
         case "typeIdentifier" => CJTOKEN.TYPE_IDENTIFIER
 
-        case "TRUE" => CJTOKEN.TRUE
-        case "FALSE" => CJTOKEN.FALSE
+        case "true" => CJTOKEN.TRUE
+        case "false" => CJTOKEN.FALSE
 
         case "==" => CJTOKEN.EQEQ
         case "!=" => CJTOKEN.NOTEQ
@@ -143,9 +148,17 @@ func getCJTokenFromStr(str: String): CJTOKEN {
 
         case "WS" | "\"" | "b\"" | "jQuoteOpen" | "\"\"\"" | "b'" | "'" | "lineStringContent_token1" | "multilineRawStringLiteral" | "multiLineStringContent" | "lineStringContent" | "lineStringLiteral" | "multiLineStringLiteral" | "stringLiteral" => CJTOKEN.QUOTED_STRING
 
-        case "MAIN" | "println" | "print" => CJTOKEN.FUNCTION
+        case "main" | "println" | "print" => CJTOKEN.FUNCTION
 
-        case "comment" => CJTOKEN.COMMENT
+        case "comment" | "lineComment" | "blockComment" => CJTOKEN.COMMENT
+
+        case "className" | "enumName" | "interfaceName" | "structName" | "typeAliasName" => CJTOKEN.TYPE_IDENTIFIER
+
+        case "funcName" | "macroName" => CJTOKEN.FUNCTION
+
+        case "propertyName" => CJTOKEN.PROP
+
+        case "packageName" | "paraName" | "variableName" => CJTOKEN.IDENTIFIER
 
         case "@CallingConv[" | "CDECL" | "_" | "`" | "varBindingPattern" | "identifier" => CJTOKEN.IDENTIFIER
 

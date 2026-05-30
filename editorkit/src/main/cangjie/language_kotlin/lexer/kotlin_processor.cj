@@ -9,7 +9,8 @@ internal import editorkit.treesitter.Parser
 
 public class KotlinProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<KOTLINTOKEN>>()
-    private let methodArray = ["function_declaration", "call_expression"]
+    private let typeArray = ["class_declaration", "object_declaration", "type_alias"]
+    private let methodArray = ["function_declaration", "secondary_constructor", "primary_constructor", "getter", "setter"]
     private let leafNodeTypes = ["character_literal", "shebang_line", "multiline_comment"]
 
     public func getTokenList() {
@@ -30,8 +31,19 @@ public class KotlinProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "simple_identifier") {
+                                    let parentNodeType = pNode.getNodeType().toString()
+                                    // 新版 parser 使用 identifier, 旧版使用 simple_identifier
+                                    let isIdentifierNode = (nodeType == "simple_identifier" || nodeType == "identifier")
+                                    if (methodArray.contains(parentNodeType) && isIdentifierNode) {
                                         tsType = KOTLINTOKEN.FUNCTION
+                                    } else if (typeArray.contains(parentNodeType) && isIdentifierNode) {
+                                        tsType = KOTLINTOKEN.TYPE_IDENTIFIER
+                                    } else if (parentNodeType == "call_expression" && isIdentifierNode) {
+                                        tsType = KOTLINTOKEN.FUNCTION
+                                    } else if (nodeType == "type_identifier") {
+                                        tsType = KOTLINTOKEN.TYPE_IDENTIFIER
+                                    } else if (parentNodeType == "type_identifier") {
+                                        tsType = KOTLINTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
 

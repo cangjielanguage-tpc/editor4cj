@@ -24,7 +24,12 @@ public class CJStyler <: LanguageStyler {
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {
                 case CJTOKEN.INT_LITERAL
-                     | CJTOKEN.FLOAT_LITERAL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.NUMBER, tokenInfo.getStart(), tokenInfo.getEnd())
+                     | CJTOKEN.FLOAT_LITERAL
+                     | CJTOKEN.BOOLEAN_LITERAL
+                     | CJTOKEN.CHAR_LITERAL
+                     | CJTOKEN.BYTE_LITERAL
+                     | CJTOKEN.UNIT_LITERAL
+                     | CJTOKEN.ARRAY_LITERAL => var syntaxHighlightResult = SyntaxHighlightResult(TokenType.NUMBER, tokenInfo.getStart(), tokenInfo.getEnd())
                                             syntaxHighlightResults.add(syntaxHighlightResult)
                 case CJTOKEN.ABSTRACT
                      | CJTOKEN.BREAK
