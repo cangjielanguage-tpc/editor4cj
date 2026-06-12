@@ -37,6 +37,10 @@
           ]
         }
       ]
+    },
+    {
+      "name": "alipay",
+      "srcPath": "./alipay"
     }
   ]
 }

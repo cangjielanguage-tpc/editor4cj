@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "alipay",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}
