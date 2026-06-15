@@ -1,4 +1,4 @@
-package ohos_app_cangjie_alipay
+package alipay
 
 import kit.PerformanceAnalysisKit.Hilog
 
