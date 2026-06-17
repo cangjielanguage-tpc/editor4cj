@@ -104,7 +104,7 @@ func testPayInterceptorWithUrl(runtime: JSContext, callInfo: JSCallInfo): JSValu
     runtime.boolean(ans).toJSValue()
 }
 
-func testTestpay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
+func testTestPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     runtime.boolean(false).toJSValue()
 }
 
@@ -112,7 +112,7 @@ let EXPORT_MODULE = JSModule.registerModule {
     runtime, exports => exports["testCJ"] = runtime.function(testCJ).toJSValue()
     exports["testStringToUnit8ArayWithEncoder"] = runtime.function(testStringToUnit8ArayWithEncoder).toJSValue()
     exports["testGetVersion"] = runtime.function(testGetVersion).toJSValue()
-    exports["testTestpay"] = runtime.function(testTestpay).toJSValue()
+    exports["testTestPay"] = runtime.function(testTestPay).toJSValue()
     exports["testUint8ArrayToStringWithDecoder"] = runtime.function(testUint8ArrayToStringWithDecoder).toJSValue()
     exports["testRealPay"] = runtime.function(testRealPay).toJSValue()
     exports["testNavPay"] = runtime.function(testNavPay).toJSValue()

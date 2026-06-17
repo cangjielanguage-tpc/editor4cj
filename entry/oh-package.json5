@@ -7,7 +7,7 @@
   "license": "",
   "dependencies": {
     "libohos_app_cangjie_entry.so": "file:src/main/cangjie/types/libohos_app_cangjie_entry",
-    
+    "@cashier_alipay/cashiersdk": "^15.8.27"
 
   }
 }
