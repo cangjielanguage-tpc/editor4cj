@@ -33,3 +33,7 @@
 [target.x86_64-w64-mingw32.bin-dependencies]
   path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}", "${X86_64_KIT_LIBS}"]
   package-option = {}
+
+[dependencies]
+  [dependencies.alipay]
+    path = "../alipay"

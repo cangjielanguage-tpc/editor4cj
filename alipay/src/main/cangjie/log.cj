@@ -27,11 +27,11 @@ public class Log {
         })
     }
 
-    func toJSValue(context: JSContext): JSValue {
+    public static func toJSValue(context: JSContext): JSValue {
         arkts_object.toJSValue()
     }
 
-    static func fromJSValue(context: JSContext, input: JSValue): Log {
+    public static func fromJSValue(context: JSContext, input: JSValue): Log {
         Log(input.asObject())
     }
 }

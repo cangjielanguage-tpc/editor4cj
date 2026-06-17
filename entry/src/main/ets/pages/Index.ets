@@ -3,7 +3,7 @@ import { testCJ } from 'libohos_app_cangjie_entry.so';
 @Entry
 @Component
 struct Index {
-  @State message: string = 'Hello World';
+  @State message: string = 'Hello World1';
 
   build() {
     RelativeContainer() {

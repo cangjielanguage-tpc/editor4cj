@@ -73,11 +73,11 @@ public class Pay {
         ]})
     }
 
-    func toJSValue(context: JSContext): JSValue {
+    public func toJSValue(context: JSContext): JSValue {
         this.arkts_object.toJSValue()
     }
 
-    func fromJSValue(context: JSContext, input: JSValue): Pay {
+    public func fromJSValue(context: JSContext, input: JSValue): Pay {
         Pay(input.asObject())
     }
 }
