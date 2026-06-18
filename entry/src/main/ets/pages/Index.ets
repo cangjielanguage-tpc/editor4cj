@@ -3,6 +3,7 @@ import { Alipay4cj } from './wrapper';
 import { window } from '@kit.ArkUI';
 import { Log } from '@cashier_alipay/cashiersdk';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { OrderInfoUtil } from './OrderInfoUtil';
 
 
 let _:void = Alipay4cj()
@@ -50,7 +51,13 @@ struct Index {
             Button("支付宝支付(Router)").fontSize(15).margin(10).fontWeight(FontWeight.Bold)
               .onClick(() =>{
                 // const
-                // OrderInfoUtil.get
+                OrderInfoUtil.getOrderInfo().then((orderInfo) =>{
+                  hilog.debug(0xFF00, "alipay_demo", 'orferInfo： ${orderInfo}')
+
+                  // testRealPay(orderInfo,true).then((result) =>{
+                  //   hilog.debug(0xFF00, "alipay_demo", 'pay--result： ${result}')
+                  // })
+                })
               })
           }
         }
