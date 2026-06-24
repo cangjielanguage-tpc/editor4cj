@@ -5,7 +5,7 @@ import ohos.ark_interop.*
 import ohos.ark_interop_helper.*
 import ohos.base.*
 import std.collection.HashMap
-import ohos.ark_interop_advance.JSInteropType<T>
+import ohos.ark_interop_advance.JSInteropType
 public class Pay {
     public Pay(let arkts_object: JSObject) {
     }
