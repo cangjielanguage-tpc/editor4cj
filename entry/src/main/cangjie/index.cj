@@ -1,9 +1,6 @@
 package ohos_app_cangjie_entry
 
-import ohos.ark_interop.JSModule
-import ohos.ark_interop.JSContext
-import ohos.ark_interop.JSCallInfo
-import ohos.ark_interop.JSValue
+import ohos.ark_interop.*
 import alipay.*
 import ohos.base.ArrayLike
 import std.collection.ArrayList
@@ -20,9 +17,9 @@ func testGetVersion(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     runtime.string('temp').toJSValue()
 }
 
-func testStringToUnit8ArayWithEncoder(runtime: JSContext, callInfo: JSCallInfo): JSValue {
+func testStringToUnit8ArrayWithEncoder(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     let value = callInfo[0].toString(runtime)
-    let arr = uitlsStringToUint8ArayWithEncoder(value)
+    let arr = uitlsStringToUint8ArrayWithEncoder(value)
     let list = ArrayList<JSValue>()
     for (i in arr) {
     	list.add(i.toJSValue(runtime))
@@ -110,7 +107,7 @@ func testTestPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
 
 let EXPORT_MODULE = JSModule.registerModule {
     runtime, exports => exports["testCJ"] = runtime.function(testCJ).toJSValue()
-    exports["testStringToUnit8ArayWithEncoder"] = runtime.function(testStringToUnit8ArayWithEncoder).toJSValue()
+    exports["testStringToUnit8ArrayWithEncoder"] = runtime.function(testStringToUnit8ArrayWithEncoder).toJSValue()
     exports["testGetVersion"] = runtime.function(testGetVersion).toJSValue()
     exports["testTestPay"] = runtime.function(testTestPay).toJSValue()
     exports["testUint8ArrayToStringWithDecoder"] = runtime.function(testUint8ArrayToStringWithDecoder).toJSValue()

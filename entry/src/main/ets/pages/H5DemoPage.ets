@@ -6,20 +6,6 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let _:void = Alipay4cj()
 
-interface CJLib{
-  testCJ(src: string): string
-
-
-  testStringToUnit8ArayWithEncoder(src: string): Uint8Array
-
-  testGetVersion(src: string): string
-  testTestPay(m4: string, n4?: boolean): Promise<Array<string>>
-
-  testUint8ArrayToStringWithDecoder(arr: string): string
-  testRealPay(m4: string, n4?: boolean): Promise<Map<string, string>>
-  testNavPay(d4: string, e4?: boolean, f4?: (name: string, params: Map<string, object>) => void, g4?: NavPathStack | undefined): Promise<Map<string, string>>
-}
-
 @Component
 export struct H5DemoPage {
   private webviewController: webview.WebviewController = new webview.WebviewController()

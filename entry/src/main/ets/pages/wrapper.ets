@@ -4,10 +4,13 @@ import { Pay } from '@cashier_alipay/cashiersdk';
 import { Log } from '@cashier_alipay/cashiersdk';
 import { stringToUint8ArrayWithEncoder } from '@cashier_alipay/cashiersdk';
 import { uint8ArrayToStringWithDecoder } from '@cashier_alipay/cashiersdk';
+import { ServerUrlUtil, EnvType } from '@cashier_alipay/cashiersdk';
 
 export function Alipay4cj(): void {
+  // 设置沙盒环境，使用沙盒网关
+  ServerUrlUtil.setEnv(EnvType.DEV)
   globalThis.Pay = Pay
-  globalThis.stringToUnit8ArayWithEncoder = stringToUint8ArrayWithEncoder
+  globalThis.stringToUnit8ArrayWithEncoder = stringToUint8ArrayWithEncoder
   globalThis.unit8ArrayToStringWithDecoder = uint8ArrayToStringWithDecoder
   globalThis.Log = Log
 }

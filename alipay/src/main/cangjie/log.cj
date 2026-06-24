@@ -1,9 +1,7 @@
 package alipay
 
 import kit.PerformanceAnalysisKit.Hilog
-import ohos.ark_interop.JSObject
-import ohos.ark_interop.JSContext
-import ohos.ark_interop.JSValue
+import ohos.ark_interop.*
 
 //DeclareKeywordLog{
 //    setupLogCallback(a: (logLine: String) => void): void
@@ -27,7 +25,7 @@ public class Log {
         })
     }
 
-    public static func toJSValue(context: JSContext): JSValue {
+    public func toJSValue(context: JSContext): JSValue {
         arkts_object.toJSValue()
     }
 

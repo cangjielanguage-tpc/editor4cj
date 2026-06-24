@@ -1,11 +1,11 @@
 package alipay
 
-import kit.PerformanceAnalysisKit.Hilog
 import ohos.ark_interop.*
-import ohos.ark_interop_helper.*
-import ohos.base.*
+import ohos.base.Main
+import ohos.base.BusinessException
 import std.collection.HashMap
-import ohos.ark_interop_advance.JSInteropType
+import ohos.hilog.Hilog
+
 public class Pay {
     public Pay(let arkts_object: JSObject) {
     }
