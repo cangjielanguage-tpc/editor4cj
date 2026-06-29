@@ -55,12 +55,14 @@ export class OrderInfoUtil {
     keyValues.set('biz_content', '{"timeout_express": "30m", "product_code": "QUICK_MSECURITY_PAY", "total_amount": "${OrderInfoUtil.totalAmount}" , "subject": "1" , "body": "xxx" , "out_trade_no": "${OrderInfoUtil.getOutTradeNo()}"}')
     OrderInfoUtil.totalAmount = OrderInfoUtil.totalAmount + 0.01
     keyValues.set('charset','utf-8')
+    keyValues.set('return_url','https://openapi-sandbox.dl.alipaydev.com/gateway.do')
     keyValues.set('method','alipay.trade.wap.pay')
     keyValues.set('sign_type','RSA2')
     const now = new Date();
     const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
     keyValues.set('timestamp', timestamp);
     keyValues.set('version','1.0')
+
     return keyValues
   }
 
@@ -70,6 +72,7 @@ export class OrderInfoUtil {
       + date.getHours().toString()+date.getMinutes().toString() + date.getSeconds().toString()).toString()
     let r = Math.random()* 10000000
     key = key + r
+    key = key.substring(0,155)
     key = key.substring(0,155)
     return key
   }

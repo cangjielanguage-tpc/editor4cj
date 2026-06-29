@@ -87,6 +87,7 @@ func testNavPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
 
 func testPayInterceptorWithUrl(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     let m3 = callInfo[0].toString()
+    Hilog.debug(0xFF00, "alipay demo", 'mapo3: hashmapss: ' + m3)
     let n3 = callInfo[1].toBoolean()
     let o3: JSFunction = callInfo[2].asFunction()
     let mapo3: (HashMap<String, String>) -> Unit = {
