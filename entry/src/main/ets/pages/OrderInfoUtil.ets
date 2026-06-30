@@ -1,80 +1,71 @@
-import { testCJ } from 'libohos_app_cangjie_entry.so';
-import { paymentService } from '@kit.PaymentKit';
 import { SignUtils } from './SignUtils';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+import { util } from '@kit.ArkTS';
+import { PayInfo } from '../module/PayInfo';
 
-export class OrderInfoUtil {
-  static readonly APP_ID = '9021000164687254'
-  static totalAmount = 0.01
-  static readonly RSA2_PRIVATE =
-    "MIIEpAIBAAKCAQEAwCBBzwVepEz2HxmWGo54awz4BC4zbHZdo35NEuYMuYhOXB+jgQdPU8UeB9hSmP1qRVaiyGnLFhz/0mYuamKlFfd3OghnDCkFWr8HpgSdq9w+BmgcNGTrq9Ej2NHK0H7JUsum0UvRE3/HxnA813vTKdZrV68zznfvN/eUP1rjMwnE/YkIiw55mJG07Tc7fgsfMlpngsJIZCRd6X71PjpSNGycoFOxa6yLZAfLLkbbsGtz8mmVfpp/q0DA9hi9HQNWSXqkEWKuruoBkGjEtC5pWzcgzyJONrG8QgBJ/HFAt93cTcnritE7dtrZ4Awy8ScFWMY6GAxAbUehI44RjGOVlQIDAQABAoIBAGUnVp6xvA+TOa5MIVygEESEknxY+tgrRcfTsq61kpOIcYFNYx+HArwfN114BpzoJ7CUGaadFMDyyboz9FIs17BGF27lh6O+YURS+aruGTmn/rwOynLHg9F1joMUiczWRBckhBMD8PNsPnl7FH17g0Uu0FtdMlCNktSLtHDa4G441/5JbbUkGUR6Le8IH6RDl9e4u0TKXMiY1fFdUI9bkg0/K2cEAhRbDApKH7RvbT/OHmSj/onT2PEmUfMEw1eJMF6VyTrpPUbGyQTxGY8Xu0lKnmhJGlA8X4SDVBrdyoi1eoqoGzTbi9F+aag4ItbKibk6e1FYcVVpOmDRVGLSk4ECgYEA4bS8JI4KhjVRa+0eQNCbytu0Xy26gwGmopq4eZsXsTxfTftWXZ2O9a8BjL/geV0qjwSwQ1cUBrleD+QugjcjkiBMkQZ7tKp3KkHVHI6pSlNCJh7vVpwSc/xAXu0L+5GyU/cWq8wwgnFz1uDGfehbKF0T5yE5JOoip8DhT+q7LLUCgYEA2em2avY+PY+MRQtcCVem9TquaK5+dZlK0w4dbeY4BdO9nrni7dj72MCHxqa7qbJC36uQW6ywnYOiUH3WRQuTGMdXdctpnN54HDYR+uYoYrlMlITcE4rQbdRRheuCdjVqm99Zku/Ce4mroYLrnX5lQGy2QncRSlBTeNFKQeLlMWECgYEAiah0s4raSl6MiVm2gOt6iXAUg5RdU/eWzUe2SZzZB2T9747ibvhgr+GL/W8tlnfHNDE02+1pLmyyPNj7sLm2fTIr4KvmmRr60RATzXYJNGaxSpTFfrpz2r+39u12yHllHSbvcdp4n6ZYc27mQPaNWoHiWK5/rs8KUewmv1o3zJ0CgYB5nCI/YxitBlVDmulMFWyJYqw+o1LTki7dxfzKfjY5mkcyM47fKb6y4g9j31zPgTos1PQFFUSjQvjsbq2LbsAyjdzTUieocccaB1rVaGiVX8/K+rJO/aMACANO93WhPoI2Ztj4VXF1vAjaY9PV2tnqsECuqwAtNtK+lB4a0uMRQQKBgQDZ3kCOWTLmFncScNuCho6blxuxGK8TmQdZqtCFFatwMUSrcGfg5zSV9wymU1/gnCNPneZKf8hVieWzpPMsMXQn/TzTKsjJ+ZDCu3iqsbN2vm1nugp/nfgD+Tvll7kPVh7ASZn2PYQ8xEfQyuQ9LdJmArEnp0WzxUsbuE64jRlEJw=="
+export class OrderInfoUtil{
+    static async getOrderInfo(payInfo:PayInfo): Promise<string> {
+        const keyValues = OrderInfoUtil.buildOrderParamMap(payInfo);
+        let orderParam = OrderInfoUtil.buildOrderParam(keyValues);
+        // console.log("订单参数："+orderParam)
+        let sign = await OrderInfoUtil.getSign(keyValues,payInfo);
+        return orderParam + '&sign=' + sign;
+    }
 
+    /**
+     * 生成订单参数Map，这个Key一定要排序，例如b开头的key一定要写在c开头的key前面
+     * @param payInfo
+     * @returns
+     */
+    static buildOrderParamMap(payInfo:PayInfo): Map<string, string> {
+        const keyValues = new Map<string, string>()
+        keyValues.set('app_id', payInfo.appId);
 
-  static async getOrderInfo(): Promise<string> {
-    hilog.debug(0,"idnex", 'SignUtils00000')
-    const keyValues = OrderInfoUtil.buildOrderParamMap()
-    hilog.debug(0,"idnex", 'SignUtils000001')
-    let orderParam = OrderInfoUtil.buildOrderParam(keyValues)
-    hilog.debug(0,"idnex", 'SignUtils000002')
-    let sign = await OrderInfoUtil.getSign(keyValues);
-    hilog.debug(0,"idnex", 'SignUtils11111 result reject error ${sign} code ${orderParam}'  + sign + 'zzz' + orderParam)
-    return orderParam + '&sign =' + sign
-  }
+        // 商户网站唯一订单号
+        let orderId =payInfo.orderId;
+        if(orderId == undefined || orderId==''){
+            orderId = util.generateRandomUUID(true);
+        }
 
-  static buildOrderParam(keyValues: Map<string, string>): string {
-    let param = ''
-    keyValues.forEach((value, key) => {
-      param += key+ '' + encodeURIComponent(value) + '&'
-    })
-    param = param.substring(0, param.length - 1)
-    return param
-  }
+        // 不能包含中文，否则加密会有问题。。。。。。。。。。。。
+        keyValues.set('biz_content', "{\"timeout_express\":\"30m\",\"product_code\":\"QUICK_WAP_WAY\",\"total_amount\":\""+
+        payInfo.amount+"\",\"subject\":\""+payInfo.productName+"\",\"body\":\""+
+        payInfo.productName+"\",\"out_trade_no\":\"" + orderId +  "\"}");
+        keyValues.set('charset', 'utf-8');
+        keyValues.set('method', 'alipay.trade.wap.pay'); // 手机网站支付
+        keyValues.set('notify_url',payInfo.notifyUrl);//支付成功后，支付宝会访问这个通知URL
+        keyValues.set('sign_type', 'RSA2');
+        // 动态获取当前时间，格式：yyyy-MM-dd HH:mm:ss
+        const now = new Date();
+        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        keyValues.set('timestamp', timestamp);
+        keyValues.set('version', '1.0');
+        return keyValues;
+    }
 
-  static async getSign(keyValues: Map<string, string>): Promise<string> {
-    let mapEntries = Array.from(keyValues.keys())
-    mapEntries.sort((a,b) => {
-      return a[0].localeCompare(b[0])
-    })
-    let sortedKeyValues = new Map<string, string>()
-    mapEntries.forEach(entry => {
-      sortedKeyValues.set(entry[0], entry[1])
-    })
-    let param = ''
-    keyValues.forEach((value, key) => {
-      param += key + '=' + value + '&'
-    })
-    param = param.substring(0, param.length - 1)
-    let oriSign = await SignUtils.sign(param, OrderInfoUtil.RSA2_PRIVATE)
-    hilog.debug(0,"idnex", 'SignUtils000004')
-    return encodeURIComponent(oriSign)
-	}
+    static buildOrderParam(keyValues: Map<string, string>): string {
+        let param = ''
+        keyValues.forEach((value, key) => {
+            param += key + '=' + encodeURIComponent(value) + '&'
+        })
+        param = param.substring(0, param.length - 1)
+        return param
+    }
 
-  static buildOrderParamMap(): Map<string, string> {
-    const keyValues = new Map<string, string>()
-    keyValues.set('app_id', OrderInfoUtil.APP_ID)
-    keyValues.set('biz_content', '{"timeout_express": "30m", "product_code": "QUICK_MSECURITY_PAY", "total_amount": "${OrderInfoUtil.totalAmount}" , "subject": "1" , "body": "xxx" , "out_trade_no": "${OrderInfoUtil.getOutTradeNo()}"}')
-    OrderInfoUtil.totalAmount = OrderInfoUtil.totalAmount + 0.01
-    keyValues.set('charset','utf-8')
-    keyValues.set('return_url','https://openapi-sandbox.dl.alipaydev.com/gateway.do')
-    keyValues.set('method','alipay.trade.wap.pay')
-    keyValues.set('sign_type','RSA2')
-    const now = new Date();
-    const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-    keyValues.set('timestamp', timestamp);
-    keyValues.set('version','1.0')
-
-    return keyValues
-  }
-
-  static getOutTradeNo() {
-    let date = new Date()
-    let key = (date.getMonth().toString() + date.getDate().toString()
-      + date.getHours().toString()+date.getMinutes().toString() + date.getSeconds().toString()).toString()
-    let r = Math.random()* 10000000
-    key = key + r
-    key = key.substring(0,155)
-    key = key.substring(0,155)
-    return key
-  }
-
+    static async getSign(keyValues: Map<string, string>,payInfo:PayInfo): Promise<string> {
+        let mapEntries = Array.from(keyValues.keys());
+        mapEntries.sort((a, b) => {
+            return a[0].localeCompare(b[0]);
+        });
+        let sortedKeyValues = new Map<string, string>();
+        mapEntries.forEach(entry => {
+            sortedKeyValues.set(entry[0], entry[1]);
+        });
+        let param = '';
+        keyValues.forEach((value, key) => {
+            param += key + '=' + value + '&';
+        });
+        param = param.substring(0, param.length - 1);
+        let oriSign = await SignUtils.sign(param, payInfo.rsaPrivate);
+        return encodeURIComponent(oriSign);
+    }
 }
