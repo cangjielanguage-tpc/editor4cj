@@ -2,6 +2,8 @@ import { PayInfo } from '../module/PayInfo'
 import { BusinessError } from '@kit.BasicServicesKit'
 import { webview } from '@kit.ArkWeb'
 import { OrderInfoUtil } from './OrderInfoUtil'
+import { hilog } from '@kit.PerformanceAnalysisKit'
+import { testRealPay } from 'libohos_app_cangjie_entry.so';
 
 @Entry
 @Component
@@ -13,7 +15,7 @@ struct Index {
   build() {
     Column() {
       if (!this.showWebView) {
-        Button("开启支付宝支付")
+        Button("开启支付宝支付11")
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
           .onClick(event => {
@@ -31,7 +33,7 @@ struct Index {
                 this.showWebView = false
                 this.payUrl = ''
               })
-            Text("支付宝支付")
+            Text("支付宝支付11")
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
               .margin({ left: 20 })
@@ -81,7 +83,12 @@ struct Index {
       const gatewayUrl = 'https://openapi-sandbox.dl.alipaydev.com/gateway.do?' + orderInfo
       console.log("支付URL: " + gatewayUrl)
       this.payUrl = gatewayUrl
-      this.showWebView = true
+      // this.showWebView = true
+
+      testRealPay(orderInfo,true).then((result)=>{
+        hilog.debug(0xFF00, "alipay_demo", 'testRealPay result: ${result}')
+      })
+
     }).catch((error: BusinessError) => {
       console.log("生成订单失败: " + error.message)
     })

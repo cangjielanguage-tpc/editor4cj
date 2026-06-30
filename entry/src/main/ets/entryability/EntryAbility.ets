@@ -1,9 +1,11 @@
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { Alipay4cj } from './wrapper';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    Alipay4cj()
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
   }
 

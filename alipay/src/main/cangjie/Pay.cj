@@ -13,8 +13,9 @@ public class Pay {
         let ctx = getMainContext()
         if (ctx.isInBindThread()) {
             let clazz = ctx.global["Pay"].asClass()
+            Hilog.debug(0xFF00, "alipay_demo", "3333444444: ")
             arkts_object = clazz.new().asObject()
-            
+
         } else {
         	let f = spawn(Main) {
                 let clazz = ctx.global["Pay"].asClass()
