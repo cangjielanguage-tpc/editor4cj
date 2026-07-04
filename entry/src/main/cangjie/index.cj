@@ -53,7 +53,7 @@ func testRealPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     let mm = Box<HashMap<String, String>>(HashMap<String, String>())
     Hilog.debug(0xFF00, "alipay demo", '外部暴露结果 ${mm}}')
     payInstance.pay({
-        BusinessException,mapReturn =>
+        businessException,mapReturn =>
             if (let Some(v) <- mapReturn) {
             	Hilog.debug(0xFF00, "alipay demo", 'payInstance.pay ${v}')
                 mm.value = v
@@ -66,7 +66,7 @@ func testRealPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
 func testNavPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     let d4 = callInfo[0].toString()
     let e4 = callInfo[1].toBoolean()
-    let f4 = Option<(String, HashMap<String, String>) -> Unit>.None
+    let f4 = Option<(String, HashMap<String, Object>) -> Unit>.None
     let g4 = callInfo[3]
     Hilog.debug(0xFF00, "alipay demo", 'g4Nav')
     let payInstance = Pay()
@@ -75,7 +75,7 @@ func testNavPay(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     Hilog.debug(0xFF00, "alipay demo", '外部暴露结果 ${mm}}')
 
     payInstance.payWithNav({
-        BusinessException,mapReturn =>
+        businessException,mapReturn =>
             if (let Some(v) <- mapReturn) {
             	Hilog.debug(0xFF00, "alipay demo", 'payInstance.pay ${v}')
                 mm.value = v

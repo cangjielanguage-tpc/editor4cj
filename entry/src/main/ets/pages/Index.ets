@@ -15,7 +15,7 @@ struct Index {
   build() {
     Column() {
       if (!this.showWebView) {
-        Button("开启支付宝支付_alipay")
+        Button("支付_alipay")
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
           .onClick(event => {
@@ -24,7 +24,7 @@ struct Index {
           .margin({
             top: 100, left: 50, right: 50
           })
-        Button("开启支付宝支付_web")
+        Button("支付_web")
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
           .onClick(event => {
